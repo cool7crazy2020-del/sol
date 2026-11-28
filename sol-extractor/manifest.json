@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SOL Tapstitch Order Assistant",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Capture all Tapstitch color variants and automatically match them to SOL product colors. Never submits payments.",
   "permissions": [
     "activeTab",
