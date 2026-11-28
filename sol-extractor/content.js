@@ -30,21 +30,47 @@ function solExtractTapstitchProduct() {
   }
   return { source: location.href, title, item, sizes: [...new Set(sizes)], colors: colors.slice(0,20), images: unique.map(x => x.src) };
 }
+function solFindTapstitchSwatches(){
+ const visible=el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>=24&&r.width<=76&&r.height>=24&&r.height<=76&&Math.abs(r.width-r.height)<=9&&r.bottom>0&&r.top<innerHeight&&s.display!=="none"&&s.visibility!=="hidden"};
+ const labels=[...document.querySelectorAll("body *")].filter(el=>el.children.length===0&&/^color\s*:?$/i.test((el.textContent||"").trim()));
+ let candidates=[];
+ for(const label of labels){
+  const y=label.getBoundingClientRect().bottom;
+  const nearby=[...document.querySelectorAll("button,[role=button],a,div,span,label")].filter(el=>visible(el)&&el.getBoundingClientRect().top>=y-2&&el.getBoundingClientRect().top<y+130&&el.getAttribute("aria-disabled")!=="true");
+  const circular=nearby.filter(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return (parseFloat(s.borderTopLeftRadius)>=r.width*.3||s.borderRadius.includes("50%"))&&(s.cursor==="pointer"||["BUTTON","A"].includes(el.tagName)||el.hasAttribute("role"))});
+  if(circular.length>candidates.length)candidates=circular;
+ }
+ if(!candidates.length){
+  candidates=[...document.querySelectorAll("button,[role=button],[data-color],[data-colour],[class*=swatch],[class*=color-option],[class*=colour-option]")].filter(visible);
+ }
+ const unique=[];const seen=new Set();
+ for(const el of candidates){const r=el.getBoundingClientRect(),key=[Math.round(r.left),Math.round(r.top),Math.round(r.width)].join(":");if(!seen.has(key)){seen.add(key);unique.push(el)}}
+ return unique.sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).slice(0,30);
+}
 async function solCaptureTapstitchColorVariants(base){
- const selectors='button[data-color],button[data-colour],[role="button"][data-color],[role="button"][data-colour],[class*="swatch"],[class*="color-option"],[class*="colour-option"],[aria-label*="color" i],[aria-label*="colour" i]';
- const nodes=[...document.querySelectorAll(selectors)].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&!el.disabled});
- const palette=["off white","heather grey","light grey","dark grey","charcoal","navy","royal blue","sky blue","baby blue","forest green","olive","sage","burgundy","wine red","hot pink","dusty pink","cream","ivory","beige","khaki","brown","black","white","gray","grey","blue","red","green","pink","purple","yellow","orange"];
- const variants=[],seen=new Set();
- const readName=el=>{const raw=[el.getAttribute("data-color"),el.getAttribute("data-colour"),el.getAttribute("aria-label"),el.getAttribute("title"),el.innerText,el.getAttribute("style")].filter(Boolean).join(" ").replace(/\s+/g," ").trim();return palette.find(x=>new RegExp("\\b"+x.replace(/ /g,"\\s+")+"\\b","i").test(raw))||raw.split(/[·|,]/)[0].trim().slice(0,45)};
+ const nodes=solFindTapstitchSwatches(),variants=[];
  const getImages=()=>[...new Set([...document.images].filter(i=>(i.naturalWidth||i.width)>=180&&(i.naturalHeight||i.height)>=180).map(i=>i.currentSrc||i.src).filter(x=>/^https?:/i.test(x)))].slice(0,20);
- const original=nodes.find(el=>el.getAttribute("aria-pressed")==="true"||el.classList.contains("selected")||el.getAttribute("aria-checked")==="true")||null;
+ const getColor=el=>{
+  const raw=[el.getAttribute("data-color"),el.getAttribute("data-colour"),el.getAttribute("aria-label"),el.getAttribute("title"),el.getAttribute("data-tooltip"),el.innerText].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+  const palette=["off white","heather grey","light grey","dark grey","charcoal","navy","royal blue","sky blue","baby blue","forest green","olive","sage","burgundy","wine red","hot pink","dusty pink","cream","ivory","beige","khaki","brown","black","white","gray","grey","blue","red","green","pink","purple","yellow","orange"];
+  const name=palette.find(x=>new RegExp("\\b"+x.replace(/ /g,"\\s+")+"\\b","i").test(raw));
+  if(name)return name;
+  const bg=getComputedStyle(el).backgroundColor;
+  const hex=bg.match(/\d+/g);
+  return raw|| (hex&&hex.length>=3?"rgb("+hex.slice(0,3).join(",")+")":"Color "+(variants.length+1));
+ };
+ const original=nodes.find(el=>el.getAttribute("aria-pressed")==="true"||el.getAttribute("aria-checked")==="true"||el.classList.contains("selected")||el.classList.contains("active"))||null;
  for(const el of nodes){
-  const name=readName(el);if(!name||name.length>45||seen.has(name.toLowerCase()))continue;
-  if(!el.matches('[data-color],[data-colour],[class*="swatch"],[class*="color-option"],[class*="colour-option"],[aria-label*="color" i],[aria-label*="colour" i]'))continue;
-  seen.add(name.toLowerCase());
+  const color=getColor(el);
   const before=getImages().join("|");
-  try{el.click();await new Promise(resolve=>setTimeout(resolve,850));let imgs=getImages();if(imgs.join("|")===before)await new Promise(resolve=>setTimeout(resolve,650));imgs=getImages();variants.push({color:name,images:imgs.length?imgs:base.images})}catch(_){variants.push({color:name,images:base.images})}
-  if(variants.length>=30)break;
+  try{
+   el.scrollIntoView({block:"center",inline:"center"});el.click();
+   await new Promise(resolve=>setTimeout(resolve,1100));
+   let images=getImages();
+   if(images.join("|")===before)await new Promise(resolve=>setTimeout(resolve,900));
+   images=getImages();
+   variants.push({color,images:images.length?images:base.images});
+  }catch(_){variants.push({color,images:base.images})}
  }
  if(original){try{original.click();await new Promise(resolve=>setTimeout(resolve,500))}catch(_){}}
  return variants.length?variants:[{color:"",images:base.images}];
