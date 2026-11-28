@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SOL Tapstitch Order Assistant",
-  "version": "1.4.1",
-  "description": "Prepare Tapstitch checkout addresses from SOL paid orders. Never submits payments.",
+  "version": "1.5.0",
+  "description": "Automatically match Tapstitch products against the SOL catalog and prepare order details. Never submits payments.",
   "permissions": [
     "activeTab",
     "tabs",
