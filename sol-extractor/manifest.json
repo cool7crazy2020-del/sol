@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SOL Tapstitch Order Assistant",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Prepare Tapstitch checkout addresses from SOL paid orders. Never submits payments.",
   "permissions": [
     "activeTab",
@@ -38,5 +38,8 @@
       ],
       "run_at": "document_idle"
     }
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ]
 }
