@@ -2610,8 +2610,95 @@ $('solAdminLogout').addEventListener('click',async()=>{
  if(!solDb)return;
  const {error}=await solDb.auth.signOut();
  if(error){$('solAdminStatus').textContent='Sign-out failed: '+error.message;return}
- solIsAdmin=false;updateSolAdminUI();await initSolCloud();
+ solIsAdmin=false;solStopOrderAlerts();updateSolAdminUI();await initSolCloud();
 });
+
+let solOrderAlertChannel=null;
+let solOrderAlertPoll=null;
+let solOrderAlertSeen=new Set();
+let solOrderAlertSince=null;
+function solShowNewOrderPopup(order){
+ if(!solIsAdmin||!order)return;
+ const key=String(order.id||order.stripe_session_id||'');
+ if(key&&solOrderAlertSeen.has(key))return;
+ if(key)solOrderAlertSeen.add(key);
+ document.getElementById('solNewOrderPopup')?.remove();
+ const overlay=document.createElement('div');
+ overlay.id='solNewOrderPopup';
+ overlay.setAttribute('role','dialog');
+ overlay.setAttribute('aria-modal','true');
+ overlay.setAttribute('aria-labelledby','solNewOrderTitle');
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)';
+ const panel=document.createElement('section');
+ panel.style.cssText='width:min(100%,480px);max-height:85vh;overflow:auto;background:var(--surface,#f8f6f1);color:var(--text,#111);border:1px solid var(--line,#ddd);padding:26px;box-shadow:0 24px 90px #0008';
+ const eyebrow=document.createElement('p');
+ eyebrow.textContent='SOL / STUDIO NOTIFICATION';
+ eyebrow.style.cssText='font-size:10px;letter-spacing:.2em;opacity:.65;margin:0 0 12px';
+ const title=document.createElement('h2');
+ title.id='solNewOrderTitle';title.textContent='NEW SOL ORDER';
+ title.style.cssText='font-size:clamp(25px,6vw,36px);letter-spacing:.04em;margin:0 0 8px';
+ const subtitle=document.createElement('p');
+ subtitle.textContent='A customer just placed an order.';
+ subtitle.style.cssText='opacity:.72;margin:0 0 20px';
+ const total=document.createElement('p');
+ const currency=String(order.currency||'usd').toUpperCase();
+ total.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency}).format(Number(order.amount_total||0)/100);
+ total.style.cssText='font-size:28px;font-weight:600;margin:0 0 18px';
+ const email=document.createElement('p');
+ email.textContent='Customer: '+(order.customer_email||'Not provided');
+ email.style.cssText='font-size:13px;overflow-wrap:anywhere;margin:0 0 16px';
+ const items=document.createElement('div');
+ items.style.cssText='border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd);padding:12px 0;margin-bottom:20px';
+ const heading=document.createElement('p');
+ heading.textContent='ITEMS ORDERED';heading.style.cssText='font-size:10px;letter-spacing:.16em;opacity:.65;margin:0 0 10px';
+ items.append(heading);
+ (Array.isArray(order.items)?order.items:[]).forEach(item=>{
+  const line=document.createElement('p');
+  line.textContent=(item.quantity||1)+' × '+(item.description||item.name||'SOL item');
+  line.style.cssText='font-size:13px;line-height:1.5;margin:5px 0;overflow-wrap:anywhere';
+  items.append(line);
+ });
+ const time=document.createElement('p');
+ time.textContent=order.created_at?'Received '+new Date(order.created_at).toLocaleString():'New paid order';
+ time.style.cssText='font-size:11px;opacity:.6;margin:0 0 18px';
+ const close=document.createElement('button');
+ close.type='button';close.textContent='GOT IT';
+ close.style.cssText='width:100%;padding:14px 18px;background:#111;color:#fff;border:0;font:inherit;font-size:11px;letter-spacing:.16em;cursor:pointer';
+ close.onclick=()=>overlay.remove();
+ panel.append(eyebrow,title,subtitle,total,email,items,time,close);
+ overlay.append(panel);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.remove()});
+ document.body.append(overlay);
+ try{close.focus()}catch(e){}
+}
+function solStopOrderAlerts(){
+ if(solOrderAlertChannel&&solDb){try{solDb.removeChannel(solOrderAlertChannel)}catch(e){}}
+ solOrderAlertChannel=null;
+ if(solOrderAlertPoll){clearInterval(solOrderAlertPoll);solOrderAlertPoll=null}
+ solOrderAlertSince=null;
+}
+function solStartOrderAlerts(){
+ solStopOrderAlerts();
+ if(!solDb||!solIsAdmin)return;
+ solOrderAlertSince=new Date().toISOString();
+ solOrderAlertSeen=new Set();
+ solOrderAlertChannel=solDb.channel('sol-admin-order-alerts')
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'sol_orders'},payload=>{
+   if(solIsAdmin&&payload?.new)solShowNewOrderPopup(payload.new);
+  })
+  .subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('SOL order alert realtime status:',status)});
+ // Polling backup so the admin still gets alerts if realtime disconnects.
+ solOrderAlertPoll=setInterval(async()=>{
+  if(!solIsAdmin||!solDb||!solOrderAlertSince)return;
+  try{
+   const {data,error}=await solDb.from('sol_orders').select('*').gt('created_at',solOrderAlertSince).order('created_at',{ascending:true}).limit(20);
+   if(error)throw error;
+   for(const order of (data||[]))solShowNewOrderPopup(order);
+   if(data?.length)solOrderAlertSince=data[data.length-1].created_at||solOrderAlertSince;
+  }catch(error){console.warn('SOL order alert check failed:',error.message)}
+ },15000);
+}
+
 async function initSolCloud(){
  const localBefore=readStore('sol-products',[],Array.isArray).filter(p=>p&&!p.sample);
  const savedDrafts=readStore('sol-local-products',[],Array.isArray).filter(p=>p&&!p.sample);
@@ -2638,7 +2725,7 @@ async function initSolCloud(){
    products=[...cloudProducts,...[...localMap.values()].filter(p=>!cloudIds.has(String(p.id)))];
   }
   localStorage.setItem('sol-products',JSON.stringify(products));
-  updateSolAdminUI();render();if(admin){renderAdmin();solLoadCustomerMessages();}
+  updateSolAdminUI();render();if(admin){renderAdmin();solLoadCustomerMessages();solStartOrderAlerts();}else{solStopOrderAlerts();}
  }catch(error){
   console.error('SOL cloud load failed:',error);
   products=[...localMap.values()];
