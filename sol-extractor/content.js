@@ -30,14 +30,29 @@ function solExtractTapstitchProduct() {
   }
   return { source: location.href, title, item, sizes: [...new Set(sizes)], colors: colors.slice(0,20), images: unique.map(x => x.src) };
 }
+async function solCaptureTapstitchColorVariants(base){
+ const selectors='button[data-color],button[data-colour],[role="button"][data-color],[role="button"][data-colour],[class*="swatch"],[class*="color-option"],[class*="colour-option"],[aria-label*="color" i],[aria-label*="colour" i]';
+ const nodes=[...document.querySelectorAll(selectors)].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&!el.disabled});
+ const palette=["off white","heather grey","light grey","dark grey","charcoal","navy","royal blue","sky blue","baby blue","forest green","olive","sage","burgundy","wine red","hot pink","dusty pink","cream","ivory","beige","khaki","brown","black","white","gray","grey","blue","red","green","pink","purple","yellow","orange"];
+ const variants=[],seen=new Set();
+ const readName=el=>{const raw=[el.getAttribute("data-color"),el.getAttribute("data-colour"),el.getAttribute("aria-label"),el.getAttribute("title"),el.innerText,el.getAttribute("style")].filter(Boolean).join(" ").replace(/\s+/g," ").trim();return palette.find(x=>new RegExp("\\b"+x.replace(/ /g,"\\s+")+"\\b","i").test(raw))||raw.split(/[·|,]/)[0].trim().slice(0,45)};
+ const getImages=()=>[...new Set([...document.images].filter(i=>(i.naturalWidth||i.width)>=180&&(i.naturalHeight||i.height)>=180).map(i=>i.currentSrc||i.src).filter(x=>/^https?:/i.test(x)))].slice(0,20);
+ const original=nodes.find(el=>el.getAttribute("aria-pressed")==="true"||el.classList.contains("selected")||el.getAttribute("aria-checked")==="true")||null;
+ for(const el of nodes){
+  const name=readName(el);if(!name||name.length>45||seen.has(name.toLowerCase()))continue;
+  if(!el.matches('[data-color],[data-colour],[class*="swatch"],[class*="color-option"],[class*="colour-option"],[aria-label*="color" i],[aria-label*="colour" i]'))continue;
+  seen.add(name.toLowerCase());
+  const before=getImages().join("|");
+  try{el.click();await new Promise(resolve=>setTimeout(resolve,850));let imgs=getImages();if(imgs.join("|")===before)await new Promise(resolve=>setTimeout(resolve,650));imgs=getImages();variants.push({color:name,images:imgs.length?imgs:base.images})}catch(_){variants.push({color:name,images:base.images})}
+  if(variants.length>=30)break;
+ }
+ if(original){try{original.click();await new Promise(resolve=>setTimeout(resolve,500))}catch(_){}}
+ return variants.length?variants:[{color:"",images:base.images}];
+}
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message?.type !== "SOL_EXTRACT_TAPSTITCH") return;
-  try {
-    const data = solExtractTapstitchProduct();
-    if (!data.images.length) sendResponse({ok:false,error:"No large product images detected. Scroll through the product gallery first, then try again."});
-    else sendResponse({ok:true,data});
-  } catch (error) { sendResponse({ok:false,error:error.message || "Extraction failed."}); }
-  return true;
+ if(message?.type!=="SOL_EXTRACT_TAPSTITCH")return;
+ (async()=>{try{const data=solExtractTapstitchProduct();if(!data.images.length)throw new Error("No large product images detected. Scroll through the product gallery first, then try again.");data.colorVariants=await solCaptureTapstitchColorVariants(data);data.colors=[...new Set(data.colorVariants.map(v=>v.color).filter(Boolean))];sendResponse({ok:true,data})}catch(error){sendResponse({ok:false,error:error.message||"Extraction failed."})}})();
+ return true;
 });
 
 function solSetField(el,value){
