@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SOL Tapstitch Order Assistant",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Prepare Tapstitch checkout addresses from SOL paid orders. Never submits payments.",
   "permissions": [
     "activeTab",
@@ -13,7 +13,9 @@
     "https://tapstitch.com/*",
     "https://www.tapstitch.com/*",
     "https://cool7crazy2020-del.github.io/sol/*",
-    "https://shopsol.vercel.app/*"
+    "https://shopsol.vercel.app/*",
+    "https://*.supabase.co/*",
+    "https://*.supabase.in/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -28,7 +30,8 @@
     {
       "matches": [
         "https://tapstitch.com/*",
-        "https://www.tapstitch.com/*"
+        "https://www.tapstitch.com/*",
+        "https://shopsol.vercel.app/*"
       ],
       "js": [
         "content.js"
