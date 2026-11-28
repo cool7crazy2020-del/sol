@@ -2059,13 +2059,13 @@ let products=(readStore('sol-products',demo,Array.isArray)).filter(p=>p&&!p.samp
 const $=id=>document.getElementById(id),money=n=>"$"+Number(n||0).toFixed(2),safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function solImageUrl(src){
  const value=String(src||'').trim();
- if(!value||/^data:image\\//i.test(value))return value;
- if(/^https?:\\/\\//i.test(value))return '/api/product-image?url='+encodeURIComponent(value);
+ if(!value||/^data:image\//i.test(value))return value;
+ if(/^https?:\/\//i.test(value))return '/api/product-image?url='+encodeURIComponent(value);
  return value;
 }
 function solImageList(p,color){
  const colorList=color&&p.colorImages&&Array.isArray(p.colorImages[color])?p.colorImages[color]:[];
- return [...new Set([...(colorList||[]),...(Array.isArray(p.images)?p.images:[]),p.image].filter(x=>typeof x==="string"&&x.trim()&&/^(https?:\\/\\/|data:image\\/)/i.test(x.trim())).map(solImageUrl))];
+ return [...new Set([...(colorList||[]),...(Array.isArray(p.images)?p.images:[]),p.image].filter(x=>typeof x==="string"&&x.trim()&&/^(https?:\/\/|data:image\/)/i.test(x.trim())).map(solImageUrl))];
 }
 function solImageFallbackAttr(p,color){
  const list=solImageList(p,color);
