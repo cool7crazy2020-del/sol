@@ -2155,10 +2155,10 @@ function renderCart(){
    '<button type="button" data-cart-view="'+i+'" class="button" style="margin:9px 6px 0 0;padding:7px 10px;background:transparent">View product</button><button type="button" data-cart-remove="'+i+'" class="button" style="margin-top:9px;padding:7px 10px;background:transparent">Remove</button></div></article>';
  }).join('')||'<p class="muted" style="padding:22px 0">Your bag is empty.</p>';
  const selection=document.createElement('div');selection.style.cssText='display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:10px;color:var(--text)';
- selection.innerHTML='<span>'+solSelectedCartItems.size+' selected</span><button type="button" id="solCartRemoveSelected" '+(!solSelectedCartItems.size?'disabled':'')+' style="background:transparent;border:1px solid var(--line);padding:6px 9px;color:var(--text)">Remove selected</button>';
+ selection.innerHTML='<span>'+solSelectedCartItems.size+' selected</span>';
  $('cartItems').prepend(selection);
  $('cartItems').querySelectorAll('[data-cart-select]').forEach(input=>{input.style.accentColor='var(--text)';input.style.color='var(--text)';input.addEventListener('change',()=>{const i=Number(input.dataset.cartSelect);if(input.checked)solSelectedCartItems.add(i);else solSelectedCartItems.delete(i);renderCart()})});
- $('solCartRemoveSelected').onclick=()=>{cart=cart.filter((_,i)=>!solSelectedCartItems.has(i));solSelectedCartItems.clear();localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart()};
+
  $('cartItems').querySelectorAll('[data-cart-size]').forEach(select=>select.onchange=()=>{cart[Number(select.dataset.cartSize)].size=select.value;localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart();toast('Size updated')});
  $('cartItems').querySelectorAll('[data-cart-color]').forEach(select=>select.onchange=()=>{cart[Number(select.dataset.cartColor)].color=select.value;localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart();toast('Color updated')});
  $('cartItems').querySelectorAll('[data-cart-view]').forEach(button=>button.onclick=()=>{const item=cart[Number(button.dataset.cartView)];if(!item)return;closeBag();showProduct(item.id)});
