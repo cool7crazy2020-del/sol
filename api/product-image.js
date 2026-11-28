@@ -1,8 +1,8 @@
-import { lookup } from 'node:dns/promises';
-import { isIP } from 'node:net';
+const dns = require('node:dns').promises;
+const net = require('node:net');
 
 function isPublicAddress(address) {
-  if (isIP(address) === 4) {
+  if (net.isIP(address) === 4) {
     const p = address.split('.').map(Number);
     return !(p[0] === 10 || p[0] === 127 || p[0] === 0 ||
       (p[0] === 169 && p[1] === 254) || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) ||
@@ -18,12 +18,12 @@ function isPublicAddress(address) {
 async function validateHost(hostname) {
   const host = hostname.toLowerCase().replace(/^\[|\]$/g, '');
   if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local')) throw new Error('Blocked host');
-  const literal = isIP(host);
-  const addresses = literal ? [{ address: host }] : await lookup(host, { all: true, verbatim: true });
+  const literal = net.isIP(host);
+  const addresses = literal ? [{ address: host }] : await dns.lookup(host, { all: true, verbatim: true });
   if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) throw new Error('Blocked host');
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET, HEAD');
     return res.status(405).end();
@@ -69,4 +69,4 @@ export default async function handler(req, res) {
     return res.status(502).send('Unable to load this product image');
   }
   return res.status(502).send('Unable to load this product image');
-}
+};
