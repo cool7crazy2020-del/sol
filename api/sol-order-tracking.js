@@ -36,6 +36,7 @@ module.exports = async function handler(req, res) {
     }
     const status = String(body.fulfillment_status || 'processing');
     if (!STATUSES.has(status)) return res.status(400).json({ error: 'Choose a valid order status.' });
+    const tapstitchOrderNumber = String(body.tapstitch_order_number || '').trim().slice(0, 100);
     const trackingNumber = String(body.tracking_number || '').trim().slice(0, 120);
     const carrier = String(body.tracking_carrier || '').trim().slice(0, 60);
     const trackingUrl = String(body.tracking_url || '').trim();
@@ -44,6 +45,7 @@ module.exports = async function handler(req, res) {
     }
     const patch = {
       fulfillment_status: status,
+      tapstitch_order_number: tapstitchOrderNumber || null,
       tracking_number: trackingNumber || null,
       tracking_carrier: carrier || null,
       tracking_url: trackingUrl || null
