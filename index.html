@@ -595,6 +595,17 @@ body.bag-open{overflow:hidden}
  .detail-photo .gallery-arrow{width:36px!important;height:36px!important}
 }
 
+
+/* Match cart action buttons to the refined size/color controls */
+#cartItems [data-cart-view],
+#cartItems [data-cart-remove]{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 10px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:600 10px/1 inherit!important;letter-spacing:.045em;text-transform:uppercase;text-decoration:none;box-shadow:none!important;transition:border-color .18s ease,background .18s ease,color .18s ease}
+#cartItems [data-cart-view]:hover,
+#cartItems [data-cart-remove]:hover{border-color:var(--text,#888)!important;background:color-mix(in srgb,var(--text,#888) 6%,transparent)!important}
+html[data-sol-theme="dark"] #cartItems [data-cart-view],
+html[data-sol-theme="dark"] #cartItems [data-cart-remove]{color:#fff!important;border-color:#454545!important}
+html[data-sol-theme="dark"] #cartItems [data-cart-view]:hover,
+html[data-sol-theme="dark"] #cartItems [data-cart-remove]:hover{background:#242424!important;border-color:#777!important}
+@media(prefers-reduced-motion:reduce){#cartItems [data-cart-view],#cartItems [data-cart-remove]{transition:none}}
 </style>
 <style>
 /* Private Studio viewport preview — enabled only after Studio is unlocked in this session. */
