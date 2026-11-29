@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
     const email = String(user.email || '').trim().toLowerCase();
     if (!email) return res.status(400).json({ error: 'Your account does not have an email address.' });
     const query = new URL(SUPABASE_URL + '/rest/v1/sol_orders');
-    query.searchParams.set('select', 'id,customer_email,amount_total,currency,payment_status,items,created_at');
+    query.searchParams.set('select', 'id,customer_email,amount_total,currency,payment_status,items,created_at,fulfillment_status,tracking_number,tracking_carrier,tracking_url');
     query.searchParams.set('customer_email', 'ilike.' + email);
     query.searchParams.set('order', 'created_at.desc');
     query.searchParams.set('limit', '50');
