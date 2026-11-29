@@ -2175,11 +2175,11 @@ function renderCart(){
    '<img data-cart-image="'+i+'" src="'+safe(solImageUrl(image))+'"'+solImageFallbackAttr(p,c.color)+' alt="'+safe(p.name)+'" style="cursor:pointer" data-cart-view="'+i+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+
    '<div style="min-width:0"><b style="display:block;line-height:1.5">'+safe(p.name)+'</b><p class="muted" style="margin:4px 0">'+money(p.price)+'</p>'+
    '<div class="sol-cart-option sol-cart-size-option"><div class="sol-cart-size-wrap"><button type="button" class="sol-cart-size-trigger" data-cart-size-trigger="'+i+'" aria-expanded="false" aria-label="Selected size '+safe(c.size||'One size')+'. Change size." aria-controls="sol-cart-size-menu-'+i+'">'+safe(c.size||'One size')+'</button><div class="sol-cart-size-menu" id="sol-cart-size-menu-'+i+'" data-cart-size-menu="'+i+'" hidden>'+sizes.map(size=>'<button type="button" class="sol-cart-size-choice '+(String(c.size||'One size')===String(size)?'is-active':'')+'" data-cart-size-choice="'+i+'" data-size-value="'+safe(size)+'">'+safe(size)+'</button>').join('')+'</div></div></div>'+
-   (colors.length?'<div class="sol-cart-option"><label class="sol-cart-option-label" for="sol-cart-color-'+i+'">Color</label><select id="sol-cart-color-'+i+'" class="sol-cart-option-select sol-cart-color-select" data-cart-color="'+i+'">'+colors.map(color=>'<option value="'+safe(color)+'" '+(String(c.color||'')===String(color)?'selected':'')+'>'+safe(color)+'</option>').join('')+'</select></div>':'')+
+   (colors.length?'<div class="sol-cart-option sol-cart-color-option"><span class="sol-cart-option-label">Color</span><div class="sol-cart-color-wrap"><button type="button" class="sol-cart-color-trigger" data-cart-color-trigger="'+i+'" aria-expanded="false" aria-label="Selected color '+safe(c.color||colors[0]) +'. Change color." aria-controls="sol-cart-color-menu-'+i+'">'+safe(c.color||colors[0])+'<span aria-hidden="true" class="sol-cart-color-chevron">⌄</span></button><div class="sol-cart-color-menu" id="sol-cart-color-menu-'+i+'" data-cart-color-menu="'+i+'" hidden>'+colors.map(color=>'<button type="button" class="sol-cart-color-choice '+(String(c.color||colors[0])===String(color)?'is-active':'')+'" data-cart-color-choice="'+i+'" data-color-value="'+safe(color)+'">'+safe(color)+'</button>').join('')+'</div></div></div>':'')+
    '<button type="button" data-cart-view="'+i+'" class="button" style="margin:9px 6px 0 0;padding:7px 10px;background:transparent">View product</button><button type="button" data-cart-remove="'+i+'" class="button" style="margin-top:9px;padding:7px 10px;background:transparent">Remove</button></div></article>';
  }).join('')||'<p class="muted" style="padding:22px 0">Your bag is empty.</p>';
  $('cartItems').querySelectorAll('[data-cart-size-trigger]').forEach(trigger=>trigger.onclick=()=>{const index=Number(trigger.dataset.cartSizeTrigger),menu=$('sol-cart-size-menu-'+index),opening=menu.hidden;$('cartItems').querySelectorAll('[data-cart-size-menu]').forEach(other=>{other.hidden=true});$('cartItems').querySelectorAll('[data-cart-size-trigger]').forEach(other=>other.setAttribute('aria-expanded','false'));menu.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening))});$('cartItems').querySelectorAll('[data-cart-size-choice]').forEach(choice=>choice.onclick=()=>{const index=Number(choice.dataset.cartSizeChoice);cart[index].size=choice.dataset.sizeValue;localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart();toast('Size updated')});
- $('cartItems').querySelectorAll('[data-cart-color]').forEach(select=>select.onchange=()=>{cart[Number(select.dataset.cartColor)].color=select.value;localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart();toast('Color updated')});
+ $('cartItems').querySelectorAll('[data-cart-color-trigger]').forEach(trigger=>trigger.onclick=()=>{const index=Number(trigger.dataset.cartColorTrigger),menu=$('sol-cart-color-menu-'+index),opening=menu.hidden;$('cartItems').querySelectorAll('[data-cart-color-menu]').forEach(other=>{other.hidden=true});$('cartItems').querySelectorAll('[data-cart-color-trigger]').forEach(other=>other.setAttribute('aria-expanded','false'));menu.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening))});$('cartItems').querySelectorAll('[data-cart-color-choice]').forEach(choice=>choice.onclick=()=>{const index=Number(choice.dataset.cartColorChoice);cart[index].color=choice.dataset.colorValue;localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart();toast('Color updated')});
  $('cartItems').querySelectorAll('[data-cart-view]').forEach(button=>button.onclick=()=>{const item=cart[Number(button.dataset.cartView)];if(!item)return;closeBag();showProduct(item.id)});
  $('cartItems').querySelectorAll('[data-cart-remove]').forEach(button=>button.onclick=()=>removeCart(Number(button.dataset.cartRemove)));
  const offer=$('solCartOffer');
@@ -3089,5 +3089,25 @@ html[data-sol-theme="dark"] #cartItems .sol-cart-option-select option{background
 #cartItems .sol-cart-size-choice:hover{background:color-mix(in srgb,var(--text,#888) 8%,transparent)}
 #cartItems .sol-cart-size-choice.is-active{background:var(--text,#111);color:var(--bg,#fff)}
 @media(prefers-reduced-motion:reduce){#cartItems .sol-cart-size-menu,#cartItems .sol-cart-size-trigger{transition:none}}
+
+/* Color picker: compact trigger with a horizontal dropdown row */
+#cartItems .sol-cart-color-option{align-items:center}
+#cartItems .sol-cart-color-wrap{position:relative;min-width:0;max-width:100%}
+#cartItems .sol-cart-color-trigger{display:inline-flex;align-items:center;gap:9px;min-height:32px;max-width:180px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:transparent;color:inherit;font:500 12px/1.2 inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+#cartItems .sol-cart-color-trigger:hover,#cartItems .sol-cart-color-trigger[aria-expanded="true"]{border-color:var(--text,#888);background:color-mix(in srgb,var(--text,#888) 5%,transparent)}
+#cartItems .sol-cart-color-chevron{font-size:14px;line-height:1;color:var(--muted,#888);transition:transform .18s ease}
+#cartItems .sol-cart-color-trigger[aria-expanded="true"] .sol-cart-color-chevron{transform:rotate(180deg)}
+#cartItems .sol-cart-color-menu{display:flex;align-items:center;gap:5px;position:absolute;z-index:15;right:0;top:calc(100% + 6px);width:max-content;max-width:min(280px,75vw);padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);box-shadow:0 8px 24px #00000018;overflow-x:auto;animation:solColorDrop .17s ease-out}
+#cartItems .sol-cart-color-menu[hidden]{display:none}
+#cartItems .sol-cart-color-choice{flex:0 0 auto;min-height:28px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:inherit;font:500 11px/1 inherit;white-space:nowrap;cursor:pointer}
+#cartItems .sol-cart-color-choice:hover{background:color-mix(in srgb,var(--text,#888) 8%,transparent)}
+#cartItems .sol-cart-color-choice.is-active{background:var(--text,#111);color:var(--bg,#fff)}
+@keyframes solColorDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+/* Keep size labels and values clearly white in dark mode */
+html[data-sol-theme="dark"] #cartItems .sol-cart-size-trigger,
+html[data-sol-theme="dark"] #cartItems .sol-cart-size-choice{color:#fff}
+html[data-sol-theme="dark"] #cartItems .sol-cart-size-choice.is-active{background:#fff;color:#111}
+html[data-sol-theme="dark"] #cartItems .sol-cart-size-menu{background:#171717;border-color:#414141}
+@media(prefers-reduced-motion:reduce){#cartItems .sol-cart-color-trigger,#cartItems .sol-cart-color-chevron{transition:none}#cartItems .sol-cart-color-menu{animation:none}}
 </style>
 </body></html>
