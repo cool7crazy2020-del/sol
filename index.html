@@ -2174,7 +2174,7 @@ function renderCart(){
   return '<article class="cart-item" data-cart-row="'+i+'" style="grid-template-columns:76px minmax(0,1fr);align-items:start;gap:10px">'+
    '<img data-cart-image="'+i+'" src="'+safe(solImageUrl(image))+'"'+solImageFallbackAttr(p,c.color)+' alt="'+safe(p.name)+'" style="cursor:pointer" data-cart-view="'+i+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+
    '<div style="min-width:0"><b style="display:block;line-height:1.5">'+safe(p.name)+'</b><p class="muted" style="margin:4px 0">'+money(p.price)+'</p>'+
-   '<div class="sol-cart-option sol-cart-size-option"><span class="sol-cart-option-label">Size</span><div class="sol-cart-size-wrap"><button type="button" class="sol-cart-size-trigger" data-cart-size-trigger="'+i+'" aria-expanded="false" aria-controls="sol-cart-size-menu-'+i+'">'+safe(c.size||'One size')+'<span class="sol-cart-size-chevron" aria-hidden="true">⌄</span></button><div class="sol-cart-size-menu" id="sol-cart-size-menu-'+i+'" data-cart-size-menu="'+i+'" hidden>'+sizes.map(size=>'<button type="button" class="sol-cart-size-choice '+(String(c.size||'One size')===String(size)?'is-active':'')+'" data-cart-size-choice="'+i+'" data-size-value="'+safe(size)+'">'+safe(size)+'</button>').join('')+'</div></div></div>'+
+   '<div class="sol-cart-option sol-cart-size-option"><div class="sol-cart-size-wrap"><button type="button" class="sol-cart-size-trigger" data-cart-size-trigger="'+i+'" aria-expanded="false" aria-label="Selected size '+safe(c.size||'One size')+'. Change size." aria-controls="sol-cart-size-menu-'+i+'">'+safe(c.size||'One size')+'</button><div class="sol-cart-size-menu" id="sol-cart-size-menu-'+i+'" data-cart-size-menu="'+i+'" hidden>'+sizes.map(size=>'<button type="button" class="sol-cart-size-choice '+(String(c.size||'One size')===String(size)?'is-active':'')+'" data-cart-size-choice="'+i+'" data-size-value="'+safe(size)+'">'+safe(size)+'</button>').join('')+'</div></div></div>'+
    (colors.length?'<div class="sol-cart-option"><label class="sol-cart-option-label" for="sol-cart-color-'+i+'">Color</label><select id="sol-cart-color-'+i+'" class="sol-cart-option-select sol-cart-color-select" data-cart-color="'+i+'">'+colors.map(color=>'<option value="'+safe(color)+'" '+(String(c.color||'')===String(color)?'selected':'')+'>'+safe(color)+'</option>').join('')+'</select></div>':'')+
    '<button type="button" data-cart-view="'+i+'" class="button" style="margin:9px 6px 0 0;padding:7px 10px;background:transparent">View product</button><button type="button" data-cart-remove="'+i+'" class="button" style="margin-top:9px;padding:7px 10px;background:transparent">Remove</button></div></article>';
  }).join('')||'<p class="muted" style="padding:22px 0">Your bag is empty.</p>';
@@ -3076,5 +3076,18 @@ html[data-sol-theme="dark"] #cartItems .sol-cart-option-select option{background
 #cartItems .sol-cart-color-select{border-radius:9px;min-height:34px;padding:7px 29px 7px 11px;max-width:72%;background-position:right 10px center}
 @keyframes solSizeExpand{from{opacity:0;transform:scaleX(.88) translateY(-3px);transform-origin:right center}to{opacity:1;transform:scaleX(1) translateY(0)}}
 @media(prefers-reduced-motion:reduce){#cartItems .sol-cart-size-trigger,#cartItems .sol-cart-size-chevron,#cartItems .sol-cart-size-choice{transition:none}#cartItems .sol-cart-size-menu{animation:none}}
+
+/* Size selector expands inline to the right of the currently selected size */
+#cartItems .sol-cart-size-option{justify-content:flex-start;align-items:center;margin-top:10px}
+#cartItems .sol-cart-size-wrap{display:flex;align-items:center;gap:6px;position:relative;min-width:0;max-width:100%}
+#cartItems .sol-cart-size-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:600 12px/1 inherit;letter-spacing:.02em;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+#cartItems .sol-cart-size-trigger:hover,#cartItems .sol-cart-size-trigger[aria-expanded="true"]{border-color:var(--text,#888);background:color-mix(in srgb,var(--text,#888) 5%,transparent)}
+#cartItems .sol-cart-size-menu{display:flex;align-items:center;gap:4px;position:static;z-index:1;width:auto;max-width:0;padding:0;border:0;border-radius:8px;background:transparent;box-shadow:none;overflow:hidden;opacity:0;transform:translateX(-5px);transition:max-width .22s ease,opacity .16s ease,transform .22s ease}
+#cartItems .sol-cart-size-menu[hidden]{display:none}
+#cartItems .sol-cart-size-menu:not([hidden]){max-width:min(260px,calc(100vw - 190px));padding:2px;opacity:1;transform:translateX(0);border:1px solid var(--line);background:var(--surface,#fff)}
+#cartItems .sol-cart-size-choice{flex:0 0 auto;min-width:29px;height:26px;padding:0 7px;border:0;border-radius:6px;background:transparent;color:inherit;font:600 11px/1 inherit;cursor:pointer;white-space:nowrap}
+#cartItems .sol-cart-size-choice:hover{background:color-mix(in srgb,var(--text,#888) 8%,transparent)}
+#cartItems .sol-cart-size-choice.is-active{background:var(--text,#111);color:var(--bg,#fff)}
+@media(prefers-reduced-motion:reduce){#cartItems .sol-cart-size-menu,#cartItems .sol-cart-size-trigger{transition:none}}
 </style>
 </body></html>
