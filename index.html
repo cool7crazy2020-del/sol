@@ -2618,8 +2618,8 @@ let solOrderAlertPoll=null;
 let solOrderAlertSeen=new Set();
 let solOrderAlertSince=null;
 function solShowNewOrderPopup(order){
- if(!solIsAdmin||!order)return;
- const key=String(order.id||order.stripe_session_id||'');
+ if(!solIsAdmin||!order||order.payment_status!=='paid')return;
+ const key=String(order.stripe_session_id||order.id||'');
  if(key&&solOrderAlertSeen.has(key))return;
  if(key)solOrderAlertSeen.add(key);
  document.getElementById('solNewOrderPopup')?.remove();
@@ -2628,46 +2628,79 @@ function solShowNewOrderPopup(order){
  overlay.setAttribute('role','dialog');
  overlay.setAttribute('aria-modal','true');
  overlay.setAttribute('aria-labelledby','solNewOrderTitle');
- overlay.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)';
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(5,5,6,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(10px);animation:solOrderFade .22s ease-out';
  const panel=document.createElement('section');
- panel.style.cssText='width:min(100%,480px);max-height:85vh;overflow:auto;background:var(--surface,#f8f6f1);color:var(--text,#111);border:1px solid var(--line,#ddd);padding:26px;box-shadow:0 24px 90px #0008';
+ panel.style.cssText='position:relative;width:min(100%,500px);max-height:min(86vh,760px);overflow:auto;background:var(--surface,#f8f6f1);color:var(--text,#111);border:1px solid var(--line,#ddd);padding:clamp(22px,5vw,34px);box-shadow:0 28px 100px #0009;animation:solOrderRise .28s cubic-bezier(.2,.8,.2,1)';
+ const style=document.createElement('style');
+ style.textContent='@keyframes solOrderFade{from{opacity:0}to{opacity:1}}@keyframes solOrderRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){#solNewOrderPopup,#solNewOrderPopup section{animation:none!important}}';
+ const closeX=document.createElement('button');
+ closeX.type='button';closeX.textContent='×';closeX.setAttribute('aria-label','Close order notification');
+ closeX.style.cssText='position:absolute;top:13px;right:15px;width:36px;height:36px;border:1px solid var(--line,#ddd);background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer';
  const eyebrow=document.createElement('p');
- eyebrow.textContent='SOL / STUDIO NOTIFICATION';
- eyebrow.style.cssText='font-size:10px;letter-spacing:.2em;opacity:.65;margin:0 0 12px';
+ eyebrow.textContent='SOL  /  STUDIO ALERT';
+ eyebrow.style.cssText='font-size:10px;letter-spacing:.22em;opacity:.58;margin:0 0 14px';
+ const mark=document.createElement('div');
+ mark.textContent='↗';mark.setAttribute('aria-hidden','true');
+ mark.style.cssText='width:42px;height:42px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:20px;margin:0 0 18px';
  const title=document.createElement('h2');
- title.id='solNewOrderTitle';title.textContent='NEW SOL ORDER';
- title.style.cssText='font-size:clamp(25px,6vw,36px);letter-spacing:.04em;margin:0 0 8px';
+ title.id='solNewOrderTitle';title.textContent='NEW ORDER RECEIVED';
+ title.style.cssText='font-size:clamp(24px,6vw,34px);letter-spacing:.035em;line-height:1.08;margin:0 34px 8px 0';
  const subtitle=document.createElement('p');
- subtitle.textContent='A customer just placed an order.';
- subtitle.style.cssText='opacity:.72;margin:0 0 20px';
+ subtitle.textContent='A customer has successfully completed checkout.';
+ subtitle.style.cssText='opacity:.65;font-size:13px;line-height:1.5;margin:0 0 22px';
+ const totalWrap=document.createElement('div');
+ totalWrap.style.cssText='padding:17px 18px;background:var(--card,var(--background,rgba(127,127,127,.08)));border:1px solid var(--line,#ddd);margin-bottom:18px';
+ const totalLabel=document.createElement('p');
+ totalLabel.textContent='ORDER TOTAL';totalLabel.style.cssText='font-size:9px;letter-spacing:.18em;opacity:.58;margin:0 0 6px';
  const total=document.createElement('p');
- const currency=String(order.currency||'usd').toUpperCase();
- total.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency}).format(Number(order.amount_total||0)/100);
- total.style.cssText='font-size:28px;font-weight:600;margin:0 0 18px';
+ let formattedTotal;
+ try{formattedTotal=new Intl.NumberFormat('en-US',{style:'currency',currency:String(order.currency||'usd').toUpperCase()}).format(Number(order.amount_total||0)/100)}catch(e){formattedTotal='$'+(Number(order.amount_total||0)/100).toFixed(2)}
+ total.textContent=formattedTotal;total.style.cssText='font-size:30px;font-weight:600;letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums';
+ totalWrap.append(totalLabel,total);
+ const meta=document.createElement('div');
+ meta.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0 0 18px';
  const email=document.createElement('p');
- email.textContent='Customer: '+(order.customer_email||'Not provided');
- email.style.cssText='font-size:13px;overflow-wrap:anywhere;margin:0 0 16px';
+ email.textContent='CUSTOMER  ·  '+(order.customer_email||'Email not provided');
+ email.style.cssText='font-size:12px;overflow-wrap:anywhere;margin:0';
+ const orderId=document.createElement('p');
+ orderId.textContent='ORDER  ·  '+(order.stripe_session_id?String(order.stripe_session_id).slice(-12).toUpperCase():String(order.id||'NEW').slice(0,18));
+ orderId.style.cssText='font-size:10px;letter-spacing:.08em;opacity:.58;margin:0';
+ meta.append(email,orderId);
  const items=document.createElement('div');
- items.style.cssText='border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd);padding:12px 0;margin-bottom:20px';
+ items.style.cssText='border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd);padding:15px 0;margin-bottom:16px';
  const heading=document.createElement('p');
- heading.textContent='ITEMS ORDERED';heading.style.cssText='font-size:10px;letter-spacing:.16em;opacity:.65;margin:0 0 10px';
+ const orderItems=Array.isArray(order.items)?order.items:[];
+ heading.textContent='ITEMS  ·  '+orderItems.reduce((n,item)=>n+Number(item.quantity||1),0);
+ heading.style.cssText='font-size:9px;letter-spacing:.18em;opacity:.58;margin:0 0 10px';
  items.append(heading);
- (Array.isArray(order.items)?order.items:[]).forEach(item=>{
-  const line=document.createElement('p');
-  line.textContent=(item.quantity||1)+' × '+(item.description||item.name||'SOL item');
-  line.style.cssText='font-size:13px;line-height:1.5;margin:5px 0;overflow-wrap:anywhere';
-  items.append(line);
+ if(!orderItems.length){const empty=document.createElement('p');empty.textContent='Item details are available in Studio orders.';empty.style.cssText='font-size:12px;opacity:.65;margin:0';items.append(empty)}
+ orderItems.forEach(item=>{
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:6px 0';
+  const name=document.createElement('p');
+  name.textContent=(item.quantity||1)+' × '+(item.description||item.name||'SOL item');
+  name.style.cssText='font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere;flex:1';
+  const price=document.createElement('span');
+  if(Number.isFinite(Number(item.amount_total))) {
+   try{price.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:String(item.currency||order.currency||'usd').toUpperCase()}).format(Number(item.amount_total)/100)}catch(e){price.textContent=''}
+  }
+  price.style.cssText='font-size:11px;white-space:nowrap;opacity:.7;font-variant-numeric:tabular-nums';
+  row.append(name,price);items.append(row);
  });
  const time=document.createElement('p');
- time.textContent=order.created_at?'Received '+new Date(order.created_at).toLocaleString():'New paid order';
- time.style.cssText='font-size:11px;opacity:.6;margin:0 0 18px';
+ time.textContent=order.created_at?'RECEIVED  ·  '+new Date(order.created_at).toLocaleString():'NEW PAID ORDER';
+ time.style.cssText='font-size:9px;letter-spacing:.1em;opacity:.5;margin:0 0 20px';
  const close=document.createElement('button');
  close.type='button';close.textContent='GOT IT';
- close.style.cssText='width:100%;padding:14px 18px;background:#111;color:#fff;border:0;font:inherit;font-size:11px;letter-spacing:.16em;cursor:pointer';
- close.onclick=()=>overlay.remove();
- panel.append(eyebrow,title,subtitle,total,email,items,time,close);
- overlay.append(panel);
- overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.remove()});
+ close.style.cssText='width:100%;padding:15px 18px;background:var(--text,#111);color:var(--surface,#fff);border:0;font:inherit;font-size:10px;font-weight:600;letter-spacing:.2em;cursor:pointer;transition:opacity .18s';
+ close.onmouseenter=()=>close.style.opacity='.78';close.onmouseleave=()=>close.style.opacity='1';
+ const dismiss=()=>{overlay.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=event=>{if(event.key==='Escape')dismiss()};
+ close.onclick=dismiss;closeX.onclick=dismiss;
+ overlay.addEventListener('click',event=>{if(event.target===overlay)dismiss()});
+ document.addEventListener('keydown',onKey);
+ panel.append(closeX,eyebrow,mark,title,subtitle,totalWrap,meta,items,time,close);
+ overlay.append(style,panel);
  document.body.append(overlay);
  try{close.focus()}catch(e){}
 }
