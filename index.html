@@ -1972,6 +1972,22 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 
 
 
+
+<style id="sol-order-tracking-style">
+#orders .order-card{background:var(--surface,#101014);color:var(--text,inherit);border-color:var(--line,#303037);border-radius:12px}
+#orders .order-card-head{border-color:var(--line,#303037)}
+#orders .sol-order-status{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#orders .sol-tracking-details,#orders .sol-tracking-pending{display:grid;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#303037);font-size:11px;letter-spacing:.04em}
+#orders .sol-tracking-details strong{font-size:13px;letter-spacing:.02em}
+#orders .sol-track-link{display:inline-flex;width:max-content;margin-top:4px;padding:8px 11px;border:1px solid var(--line,#555);border-radius:8px;color:inherit;text-decoration:none;font-size:10px;letter-spacing:.1em}
+#orders .sol-tracking-pending{color:var(--muted,#888)}
+#solSupplierOrdersList .sol-tracking-admin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;padding:14px;border:1px solid #393939;border-radius:10px}
+#solSupplierOrdersList .sol-tracking-admin label{display:grid;gap:5px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#aaa}
+#solSupplierOrdersList .sol-tracking-admin input,#solSupplierOrdersList .sol-tracking-admin select{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #444;border-radius:8px;background:#111;color:#fff;font:12px inherit}
+#solSupplierOrdersList .sol-tracking-admin .wide{grid-column:1/-1}
+#solSupplierOrdersList .sol-tracking-save{grid-column:1/-1;width:max-content}
+@media(max-width:520px){#solSupplierOrdersList .sol-tracking-admin{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="solDropIntro" role="dialog" aria-modal="true" aria-labelledby="solDropTitle">
@@ -2472,7 +2488,9 @@ async function loadSolOrders(){
    const date=order.created_at?new Date(order.created_at).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'Date unavailable';
    const total=new Intl.NumberFormat('en-US',{style:'currency',currency:(order.currency||'usd').toUpperCase()}).format((order.amount_total||0)/100);
    const items=Array.isArray(order.items)?order.items:[];
-   return '<article class="order-card"><div class="order-card-head"><div><div class="eyebrow">ORDER PLACED</div><div style="margin-top:6px">'+safe(date)+'</div></div><div><div class="eyebrow">STATUS</div><div style="margin-top:6px;color:#d8d8dd">'+safe(String(order.payment_status||'paid').toUpperCase())+'</div></div></div><div class="order-card-items">'+items.map(item=>safe(item.description||'SOL item')+' × '+Number(item.quantity||1)).join('<br>')+'</div><div class="order-card-total">TOTAL '+safe(total)+'</div></article>';
+   const fulfillment=String(order.fulfillment_status||'processing').replace(/_/g,' ').toUpperCase();
+   const tracking=order.tracking_url&&/^https:\/\//i.test(order.tracking_url)?'<a class="sol-track-link" href="'+safe(order.tracking_url)+'" target="_blank" rel="noopener">TRACK PACKAGE ↗</a>':'';
+   return '<article class="order-card"><div class="order-card-head"><div><div class="eyebrow">ORDER PLACED</div><div style="margin-top:6px">'+safe(date)+'</div></div><div><div class="eyebrow">ORDER STATUS</div><div class="sol-order-status" style="margin-top:6px">'+safe(fulfillment)+'</div></div></div><div class="order-card-items">'+items.map(item=>safe(item.description||'SOL item')+' × '+Number(item.quantity||1)).join('<br>')+'</div><div class="order-card-total">TOTAL '+safe(total)+'</div>'+(order.tracking_number?'<div class="sol-tracking-details"><span>TRACKING · '+safe(order.tracking_carrier||'Carrier')+'</span><strong>'+safe(order.tracking_number)+'</strong>'+tracking+'</div>':'<div class="sol-tracking-pending">Tracking details will appear here once your order ships.</div>')+'</article>';
   }).join('');
  }catch(error){console.error('SOL order history error:',error);list.innerHTML='<div class="orders-empty">We could not load your orders right now. Please try again later.</div>'}
 }
