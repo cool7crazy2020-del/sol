@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
     const admins = await adminResponse.json();
     if (!Array.isArray(admins) || !admins.length) return res.status(403).json({ error: 'Only SOL admins can prepare supplier orders.' });
     const query = new URL(SUPABASE_URL + '/rest/v1/sol_orders');
-    query.searchParams.set('select', 'id,customer_email,amount_total,currency,payment_status,shipping_details,items,created_at');
+    query.searchParams.set('select', 'id,customer_email,amount_total,currency,payment_status,shipping_details,items,created_at,fulfillment_status,tracking_number,tracking_carrier,tracking_url');
     query.searchParams.set('payment_status', 'eq.paid');
     query.searchParams.set('order', 'created_at.desc');
     query.searchParams.set('limit', '100');
