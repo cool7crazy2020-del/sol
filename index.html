@@ -3169,8 +3169,9 @@ html[data-sol-theme="dark"] #cartItems .sol-cart-color-choice.is-active{backgrou
 </style>
 
 <style id="sol-all-pieces-card-background">
-/* Match the All Pieces CTA surface to the collection cards without changing its dimensions. */
-.sol-all-pieces-link{background:#141418;border-color:#25252b}
-.sol-all-pieces-link:hover{background:#1a1a1f;border-color:#c7c7cc}
+/* Use the chrome collection-card artwork as the All Pieces CTA background; preserve its dimensions. */
+.sol-all-pieces-link{background:#08090b url('/assets/category-chrome-tee.svg') center/cover no-repeat;border-color:#25252b}
+.sol-all-pieces-link:hover{background-image:linear-gradient(#0002,#0002),url('/assets/category-chrome-tee.svg');border-color:#c7c7cc}
+.sol-all-pieces-link-label{color:#d0d0d4}
 </style>
 </body></html>
