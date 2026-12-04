@@ -1,24 +1,6 @@
 chrome.runtime.onInstalled.addListener(()=>{if(chrome.sidePanel?.setPanelBehavior)chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:true}).catch(()=>{});});
 
-const pending = new Set();
-chrome.downloads.onCreated.addListener(item=>{
-  const ref=item.referrer||"";
-  const url=item.url||"";
-  if(/tapstitch\.com/i.test(ref)||/tapstitch\.com/i.test(url)) pending.add(item.id);
-});
-chrome.downloads.onChanged.addListener(async delta=>{
-  if(!pending.has(delta.id)||delta.state?.current!=="complete")return;
-  pending.delete(delta.id);
-  try{
-    const [item]=await chrome.downloads.search({id:delta.id});
-    if(!item?.url)throw Error("Could not read the Tapstitch download URL.");
-    const response=await fetch(item.url,{credentials:"include"});
-    if(!response.ok)throw Error("Tapstitch ZIP request failed ("+response.status+").");
-    const images=await unzipImages(await response.arrayBuffer());
-    if(!images.length)throw Error("The ZIP contained no supported image files.");
-    chrome.runtime.sendMessage({type:"SOL_TAPSTITCH_ZIP_READY",images,filename:item.filename||"Tapstitch mockups.zip"},()=>{});
-  }catch(e){chrome.runtime.sendMessage({type:"SOL_TAPSTITCH_ZIP_ERROR",error:e.message||"Could not process the mockup ZIP."},()=>{});}
-});
+chrome.runtime.onMessage.addListener((message,sender)=>{if(message.type!=="SOL_TAPSTITCH_ZIP_BYTES"||!message.buffer)return; (async()=>{try{const images=await unzipImages(message.buffer);if(!images.length)throw Error("ZIP contained no supported image files.");chrome.runtime.sendMessage({type:"SOL_TAPSTITCH_ZIP_READY",images,filename:"Tapstitch mockups.zip"},()=>{});}catch(e){chrome.runtime.sendMessage({type:"SOL_TAPSTITCH_ZIP_ERROR",error:e.message||"Could not process the mockup ZIP."},()=>{});}})();});
 async function unzipImages(buffer){
   const data=new Uint8Array(buffer),view=new DataView(buffer);let eocd=-1;
   for(let p=data.length-22;p>=Math.max(0,data.length-65558);p--){if(view.getUint32(p,true)===0x06054b50){eocd=p;break;}}
