@@ -2107,8 +2107,11 @@ function solImageUrl(src){
  return value;
 }
 function solImageList(p,color){
- const colorList=color&&p.colorImages&&Array.isArray(p.colorImages[color])?p.colorImages[color]:[];
- return [...new Set([...(colorList||[]),...(Array.isArray(p.images)?p.images:[]),p.image].filter(x=>typeof x==="string"&&x.trim()&&/^(https?:\/\/|data:image\/)/i.test(x.trim())).map(solImageUrl))];
+ const shared=Array.isArray(p.images)?p.images:[];
+ const specific=color&&p.colorImages&&Array.isArray(p.colorImages[color])?p.colorImages[color]:[];
+ const list=[...shared,...specific];
+ if(!list.length&&p.image)list.push(p.image);
+ return [...new Set(list.filter(x=>typeof x==="string"&&x.trim()&&/^(https?:\/\/|data:image\/)/i.test(x.trim())).map(solImageUrl))];
 }
 function solImageFallbackAttr(p,color){
  const list=solImageList(p,color);
