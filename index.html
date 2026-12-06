@@ -2147,9 +2147,13 @@ function card(p){return '<article class="product" data-id="'+safe(p.id)+'" role=
 function render(){let live=products.filter(p=>p.hidden!==true);const featured=$('featured');if(featured)featured.innerHTML=live.slice(0,4).map(card).join('')||'<p class="muted">No products yet.</p>';const allPieces=$('allPiecesProducts');if(allPieces)allPieces.innerHTML=live.map(card).join('')||'<p class="muted">No products yet.</p>';let list=live.filter(p=>filter==='All'||p.category===filter),sort=$('sort')?.value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);const allProducts=$('allProducts');if(allProducts)allProducts.innerHTML=list.map(card).join('')||'<p class="muted">No products in this category yet.</p>';const saved=wishlist.map(id=>live.find(p=>String(p.id)===String(id))).filter(Boolean);const wishlistProducts=$('wishlistProducts');if(wishlistProducts)wishlistProducts.innerHTML=saved.map(card).join('')||'<div class="empty-state" style="grid-column:1/-1"><h2>Nothing saved yet.</h2><p>Keep the pieces that catch your eye close.</p><button class="button dark" onclick="go(\'shop\')">Explore the collection</button></div>';if($('wishlistCountLabel'))$('wishlistCountLabel').textContent=saved.length+' SAVED '+(saved.length===1?'PIECE':'PIECES');if($('wishCount'))$('wishCount').textContent=wishlist.length;[featured,allPieces,allProducts,wishlistProducts].filter(Boolean).forEach(bindProductCards);if($('bagCount'))$('bagCount').textContent=cart.length;renderCart()}
 let studioTapCount=0,studioTapTimer=null;
 function finishPendingTapImport(){
- let data;
- try{data=JSON.parse(sessionStorage.getItem('sol-pending-tap-import')||'null')}catch(e){sessionStorage.removeItem('sol-pending-tap-import');return false}
+ let data=window.__solPendingTapImportData||null;
+ if(!data){
+  try{data=JSON.parse(sessionStorage.getItem('sol-pending-tap-import')||'null')}catch(e){sessionStorage.removeItem('sol-pending-tap-import');return false}
+ }
  if(!data)return false;
+ window.__solPendingTapImportData=null;
+ try{sessionStorage.removeItem('sol-pending-tap-import')}catch(e){}
  showTapImportChoice(data);
  return true;
 }
@@ -2295,13 +2299,10 @@ window.addEventListener('message',function(event){
   console.warn('SOL mockup bridge received an invalid image payload');
   return;
  }
- try{
-  sessionStorage.setItem('sol-pending-tap-import',JSON.stringify(data));
-  showStudioImportGate();
- }catch(error){
-  console.error('SOL mockup bridge could not store the import:',error);
-  alert('Selected mockups could not be passed to SOL. Please try fewer images.');
- }
+ // Keep image payloads in memory: sessionStorage has a small quota and fails
+ // for larger mockup batches. The existing passcode/product flow runs in this tab.
+ window.__solPendingTapImportData=data;
+ showStudioImportGate();
 });
 
 function receiveTapImport(){
