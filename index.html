@@ -2285,6 +2285,25 @@ function applyTapImport(data){
  $('extractorStatus').textContent='Added photo group '+importedPhotoSets.length+' with '+data.images.length+' image(s). Assign its color in the Photo groups section.'+(data.item?' · item '+data.item:'')+(data.colors?.length?' · '+data.colors.length+' color options detected':'')+(data.sizes?.length?' · '+data.sizes.length+' sizes detected':'');
  saveImportDraft();$('productForm').scrollIntoView({behavior:'smooth',block:'start'});
 }
+// SOL extractor bridge: accept selected mockups sent by the extension content script.
+window.addEventListener('message',function(event){
+ if(event.source!==window||event.origin!==location.origin)return;
+ const message=event.data;
+ if(!message||message.type!=='SOL_IMPORT_SELECTED_MOCKUPS')return;
+ const data=message.data;
+ if(!data||!Array.isArray(data.images)||!data.images.length||!data.images.every(image=>typeof image==='string'&&image.startsWith('data:image/'))){
+  console.warn('SOL mockup bridge received an invalid image payload');
+  return;
+ }
+ try{
+  sessionStorage.setItem('sol-pending-tap-import',JSON.stringify(data));
+  showStudioImportGate();
+ }catch(error){
+  console.error('SOL mockup bridge could not store the import:',error);
+  alert('Selected mockups could not be passed to SOL. Please try fewer images.');
+ }
+});
+
 function receiveTapImport(){
  const hashPrefix='#tapstitch-import=';
  const queryPayload=new URLSearchParams(location.search).get('sol-import');
