@@ -2305,19 +2305,6 @@ function receiveTapImport(){
  showStudioImportGate();
 }
 
-// Receive mockups from the SOL browser extension after the storefront has loaded.
-window.addEventListener('message',event=>{
- if(event.source!==window||event.origin!==location.origin)return;
- const message=event.data;
- if(message?.type!=='SOL_IMPORT_SELECTED_MOCKUPS'||!message.data)return;
- const data=message.data;
- if(!Array.isArray(data.images)||!data.images.length||data.images.some(url=>typeof url!=='string'||!/^https?:\\/\\//i.test(url)))return;
- try{
-  sessionStorage.setItem('sol-pending-tap-import',JSON.stringify(data));
-  showStudioImportGate();
- }catch(error){console.error('SOL mockup handoff failed:',error)}
-});
-
 $('resetForm').onclick=clearForm;
 $('exportCatalog').onclick=()=>{const blob=new Blob([JSON.stringify({brand:'SOL',version:1,products},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sol-products.json';a.click();URL.revokeObjectURL(url);toast('Catalog exported')};
 $('importCatalog').onclick=()=>$('catalogFile').click();
