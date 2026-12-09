@@ -25,7 +25,7 @@ $("send").onclick=async()=>{
   if(!data)return;const selected=[...$("preview").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.dataset.url);
   if(!selected.length){$("status").textContent="Select at least one mockup.";return;}
   const chosen={...data,images:selected,colorVariants:(data.colorVariants||[]).map(v=>({...v,images:(v.images||[]).filter(x=>selected.includes(x))})).filter(v=>v.images.length)};
-  const url=new URL("https://shopsol.vercel.app/");url.hash="tapstitch-import="+encodeURIComponent(JSON.stringify(chosen));await chrome.tabs.create({url:url.href});$("status").textContent="SOL opened with "+selected.length+" selected mockup(s).";
+  const url=new URL("https://shopsol.vercel.app/");url.searchParams.set("sol-import",JSON.stringify(chosen));url.searchParams.set("sol-import-unlocked","1");await chrome.tabs.create({url:url.href});$("status").textContent="SOL opened with "+selected.length+" selected mockup(s).";
 };
 $("downloadZip").onclick=async()=>{
   try{const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});if(!tab?.url||!/tapstitch\.com/.test(tab.url))throw Error("Open the Tapstitch product page first.");
