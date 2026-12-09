@@ -2179,7 +2179,7 @@ async function openStudioGate(){
   toast('Sign in with the SOL admin account to access Studio.');
  }catch(error){toast('Could not verify admin access. Please sign in again.')}
 }
-async function showStudioImportGate(){
+async async function showStudioImportGate(){
  try{
   if(await solCheckAdmin()){finishPendingTapImport();return}
   toast('Sign in with the SOL admin account to import products.');
