@@ -2173,24 +2173,17 @@ function showTapImportChoice(data){
  modal.querySelector('#solImportAddExisting').onclick=()=>{const id=modal.querySelector('#solImportExistingProduct').value;const product=products.find(p=>String(p.id)===String(id));if(!product){toast('Choose a product first');return}finish();editProduct(product.id);applyTapImport(data)};
  modal.querySelector('#solImportCancelChoice').onclick=()=>modal.remove();
 }
-function openStudioGate(){
- if(sessionStorage.getItem('sol-studio-unlocked')==='yes'){go('studio');finishPendingTapImport();return}
- const entered=window.prompt('SOL Studio passcode');
- if(entered===null)return;
- if(entered==='solstuff'){sessionStorage.setItem('sol-studio-unlocked','yes');toast('Studio unlocked');go('studio');finishPendingTapImport()}
- else toast('Incorrect passcode');
+async function openStudioGate(){
+ try{
+  if(await solCheckAdmin()){go('studio',{adminVerified:true});finishPendingTapImport();return}
+  toast('Sign in with the SOL admin account to access Studio.');
+ }catch(error){toast('Could not verify admin access. Please sign in again.')}
 }
-function showStudioImportGate(){
- if(sessionStorage.getItem('sol-studio-unlocked')==='yes'){finishPendingTapImport();return}
- const existing=document.getElementById('solImportGate');if(existing)existing.remove();
- const gate=document.createElement('div');gate.id='solImportGate';
- gate.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:20px';
- gate.innerHTML='<form style="width:min(100%,380px);background:#111;color:#fff;border:1px solid #444;padding:28px;box-shadow:0 20px 80px #000"><div style="font-size:11px;letter-spacing:.2em;color:#aaa;margin-bottom:12px">SOL / PRIVATE STUDIO</div><h2 style="margin:0 0 8px;font-size:24px">Unlock to create product</h2><p style="color:#aaa;font-size:13px;margin:0 0 18px">Your Tapstitch product is ready to import.</p><input id="solImportPass" type="password" autocomplete="current-password" placeholder="Studio passcode" style="box-sizing:border-box;width:100%;padding:14px;background:#080808;color:#fff;border:1px solid #555;margin-bottom:10px"><p id="solImportError" style="color:#f88;font-size:12px;min-height:16px;margin:0 0 12px"></p><button type="submit" style="width:100%;padding:14px;background:#fff;color:#000;border:0;font-weight:700;cursor:pointer">Open new product</button><button type="button" id="solImportCancel" style="width:100%;padding:12px;margin-top:8px;background:transparent;color:#aaa;border:1px solid #444;cursor:pointer">Cancel</button></form>';
- document.body.appendChild(gate);
- const form=gate.querySelector('form'),input=gate.querySelector('#solImportPass');
- input.focus();
- form.addEventListener('submit',e=>{e.preventDefault();if(input.value==='solstuff'){sessionStorage.setItem('sol-studio-unlocked','yes');gate.remove();finishPendingTapImport()}else{gate.querySelector('#solImportError').textContent='Incorrect passcode. Try again.';input.select()}});
- gate.querySelector('#solImportCancel').addEventListener('click',()=>gate.remove());
+async function showStudioImportGate(){
+ try{
+  if(await solCheckAdmin()){finishPendingTapImport();return}
+  toast('Sign in with the SOL admin account to import products.');
+ }catch(error){toast('Could not verify admin access. Please sign in again.')}
 }
 $('copyrightHotspot').addEventListener('click',()=>{
  studioTapCount++;
@@ -2199,7 +2192,7 @@ $('copyrightHotspot').addEventListener('click',()=>{
  studioTapTimer=setTimeout(()=>{studioTapCount=0},1800);
 });
 function go(id,options={}){
- if(id==='studio'&&sessionStorage.getItem('sol-studio-unlocked')!=='yes'){openStudioGate();return}
+ if(id==='studio'&&!options.adminVerified&&!solIsAdmin){openStudioGate();return}
  if(!options.fromHistory){const state={solPage:id};if(options.productId)state.solProductId=options.productId;history.pushState(state,'',options.productId?'#product='+encodeURIComponent(options.productId):'#'+id)}
  const target=$(id);
  if(!target){console.error('SOL page not found:',id);return}
