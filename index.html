@@ -1,16 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>
-(function(){
- try{
-  var params=new URLSearchParams(window.location.search);
-  if(params.has('sol-import')&&params.get('sol-import-unlocked')!=='1'){
-   window.location.replace('/tapstitch-import.html'+window.location.search+window.location.hash);
-  }
- }catch(error){console.error('SOL import handoff redirect failed:',error)}
-})();
-</script>
 <meta charset="utf-8"><meta name="google-site-verification" content="QU9FcsCs2C0AVMqrSPUdnStYhjVI1ttmVrdfRzS3C0A" /><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/assets/favicon.png"><link rel="shortcut icon" href="/assets/favicon.svg?v=2"><meta name="application-name" content="sol"><meta name="theme-color" content="#090909"><meta name="description" content="Shop sol independent streetwear: contemporary tees, hoodies, zip-ups, and bottoms. Discover the latest SOL collections."><meta name="robots" content="index,follow"><link rel="canonical" href="https://shopsol.vercel.app/"><meta property="og:type" content="website"><meta property="og:site_name" content="sol"><meta property="og:url" content="https://shopsol.vercel.app/"><meta property="og:title" content="sol — Independent Streetwear"><meta property="og:description" content="Shop sol independent streetwear, including tees, hoodies, zip-ups, and bottoms."><meta property="og:image" content="https://shopsol.vercel.app/assets/sol-logo.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"sol","alternateName":"sol — Independent Streetwear","url":"https://shopsol.vercel.app/"}</script><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="sol — Independent Streetwear"><meta name="twitter:description" content="Shop sol independent streetwear, including tees, hoodies, zip-ups, and bottoms."><meta name="twitter:image" content="https://shopsol.vercel.app/assets/sol-logo.jpg">
@@ -2259,14 +2249,14 @@ function showTapImportChoice(data){
 async function openStudioGate(){
  try{
   if(await solCheckAdmin()){go('studio',{adminVerified:true});finishPendingTapImport();return}
-  toast('Sign in with the SOL admin account to access Studio.');
- }catch(error){toast('Could not verify admin access. Please sign in again.')}
+  toast('This signed-in account is not listed in SOL admin access.');
+ }catch(error){console.error('SOL admin verification failed:',error);toast(error.message||'Could not verify admin access.')}
 }
 async function showStudioImportGate(){
  try{
   if(await solCheckAdmin()){finishPendingTapImport();return}
   toast('Sign in with the SOL admin account to import products.');
- }catch(error){toast('Could not verify admin access. Please sign in again.')}
+ }catch(error){console.error('SOL import admin verification failed:',error);toast(error.message||'Could not verify admin access.')}
 }
 $('copyrightHotspot').addEventListener('click',()=>{
  studioTapCount++;
@@ -2674,7 +2664,17 @@ async function solLoadCustomerMessages(){
  }catch(error){status.textContent=error.message||'Could not load messages.'}
 }
 $('solMessagesRefresh')?.addEventListener('click',solLoadCustomerMessages);
-async function solCheckAdmin(){if(!solDb)return false;const {data:{user}}=await solDb.auth.getUser();if(!user)return false;const {data,error}=await solDb.from('sol_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;solIsAdmin=!!data;return solIsAdmin}
+async function solCheckAdmin(){
+ if(!solDb)throw new Error('Supabase client is not initialized. Check the deployed Supabase URL and publishable key.');
+ const {data:sessionData,error:sessionError}=await solDb.auth.getSession();
+ if(sessionError)throw new Error('Could not read the current Supabase session: '+sessionError.message);
+ const user=sessionData?.session?.user;
+ if(!user){solIsAdmin=false;return false}
+ const {data,error}=await solDb.from('sol_admins').select('user_id').eq('user_id',user.id).limit(1);
+ if(error)throw new Error('Admin membership lookup failed ('+(error.code||'Supabase')+'): '+error.message);
+ solIsAdmin=Array.isArray(data)&&data.some(row=>row.user_id===user.id);
+ return solIsAdmin
+}
 async function solUploadImage(src,id,index){if(!solDb||!solIsAdmin||!String(src||'').startsWith('data:'))return src;const response=await fetch(src);const blob=await response.blob();const ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');const path=id+'/'+Date.now()+'-'+index+'.'+ext;const {error}=await solDb.storage.from('sol-products').upload(path,blob,{upsert:true,contentType:blob.type||'image/jpeg'});if(error)throw error;return solDb.storage.from('sol-products').getPublicUrl(path).data.publicUrl}
 async function solPrepareProduct(p){let i=0;const replace=async value=>solUploadImage(value,p.id,++i);p.image=await replace(p.image);p.images=await Promise.all((p.images||[]).map(replace));for(const color of Object.keys(p.colorImages||{}))p.colorImages[color]=await Promise.all(p.colorImages[color].map(replace));return p}
 async function solSaveProduct(p){if(!solDb)throw new Error('Shared publishing is not configured');if(!solIsAdmin)throw new Error('Sign in with the SOL admin account before publishing');const ready=await solPrepareProduct({...p});const {error}=await solDb.from('sol_products').upsert({id:ready.id,name:ready.name,category:ready.category,price:ready.price,data:ready,is_published:ready.hidden!==true,updated_at:new Date().toISOString()});if(error)throw error;return ready}
