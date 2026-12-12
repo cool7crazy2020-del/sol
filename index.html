@@ -2347,12 +2347,15 @@ $('checkout').onclick=async()=>{
    if(typeof solSetAccountMode==='function')solSetAccountMode('signin');
    solOpenAccount();return;
   }
-  let eligibility;
-  try{eligibility=await window.solCheckEarlyAccess(null)}catch(accessError){
-   button.disabled=false;button.textContent='Continue to checkout';window.solOpenEarlyAccess();return;
-  }
-  if(!eligibility.admin&&!eligibility.hasAccess){
-   button.disabled=false;button.textContent='Continue to checkout';window.solOpenEarlyAccess();return;
+  const solPublicLaunchOpen=Date.now()>=Date.parse('2026-12-13T05:00:00.000Z');
+  if(!solPublicLaunchOpen){
+   let eligibility;
+     try{eligibility=await window.solCheckEarlyAccess(null)}catch(accessError){
+      button.disabled=false;button.textContent='Continue to checkout';window.solOpenEarlyAccess();return;
+     }
+     if(!eligibility.admin&&!eligibility.hasAccess){
+      button.disabled=false;button.textContent='Continue to checkout';window.solOpenEarlyAccess();return;
+     }
   }
   button.textContent='Preparing checkout…';
   const response=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({items:cart.map(item=>({id:String(item.id),size:String(item.size||'One size'),color:String(item.color||'')}))})});
