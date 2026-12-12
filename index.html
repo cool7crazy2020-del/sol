@@ -2456,7 +2456,7 @@ themeToggle.addEventListener('click',()=>{savedTheme=savedTheme==='dark'?'light'
 saveWishlist();render();
 restoreImportDraft();
 document.querySelectorAll('#productForm input,#productForm textarea,#productForm select').forEach(el=>el.addEventListener('input',saveImportDraft));
-receiveTapImport();
+// Import handoff is started after the Supabase client has initialized.
 
 
 /* Studio-only device preview controls. These controls are injected only after the private Studio gate is passed. */
@@ -2606,6 +2606,8 @@ $('solAccountSubmit').addEventListener('click',async()=>{const email=$('solAccou
 $('solAccountSignOut').addEventListener('click',async()=>{if(!solDb)return;const {error}=await solDb.auth.signOut();if(error){$('solAccountStatus').textContent=error.message;return}solShowAccount(null);solSetAccountMode('signup');$('solAccountStatus').textContent='You have been signed out.'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('solAccountModal').style.display==='flex')solCloseAccount()});
 try{if(window.supabase?.createClient&&window.SOL_SUPABASE_URL&&window.SOL_SUPABASE_PUBLISHABLE_KEY)solDb=window.supabase.createClient(window.SOL_SUPABASE_URL,window.SOL_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(error){console.error('SOL cloud setup:',error)}
+// Process any Tapstitch handoff only after solDb has been declared and initialized.
+receiveTapImport();
 let solPendingMessageAfterSignIn=false;
 function solOpenFeedbackModal(){
  const modal=$('solFeedbackModal');if(!modal)return;
