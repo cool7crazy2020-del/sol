@@ -1993,35 +1993,81 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 @media(max-width:560px){.sol-drop-inner{border-radius:15px;padding:34px 22px}.sol-drop-message{font-size:12px}}
 </style>
 <style id="sol-drop-simple-modal">
-/* Plain announcement modal: keep the current storefront visible behind it. */
+/* SOL editorial launch modal — static styling, storefront remains visible. */
 #solDropIntro{
  position:fixed!important;inset:0!important;z-index:2147483600!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
  padding:20px!important;box-sizing:border-box!important;
- background:rgba(0,0,0,.42)!important;
- -webkit-backdrop-filter:blur(2px)!important;backdrop-filter:blur(2px)!important;
- color:#f5f4f1!important;overflow:auto!important;isolation:auto!important;
+ background:rgba(5,6,8,.48)!important;
+ -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;
+ color:#f5f4f1!important;overflow:auto!important;isolation:isolate!important;
  opacity:1;visibility:visible;transition:none!important;
 }
 #solDropIntro:before,#solDropIntro:after{content:none!important;display:none!important;animation:none!important;background:none!important}
 #solDropIntro.sol-drop-hidden{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #solDropIntro .sol-drop-inner{
- position:relative!important;z-index:1!important;
- width:min(100%,460px)!important;max-height:calc(100vh - 40px)!important;overflow:auto!important;
- box-sizing:border-box!important;padding:34px 30px!important;margin:auto!important;
- border:1px solid #45454b!important;border-radius:12px!important;
- background:#111113!important;box-shadow:0 18px 60px rgba(0,0,0,.38)!important;
+ position:relative!important;z-index:1!important;isolation:isolate!important;
+ width:min(100%,490px)!important;max-height:calc(100vh - 40px)!important;overflow:hidden!important;
+ box-sizing:border-box!important;padding:42px 38px 36px!important;margin:auto!important;
+ border:1px solid rgba(225,229,238,.42)!important;border-radius:4px!important;
+ background:
+  radial-gradient(ellipse at 50% -22%,rgba(224,231,245,.23),transparent 58%),
+  linear-gradient(145deg,#22242a 0%,#111216 48%,#08090b 100%)!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12)!important;
  text-align:center!important;animation:none!important;transform:none!important;filter:none!important;
 }
-#solDropIntro .sol-drop-brand{margin:0 0 14px!important;color:#aaa!important;text-shadow:none!important;letter-spacing:.35em!important}
-#solDropIntro .sol-drop-title{font:500 clamp(29px,5vw,43px)/1.08 'DM Sans',sans-serif!important;letter-spacing:-.045em!important;margin:0 auto 16px!important;color:#f5f4f1!important}
-#solDropIntro .sol-drop-title span{display:inline!important;background:none!important;color:#f5f4f1!important;-webkit-text-fill-color:#f5f4f1!important;animation:none!important;filter:none!important}
-#solDropIntro .sol-drop-sub{margin:0 0 9px!important;color:#c9c9ce!important;font-size:9px!important;letter-spacing:.18em!important}
-#solDropIntro .sol-drop-countdown{margin:0 0 12px!important;color:#f1f1f1!important;font-size:11px!important;letter-spacing:.12em!important;text-shadow:none!important}
-#solDropIntro .sol-drop-message{max-width:360px!important;margin:0 auto 22px!important;color:#bdbdc4!important;font:400 12px/1.7 'DM Sans',sans-serif!important}
-#solViewWebsite{min-width:0!important;padding:13px 19px!important;border:1px solid #eee!important;border-radius:3px!important;background:#eee!important;color:#111!important;box-shadow:none!important;font:600 9px 'DM Sans',sans-serif!important;letter-spacing:.16em!important;transition:none!important}
-#solViewWebsite:hover{background:#fff!important;color:#111!important;box-shadow:none!important;transform:none!important}
-@media(max-width:560px){#solDropIntro .sol-drop-inner{padding:28px 21px!important;border-radius:10px!important}#solDropIntro .sol-drop-title{font-size:30px!important}#solDropIntro .sol-drop-message{font-size:11px!important}}
+#solDropIntro .sol-drop-inner:before{
+ content:"";position:absolute;top:0;left:0;right:0;height:2px;
+ background:linear-gradient(90deg,transparent 0%,#777d89 18%,#fff 50%,#777d89 82%,transparent 100%);
+}
+#solDropIntro .sol-drop-inner:after{
+ content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.055);pointer-events:none;
+}
+#solDropIntro .sol-drop-brand{
+ position:relative;margin:0 0 24px!important;color:#c9cbd1!important;
+ text-shadow:none!important;letter-spacing:.62em!important;padding-left:.62em!important;
+ font-size:9px!important;font-weight:600!important;
+}
+#solDropIntro .sol-drop-title{
+ position:relative;font:500 clamp(32px,5.4vw,48px)/.98 'Bodoni Moda',Georgia,serif!important;
+ letter-spacing:-.045em!important;margin:0 auto 20px!important;text-transform:uppercase!important;
+ color:#f7f7f5!important;
+}
+#solDropIntro .sol-drop-title span{
+ display:block!important;background:linear-gradient(105deg,#858991 0%,#fff 28%,#b8bbc2 52%,#f5f5f4 72%,#858991 100%)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:none!important;filter:none!important;
+}
+#solDropIntro .sol-drop-sub{
+ margin:0 0 13px!important;color:#d9dbe0!important;font-size:9px!important;
+ letter-spacing:.24em!important;font-weight:600!important;
+}
+#solDropIntro .sol-drop-countdown{
+ display:inline-block!important;margin:0 auto 18px!important;padding:9px 13px!important;
+ border:1px solid rgba(220,225,235,.22)!important;background:rgba(255,255,255,.045)!important;
+ color:#f0f1f3!important;font-size:9px!important;letter-spacing:.16em!important;
+ text-shadow:none!important;font-variant-numeric:tabular-nums!important;
+}
+#solDropIntro .sol-drop-message{
+ position:relative;max-width:350px!important;margin:0 auto 26px!important;
+ color:#bfc1c8!important;font:400 12px/1.85 'DM Sans',sans-serif!important;letter-spacing:.025em!important;
+}
+#solViewWebsite{
+ position:relative;z-index:2;min-width:0!important;padding:14px 23px!important;
+ border:1px solid #e6e7ea!important;border-radius:2px!important;
+ background:linear-gradient(110deg,#d7d9de,#fff 48%,#c5c8cf)!important;
+ color:#101115!important;box-shadow:0 7px 24px rgba(0,0,0,.24)!important;
+ font:700 9px 'DM Sans',sans-serif!important;letter-spacing:.19em!important;
+ transition:none!important;
+}
+#solViewWebsite:hover{background:#fff!important;color:#101115!important;box-shadow:0 7px 24px rgba(0,0,0,.24)!important;transform:none!important}
+@media(max-width:560px){
+ #solDropIntro{padding:16px!important}
+ #solDropIntro .sol-drop-inner{padding:36px 24px 30px!important;border-radius:3px!important}
+ #solDropIntro .sol-drop-title{font-size:clamp(30px,8vw,40px)!important}
+ #solDropIntro .sol-drop-message{font-size:11px!important}
+}
 </style>
 </head>
 <body>
