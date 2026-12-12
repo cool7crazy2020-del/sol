@@ -1992,6 +1992,37 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 #solViewWebsite{min-width:220px;padding:17px 26px}
 @media(max-width:560px){.sol-drop-inner{border-radius:15px;padding:34px 22px}.sol-drop-message{font-size:12px}}
 </style>
+<style id="sol-drop-simple-modal">
+/* Plain announcement modal: keep the current storefront visible behind it. */
+#solDropIntro{
+ position:fixed!important;inset:0!important;z-index:2147483600!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:20px!important;box-sizing:border-box!important;
+ background:rgba(0,0,0,.42)!important;
+ -webkit-backdrop-filter:blur(2px)!important;backdrop-filter:blur(2px)!important;
+ color:#f5f4f1!important;overflow:auto!important;isolation:auto!important;
+ opacity:1;visibility:visible;transition:none!important;
+}
+#solDropIntro:before,#solDropIntro:after{content:none!important;display:none!important;animation:none!important;background:none!important}
+#solDropIntro.sol-drop-hidden{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#solDropIntro .sol-drop-inner{
+ position:relative!important;z-index:1!important;
+ width:min(100%,460px)!important;max-height:calc(100vh - 40px)!important;overflow:auto!important;
+ box-sizing:border-box!important;padding:34px 30px!important;margin:auto!important;
+ border:1px solid #45454b!important;border-radius:12px!important;
+ background:#111113!important;box-shadow:0 18px 60px rgba(0,0,0,.38)!important;
+ text-align:center!important;animation:none!important;transform:none!important;filter:none!important;
+}
+#solDropIntro .sol-drop-brand{margin:0 0 14px!important;color:#aaa!important;text-shadow:none!important;letter-spacing:.35em!important}
+#solDropIntro .sol-drop-title{font:500 clamp(29px,5vw,43px)/1.08 'DM Sans',sans-serif!important;letter-spacing:-.045em!important;margin:0 auto 16px!important;color:#f5f4f1!important}
+#solDropIntro .sol-drop-title span{display:inline!important;background:none!important;color:#f5f4f1!important;-webkit-text-fill-color:#f5f4f1!important;animation:none!important;filter:none!important}
+#solDropIntro .sol-drop-sub{margin:0 0 9px!important;color:#c9c9ce!important;font-size:9px!important;letter-spacing:.18em!important}
+#solDropIntro .sol-drop-countdown{margin:0 0 12px!important;color:#f1f1f1!important;font-size:11px!important;letter-spacing:.12em!important;text-shadow:none!important}
+#solDropIntro .sol-drop-message{max-width:360px!important;margin:0 auto 22px!important;color:#bdbdc4!important;font:400 12px/1.7 'DM Sans',sans-serif!important}
+#solViewWebsite{min-width:0!important;padding:13px 19px!important;border:1px solid #eee!important;border-radius:3px!important;background:#eee!important;color:#111!important;box-shadow:none!important;font:600 9px 'DM Sans',sans-serif!important;letter-spacing:.16em!important;transition:none!important}
+#solViewWebsite:hover{background:#fff!important;color:#111!important;box-shadow:none!important;transform:none!important}
+@media(max-width:560px){#solDropIntro .sol-drop-inner{padding:28px 21px!important;border-radius:10px!important}#solDropIntro .sol-drop-title{font-size:30px!important}#solDropIntro .sol-drop-message{font-size:11px!important}}
+</style>
 </head>
 <body>
 <div id="solDropIntro" role="dialog" aria-modal="true" aria-labelledby="solDropTitle">
@@ -2883,42 +2914,23 @@ initSolCloud();
  const intro=document.getElementById('solDropIntro');
  const button=document.getElementById('solViewWebsite');
  const footerButton=document.getElementById('solDropFooterButton');
- const key='sol-drop-day-intro-seen-v1';
  if(!intro||!button)return;
  const closeIntro=()=>{
   intro.classList.add('sol-drop-hidden');
   button.blur();
  };
  const openIntro=()=>{
-  document.documentElement.classList.remove('sol-drop-seen');
   intro.classList.remove('sol-drop-hidden');
-  intro.querySelector('.sol-drop-inner')?.classList.remove('sol-drop-replay');
-  void intro.offsetWidth;
-  intro.querySelector('.sol-drop-inner')?.classList.add('sol-drop-replay');
  };
- // Show the announcement on every fresh website visit; closing it only dismisses this visit.
- button.addEventListener('click',()=>{
-  if(button.disabled)return;
-  button.disabled=true;
-  const transition=document.getElementById('solEnterTransition');
-  if(!transition||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   closeIntro();button.disabled=false;return;
-  }
-  transition.classList.remove('active');
-  void transition.offsetWidth;
-  transition.classList.add('active');
-  window.setTimeout(()=>{
-   /* Hide the drop page instantly under the final animation frame, then reveal the store. */
-   closeIntro();
-   transition.classList.remove('active','exit');
-   button.disabled=false;
-  },2000);
- });
+ button.addEventListener('click',closeIntro);
  footerButton?.addEventListener('click',openIntro);
+ intro.addEventListener('click',event=>{
+  if(event.target===intro)closeIntro();
+ });
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&!intro.classList.contains('sol-drop-hidden'))closeIntro();
  });
-})();
+})();;
 </script>
 <style id="SOL_MICRO_INTERACTIONS">
 /* SOL interaction polish — intentionally more visible, still smooth and restrained. */
