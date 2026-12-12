@@ -2007,8 +2007,8 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 #solDropIntro.sol-drop-hidden{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #solDropIntro .sol-drop-inner{
  position:relative!important;z-index:1!important;isolation:isolate!important;
- width:min(100%,490px)!important;max-height:calc(100vh - 40px)!important;overflow:hidden!important;
- box-sizing:border-box!important;padding:42px 38px 36px!important;margin:auto!important;
+ width:min(100%,590px)!important;max-height:calc(100vh - 40px)!important;overflow:hidden!important;
+ box-sizing:border-box!important;padding:48px 42px 40px!important;margin:auto!important;
  border:1px solid rgba(225,229,238,.42)!important;border-radius:4px!important;
  background:
   radial-gradient(ellipse at 50% -18%,rgba(235,241,255,.3),transparent 48%),
@@ -2030,19 +2030,19 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
  font-size:9px!important;font-weight:600!important;
 }
 #solDropIntro .sol-drop-title{
- position:relative;font:500 clamp(32px,5.4vw,48px)/.98 'Bodoni Moda',Georgia,serif!important;
- letter-spacing:-.045em!important;margin:0 auto 20px!important;text-transform:uppercase!important;
+ position:relative;font:500 clamp(44px,7.4vw,72px)/.88 'Bodoni Moda',Georgia,serif!important;
+ letter-spacing:-.035em!important;margin:0 auto 26px!important;text-transform:uppercase!important;
  color:#f7f7f5!important;text-shadow:0 0 34px rgba(230,236,250,.18)!important;
 }
 #solDropIntro .sol-drop-title span{
- display:block!important;background:linear-gradient(105deg,#858991 0%,#fff 28%,#b8bbc2 52%,#f5f5f4 72%,#858991 100%)!important;
+ display:block!important;white-space:nowrap!important;letter-spacing:.005em!important;background:linear-gradient(105deg,#858991 0%,#fff 28%,#b8bbc2 52%,#f5f5f4 72%,#858991 100%)!important;
  background-clip:text!important;-webkit-background-clip:text!important;
  color:transparent!important;-webkit-text-fill-color:transparent!important;
  animation:none!important;filter:none!important;
 }
 #solDropIntro .sol-drop-sub{
- margin:0 0 13px!important;color:#d9dbe0!important;font-size:9px!important;
- letter-spacing:.24em!important;font-weight:600!important;
+ margin:0 0 17px!important;color:#e3e5ea!important;font-size:10px!important;
+ letter-spacing:.32em!important;font-weight:600!important;
 }
 #solDropIntro .sol-drop-countdown{
  display:inline-block!important;margin:0 auto 18px!important;padding:9px 13px!important;
@@ -2051,8 +2051,8 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
  text-shadow:none!important;font-variant-numeric:tabular-nums!important;
 }
 #solDropIntro .sol-drop-message{
- position:relative;max-width:350px!important;margin:0 auto 26px!important;
- color:#bfc1c8!important;font:400 12px/1.85 'DM Sans',sans-serif!important;letter-spacing:.025em!important;
+ position:relative;max-width:390px!important;margin:0 auto 30px!important;
+ color:#bfc1c8!important;font:400 13px/1.8 'DM Sans',sans-serif!important;letter-spacing:.045em!important;
 }
 #solViewWebsite{
  position:relative;z-index:2;min-width:0!important;padding:14px 23px!important;
@@ -2065,8 +2065,8 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 #solViewWebsite:hover{background:#fff!important;color:#101115!important;box-shadow:0 7px 24px rgba(0,0,0,.24)!important;transform:none!important}
 @media(max-width:560px){
  #solDropIntro{padding:16px!important}
- #solDropIntro .sol-drop-inner{padding:36px 24px 30px!important;border-radius:3px!important}
- #solDropIntro .sol-drop-title{font-size:clamp(30px,8vw,40px)!important}
+ #solDropIntro .sol-drop-inner{padding:38px 20px 32px!important;border-radius:3px!important}
+ #solDropIntro .sol-drop-title{font-size:clamp(35px,9vw,54px)!important}
  #solDropIntro .sol-drop-message{font-size:11px!important}
 }
 </style>
@@ -2074,13 +2074,13 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 <body>
 <div id="solDropIntro" role="dialog" aria-modal="true" aria-labelledby="solDropTitle">
  <div class="sol-drop-inner">
-  <p class="sol-drop-brand">SOL</p>
-  <h1 class="sol-drop-title" id="solDropTitle"><span>SOL IS</span><span>DROPPING TONIGHT!</span></h1>
-  <p class="sol-drop-sub">THE WAIT IS ALMOST OVER.</p><p class="sol-drop-countdown" id="solDropCountdown" aria-live="off">THE NEW COLLECTION LANDS AT MIDNIGHT.</p>
-  <p class="sol-drop-message">A new standard is on its way. Explore the store now, find your pieces, and be ready when SOL goes live.</p>
-  <button type="button" id="solViewWebsite">EXPLORE THE STORE</button>
+  <p class="sol-drop-brand">S O L — INDEPENDENT STREETWEAR</p>
+  <h1 class="sol-drop-title" id="solDropTitle"><span>THE DROP</span><span>IS TONIGHT.</span></h1>
+  <p class="sol-drop-sub">MIDNIGHT. NEW SEASON. NO WAITING.</p><p class="sol-drop-countdown" id="solDropCountdown" aria-live="off">THE COUNTDOWN IS ON.</p>
+  <p class="sol-drop-message">The new pieces go live at midnight. Find your favorites now — then be ready.</p>
+  <button type="button" id="solViewWebsite">ENTER THE STORE</button>
  </div>
-</div>
+</div>>
 <div id="solEnterTransition" aria-hidden="true"><img class="sol-enter-logo" src="assets/sol-logo-transparent.svg?v=3" alt=""></div>
 
 <header>
