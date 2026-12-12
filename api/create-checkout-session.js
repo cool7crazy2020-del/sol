@@ -6,6 +6,9 @@ const STRIPE_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
 const STRIPE_PUBLISHABLE_KEY = (process.env.STRIPE_PUBLISHABLE_KEY || '').trim();
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+// Public SOL checkout opens at midnight Eastern on launch day (EST = UTC-5).
+const SOL_PUBLIC_LAUNCH_AT = Date.parse('2026-12-13T05:00:00.000Z');
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -34,29 +37,33 @@ module.exports = async function handler(req, res) {
     if (!userResponse.ok) return res.status(401).json({ error: 'Your session is invalid. Sign in again.' });
     const user = await userResponse.json();
     if (!user || !user.id) return res.status(401).json({ error: 'Your session is invalid. Sign in again.' });
-    const adminUrl = new URL(SUPABASE_URL + '/rest/v1/sol_admins');
-    adminUrl.searchParams.set('select', 'user_id');
-    adminUrl.searchParams.set('user_id', 'eq.' + user.id);
-    adminUrl.searchParams.set('limit', '1');
-    const adminResponse = await fetch(adminUrl, {
-      headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + SUPABASE_SERVICE_ROLE_KEY }
-    });
-    if (!adminResponse.ok) throw new Error('Could not verify SOL admin access.');
-    const adminRows = await adminResponse.json();
-    const isAdmin = Array.isArray(adminRows) && adminRows.length > 0;
-    if (!isAdmin) {
-      const accessUrl = new URL(SUPABASE_URL + '/rest/v1/sol_early_access_codes');
-      accessUrl.searchParams.set('select', 'id,expires_at');
-      accessUrl.searchParams.set('redeemed_by', 'eq.' + user.id);
-      accessUrl.searchParams.set('revoked_at', 'is.null');
-      accessUrl.searchParams.set('limit', '10');
-      const accessResponse = await fetch(accessUrl, {
+    const publicLaunchOpen = Date.now() >= SOL_PUBLIC_LAUNCH_AT;
+    if (!publicLaunchOpen) {
+      const adminUrl = new URL(SUPABASE_URL + '/rest/v1/sol_admins');
+      adminUrl.searchParams.set('select', 'user_id');
+      adminUrl.searchParams.set('user_id', 'eq.' + user.id);
+      adminUrl.searchParams.set('limit', '1');
+      const adminResponse = await fetch(adminUrl, {
         headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + SUPABASE_SERVICE_ROLE_KEY }
       });
-      if (!accessResponse.ok) throw new Error('Could not verify SOL early-access eligibility.');
-      const accessRows = await accessResponse.json();
-      const hasEarlyAccess = Array.isArray(accessRows) && accessRows.some(row => !row.expires_at || new Date(row.expires_at).getTime() > Date.now());
-      if (!hasEarlyAccess) return res.status(403).json({ error: 'Early checkout is currently limited to customers with a SOL early-access code.' });
+      if (!adminResponse.ok) throw new Error('Could not verify SOL admin access.');
+      const adminRows = await adminResponse.json();
+      const isAdmin = Array.isArray(adminRows) && adminRows.length > 0;
+      if (!isAdmin) {
+        const accessUrl = new URL(SUPABASE_URL + '/rest/v1/sol_early_access_codes');
+        accessUrl.searchParams.set('select', 'id,expires_at');
+        accessUrl.searchParams.set('redeemed_by', 'eq.' + user.id);
+        accessUrl.searchParams.set('revoked_at', 'is.null');
+        accessUrl.searchParams.set('limit', '10');
+        const accessResponse = await fetch(accessUrl, {
+          headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + SUPABASE_SERVICE_ROLE_KEY }
+        });
+        if (!accessResponse.ok) throw new Error('Could not verify SOL early-access eligibility.');
+        const accessRows = await accessResponse.json();
+        const hasEarlyAccess = Array.isArray(accessRows) && accessRows.some(row => !row.expires_at || new Date(row.expires_at).getTime() > Date.now());
+        if (!hasEarlyAccess) return res.status(403).json({ error: 'Early checkout is currently limited to customers with a SOL early-access code.' });
+      }
+  
     }
     const requestHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
     const liveMode = STRIPE_KEY.startsWith('sk_live_');
