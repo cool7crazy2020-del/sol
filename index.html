@@ -1988,14 +1988,28 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
 #solSupplierOrdersList .sol-tracking-save{grid-column:1/-1;width:max-content}
 @media(max-width:520px){#solSupplierOrdersList .sol-tracking-admin{grid-template-columns:1fr}}
 </style>
+
+<style id="sol-drop-popup-overrides">
+#solDropIntro{inset:0;padding:22px;background:rgba(5,5,7,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#f5f4f1}
+#solDropIntro:before,#solDropIntro:after{inset:0;border-radius:22px;opacity:.22}
+.sol-drop-inner{width:min(100%,560px);padding:clamp(30px,6vw,54px) clamp(22px,5vw,46px);border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(145deg,#191a1fef,#08090bf5 68%,#202127ef);box-shadow:0 28px 100px #000b,0 0 45px #dfe3ed12}
+.sol-drop-title{font-size:clamp(34px,7vw,66px);line-height:1.02}
+.sol-drop-title span{display:block}
+.sol-drop-sub{margin-top:22px}
+.sol-drop-countdown{margin:0 0 14px;font-size:11px;line-height:1.8;letter-spacing:.18em}
+.sol-drop-message{max-width:390px;margin:0 auto 28px;color:#c7c7ce;font:400 13px/1.9 'DM Sans',sans-serif;letter-spacing:.035em}
+#solViewWebsite{min-width:220px;padding:17px 26px}
+@media(max-width:560px){.sol-drop-inner{border-radius:15px;padding:34px 22px}.sol-drop-message{font-size:12px}}
+</style>
 </head>
 <body>
 <div id="solDropIntro" role="dialog" aria-modal="true" aria-labelledby="solDropTitle">
  <div class="sol-drop-inner">
   <p class="sol-drop-brand">SOL</p>
-  <h1 class="sol-drop-title" id="solDropTitle"><span>DROP DAY</span><span>COMING SOON</span></h1>
-  <p class="sol-drop-sub">DROP DATE REVEALED</p><p class="sol-drop-countdown" id="solDropCountdown" aria-live="off">--D : --H : --M</p>
-  <button type="button" id="solViewWebsite">View Website</button>
+  <h1 class="sol-drop-title" id="solDropTitle"><span>SOL IS</span><span>DROPPING TONIGHT!</span></h1>
+  <p class="sol-drop-sub">THE WAIT IS ALMOST OVER.</p><p class="sol-drop-countdown" id="solDropCountdown" aria-live="off">THE NEW COLLECTION LANDS AT MIDNIGHT.</p>
+  <p class="sol-drop-message">A new standard is on its way. Explore the store now, find your pieces, and be ready when SOL goes live.</p>
+  <button type="button" id="solViewWebsite">EXPLORE THE STORE</button>
  </div>
 </div>
 <div id="solEnterTransition" aria-hidden="true"><img class="sol-enter-logo" src="assets/sol-logo-transparent.svg?v=3" alt=""></div>
@@ -2891,11 +2905,10 @@ initSolCloud();
   void intro.offsetWidth;
   intro.querySelector('.sol-drop-inner')?.classList.add('sol-drop-replay');
  };
- try{if(localStorage.getItem(key)==='yes')intro.classList.add('sol-drop-hidden')}catch(error){}
+ // Show the announcement on every fresh website visit; closing it only dismisses this visit.
  button.addEventListener('click',()=>{
   if(button.disabled)return;
   button.disabled=true;
-  try{localStorage.setItem(key,'yes')}catch(error){}
   const transition=document.getElementById('solEnterTransition');
   if(!transition||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
    closeIntro();button.disabled=false;return;
