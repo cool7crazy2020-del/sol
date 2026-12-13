@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("sol-live-announcement-seen")==="1")document.documentElement.classList.add("sol-live-seen")}catch(e){}</script>
 <meta charset="utf-8"><meta name="google-site-verification" content="QU9FcsCs2C0AVMqrSPUdnStYhjVI1ttmVrdfRzS3C0A" /><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png"><link rel="shortcut icon" href="/assets/favicon.png"><link rel="shortcut icon" href="/assets/favicon.svg?v=2"><meta name="application-name" content="sol"><meta name="theme-color" content="#090909"><meta name="description" content="Shop sol independent streetwear: contemporary tees, hoodies, zip-ups, and bottoms. Discover the latest SOL collections."><meta name="robots" content="index,follow"><link rel="canonical" href="https://shopsol.vercel.app/"><meta property="og:type" content="website"><meta property="og:site_name" content="sol"><meta property="og:url" content="https://shopsol.vercel.app/"><meta property="og:title" content="sol — Independent Streetwear"><meta property="og:description" content="Shop sol independent streetwear, including tees, hoodies, zip-ups, and bottoms."><meta property="og:image" content="https://shopsol.vercel.app/assets/sol-logo.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"sol","alternateName":"sol — Independent Streetwear","url":"https://shopsol.vercel.app/"}</script><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="sol — Independent Streetwear"><meta name="twitter:description" content="Shop sol independent streetwear, including tees, hoodies, zip-ups, and bottoms."><meta name="twitter:image" content="https://shopsol.vercel.app/assets/sol-logo.jpg">
@@ -2092,15 +2091,6 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 </style>
 </head>
 <body>
-<div id="solDropIntro" role="dialog" aria-modal="true" aria-labelledby="solDropTitle">
- <div class="sol-drop-inner">
-  <p class="sol-drop-brand">S O L — INDEPENDENT STREETWEAR</p>
-  <h1 class="sol-drop-title" id="solDropTitle"><span>SOL IS</span><span>LIVE.</span></h1>
-  <p class="sol-drop-sub">THE NEW COLLECTION IS HERE.</p>
-  <p class="sol-drop-message">The wait is over. Explore the latest SOL pieces now.</p>
-  <button type="button" id="solViewWebsite">SHOP NOW</button>
- </div>
-</div>
 <div id="solEnterTransition" aria-hidden="true"><img class="sol-enter-logo" src="assets/sol-logo-transparent.svg?v=3" alt=""></div>
 
 <header>
@@ -2997,31 +2987,7 @@ initSolCloud();
  }
 })();
 
-// SOL IS LIVE announcement: show once per browser, then remember dismissal.
-(function solLiveAnnouncement(){
- const intro=document.getElementById('solDropIntro');
- const button=document.getElementById('solViewWebsite');
- if(!intro||!button)return;
- let alreadySeen=false;
- try{alreadySeen=localStorage.getItem('sol-live-announcement-seen')==='1'}catch(error){}
- if(alreadySeen){
-  intro.classList.add('sol-drop-hidden');
-  return;
- }
- const closeIntro=()=>{
-  try{localStorage.setItem('sol-live-announcement-seen','1')}catch(error){}
-  document.documentElement.classList.add('sol-live-seen');
-  intro.classList.add('sol-drop-hidden');
-  button.blur();
- };
- button.addEventListener('click',closeIntro);
- intro.addEventListener('click',event=>{
-  if(event.target===intro)closeIntro();
- });
- document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&!intro.classList.contains('sol-drop-hidden'))closeIntro();
- });
-})();
+
 </script>
 <style id="SOL_MICRO_INTERACTIONS">
 /* SOL interaction polish — intentionally more visible, still smooth and restrained. */
