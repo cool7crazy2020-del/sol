@@ -2129,6 +2129,8 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
   <div style="font-size:9px;letter-spacing:.25em;color:#999;margin-bottom:12px">SOL / CUSTOMER CARE</div>
   <h2 id="solFeedbackTitle">Send us a message</h2>
   <p style="color:#aaa;font-size:13px;line-height:1.6">Your message will be sent privately to the SOL team.</p>
+  <label for="solFeedbackEmail" style="display:block;font-size:9px;letter-spacing:.15em;margin:20px 0 8px">EMAIL ADDRESS</label>
+  <input id="solFeedbackEmail" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com" style="display:block;width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:18px;background:#171719;border:1px solid #414146;color:#fff;border-radius:2px;line-height:1.5">
   <label id="solFeedbackMessageLabel" for="solFeedbackMessage" style="display:block;font-size:9px;letter-spacing:.15em;margin:20px 0 8px">YOUR MESSAGE</label>
   <textarea id="solFeedbackMessage" maxlength="3000" rows="6" placeholder="How can we help?" aria-describedby="solFeedbackCount" style="display:block;width:100%;box-sizing:border-box;padding:14px;background:#171719;border:1px solid #414146;color:#fff;resize:vertical;min-height:140px;border-radius:2px;line-height:1.6;transition:border-color .2s,box-shadow .2s"></textarea>
    <p id="solFeedbackCount" aria-live="polite" style="margin:7px 0 0;text-align:right;font-size:10px;letter-spacing:.08em;color:#777">0 / 3000</p>
@@ -2642,7 +2644,7 @@ receiveTapImport();
 let solPendingMessageAfterSignIn=false;
 function solOpenFeedbackModal(){
  const modal=$('solFeedbackModal');if(!modal)return;
- modal.style.display='flex';modal.setAttribute('aria-hidden','false');$('solFeedbackMessageLabel').style.display='block';$('solFeedbackMessage').style.display='block';$('solFeedbackSend').style.display='block';$('solFeedbackCount').style.display='block';$('solFeedbackMessage').value='';$('solFeedbackCount').textContent='0 / 3000';$('solFeedbackStatus').style.fontSize='12px';$('solFeedbackStatus').style.minHeight='18px';$('solFeedbackStatus').style.fontWeight='400';$('solFeedbackStatus').textContent='';$('solFeedbackMessage').focus();
+ modal.style.display='flex';modal.setAttribute('aria-hidden','false');$('solFeedbackEmail').value='';$('solFeedbackEmail').style.display='block';$('solFeedbackMessageLabel').style.display='block';$('solFeedbackMessage').style.display='block';$('solFeedbackSend').style.display='block';$('solFeedbackCount').style.display='block';$('solFeedbackMessage').value='';$('solFeedbackCount').textContent='0 / 3000';$('solFeedbackStatus').style.fontSize='12px';$('solFeedbackStatus').style.minHeight='18px';$('solFeedbackStatus').style.fontWeight='400';$('solFeedbackStatus').textContent='';$('solFeedbackMessage').focus();
 }
 function solCloseFeedbackModal(){const modal=$('solFeedbackModal');if(!modal)return;modal.style.display='none';modal.setAttribute('aria-hidden','true')}
 async function solOpenFeedbackComposer(){
@@ -2658,7 +2660,8 @@ $('solFeedbackClose').addEventListener('click',solCloseFeedbackModal);
 $('solFeedbackModal').addEventListener('click',e=>{if(e.target===$('solFeedbackModal'))solCloseFeedbackModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('solFeedbackModal')?.style.display==='flex')solCloseFeedbackModal()});
 $('solFeedbackSend').addEventListener('click',async()=>{
- const message=$('solFeedbackMessage').value.trim(),button=$('solFeedbackSend'),status=$('solFeedbackStatus');
+ const email=$('solFeedbackEmail').value.trim(),message=$('solFeedbackMessage').value.trim(),button=$('solFeedbackSend'),status=$('solFeedbackStatus');
+ if(!email||!/^\S+@\S+\.\S+$/.test(email)||email.length>254){status.textContent='Enter a valid email address.';$('solFeedbackEmail').focus();return}
  if(!message){status.textContent='Write a message first.';return}
  if(message.length>3000){status.textContent='Please keep your message under 3,000 characters.';return}
  if(!solDb){status.textContent='Messaging is temporarily unavailable.';return}
@@ -2666,10 +2669,10 @@ $('solFeedbackSend').addEventListener('click',async()=>{
  if(sessionError||!session){status.textContent='Your session expired. Please sign in again.';return}
  button.disabled=true;button.textContent='SENDING…';status.textContent='';
  try{
-  const response=await fetch('/api/sol-messages',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({message})});
+  const response=await fetch('/api/sol-messages',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({email,message})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||'Could not send your message.');
-  $('solFeedbackMessage').value='';$('solFeedbackMessageLabel').style.setProperty('display','none','important');$('solFeedbackMessage').style.setProperty('display','none','important');$('solFeedbackCount').style.setProperty('display','none','important');$('solFeedbackSend').style.setProperty('display','none','important');status.style.fontSize='20px';status.style.fontWeight='600';status.style.lineHeight='1.5';status.style.minHeight='0';status.textContent='Message sent. Thank you for contacting SOL.';setTimeout(solCloseFeedbackModal,1800);
+  $('solFeedbackEmail').style.setProperty('display','none','important');$('solFeedbackEmail').value='';$('solFeedbackMessage').value='';$('solFeedbackMessageLabel').style.setProperty('display','none','important');$('solFeedbackMessage').style.setProperty('display','none','important');$('solFeedbackCount').style.setProperty('display','none','important');$('solFeedbackSend').style.setProperty('display','none','important');status.style.fontSize='20px';status.style.fontWeight='600';status.style.lineHeight='1.5';status.style.minHeight='0';status.textContent='Message sent. Thank you for contacting SOL.';setTimeout(solCloseFeedbackModal,1800);
  }catch(error){status.textContent=error.message||'Could not send your message. Please try again.'}
  finally{button.disabled=false;button.textContent='SEND MESSAGE'}
 });
