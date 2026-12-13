@@ -47,7 +47,7 @@ module.exports = async function handler(req, res) {
     if (!product) return res.status(404).json({ error: 'Product not found.' });
 
     const authHeader = String(req.headers.authorization || '');
-    const tokenMatch = authHeader.match(/^Bearer\\s+(.+)$/i);
+    const tokenMatch = authHeader.match(/^Bearer\s+(.+)$/i);
     let user = null;
     if (tokenMatch) user = await getUser(tokenMatch[1]);
     if (req.method === 'POST' && !user?.id) return res.status(401).json({ error: 'Sign in to leave a review.' });
