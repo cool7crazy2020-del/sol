@@ -2323,7 +2323,7 @@ async function loadSolReviews(productId){
   let action='';
   if(result.canReview){
    action='<form class="sol-review-form" id="solReviewForm"><label for="solReviewRating">YOUR RATING</label><select id="solReviewRating" required><option value="">Choose a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Great</option><option value="3">3 — Good</option><option value="2">2 — Fair</option><option value="1">1 — Poor</option></select><label for="solReviewText">YOUR REVIEW</label><textarea id="solReviewText" minlength="5" maxlength="1200" required placeholder="Share your experience with this piece…"></textarea><button class="button dark" type="submit" id="solReviewSubmit">SUBMIT REVIEW</button></form>';
-  }else if(result.alreadyReviewed){action='<p class="sol-reviews-note">You have already reviewed this piece. Thank you.</p>'}
+  }else if(result.alreadyReviewed){action=''}
   else if(result.signedIn){action='<p class="sol-reviews-note">Reviews are reserved for customers who purchased this piece using this account email.</p>'}
   else{action='<p class="sol-reviews-note">Sign in with the email used at checkout to check whether you can review this piece.</p>'}
   root.innerHTML='<h2>Customer reviews</h2><div class="sol-review-summary">'+(reviews.length?average+' / 5 · '+reviews.length+' '+(reviews.length===1?'review':'reviews'):'No reviews yet')+'</div><div class="sol-review-list">'+(reviewCards||'<p class="sol-reviews-note">Be the first to review this piece.</p>')+'</div>'+action;
