@@ -2438,7 +2438,7 @@ $('searchInput').addEventListener('input',renderSearch);
 
 document.addEventListener('click',e=>{if(!$('searchPanel').contains(e.target)&&!$('searchToggle').contains(e.target)){$('searchPanel').classList.remove('open');$('searchToggle').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('drawer').classList.contains('show')){closeBag();return}if($('searchPanel').classList.contains('open')){$('searchPanel').classList.remove('open');$('searchToggle').setAttribute('aria-expanded','false');$('searchToggle').focus()}}});
-$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderShopGrid()});
 document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.category){filter=a.dataset.category;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter))}go(a.dataset.page)}));
 $('openBag').onclick=openBag;$('closeBag').onclick=closeBag;$('continueShopping').onclick=closeBag;$('overlay').onclick=closeBag;
 $('checkout').onclick=async()=>{
@@ -2932,7 +2932,7 @@ async function initSolCloud(){
  const localBefore=readStore('sol-products',[],Array.isArray).filter(p=>p&&!p.sample);
  const savedDrafts=readStore('sol-local-products',[],Array.isArray).filter(p=>p&&!p.sample);
  const localMap=new Map([...savedDrafts,...localBefore].map(p=>[String(p.id),p]));
- if(!solDb){products=[...localMap.values()];render();updateSolAdminUI();restoreSolRoute();return}
+ if(!solDb){products=[...localMap.values()];render();updateSolAdminUI();return}
  try{
   const admin=await solCheckAdmin();
   let query=solDb.from('sol_products').select('data');
@@ -2954,12 +2954,12 @@ async function initSolCloud(){
    products=[...cloudProducts,...[...localMap.values()].filter(p=>!cloudIds.has(String(p.id)))];
   }
   localStorage.setItem('sol-products',JSON.stringify(products));
-  updateSolAdminUI();render();restoreSolRoute();if(admin){renderAdmin();solLoadCustomerMessages();solStartOrderAlerts();}else{solStopOrderAlerts();}
+  updateSolAdminUI();render();if(admin){renderAdmin();solLoadCustomerMessages();solStartOrderAlerts();}else{solStopOrderAlerts();}
  }catch(error){
   console.error('SOL cloud load failed:',error);
   products=[...localMap.values()];
   localStorage.setItem('sol-local-products',JSON.stringify(products));
-  updateSolAdminUI();render();restoreSolRoute();
+  updateSolAdminUI();render();
   toast('Shared catalog error — local designs were kept');
  }
 }
