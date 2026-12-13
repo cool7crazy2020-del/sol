@@ -38,12 +38,13 @@ module.exports = async function handler(req, res) {
     if (!session || !session.id || !session.metadata || session.metadata.store !== 'SOL') return res.status(200).json({ received: true });
     if (session.payment_status !== 'paid') return res.status(200).json({ received: true });
     stage = 'stripe_line_items';
-    const lineResponse = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(session.id) + '/line_items?limit=100', {
+    const lineResponse = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(session.id) + '/line_items?limit=100&expand%5B%5D=data.price.product', {
       headers: { Authorization: 'Bearer ' + STRIPE_KEY }
     });
     const lineData = await lineResponse.json();
     if (!lineResponse.ok) throw new Error('Unable to retrieve Stripe line items');
     const items = (lineData.data || []).map(item => ({
+      product_id: item.price && item.price.product && typeof item.price.product === 'object' && item.price.product.metadata ? item.price.product.metadata.sol_product_id || null : null,
       description: item.description || '',
       quantity: item.quantity || 1,
       amount_total: item.amount_total || 0,
