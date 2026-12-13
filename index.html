@@ -2301,11 +2301,14 @@ function go(id,options={}){
  try{sessionStorage.setItem('sol-current-route',JSON.stringify({page:id,productId:options.productId||null}))}catch(error){}
  const target=$(id);
  if(!target){console.error('SOL page not found:',id);return}
- document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active','sol-page-enter')});
- target.classList.add('active','sol-page-enter');
- target.addEventListener('animationend',()=>target.classList.remove('sol-page-enter'),{once:true});
- window.scrollTo(0,0);
- if(id==='shop')renderShopGrid();else if(['wishlist','home','allPieces'].includes(id))render();
+ const alreadyActive=target.classList.contains('active');
+ if(!alreadyActive){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active','sol-page-enter')});
+  target.classList.add('active','sol-page-enter');
+  target.addEventListener('animationend',()=>target.classList.remove('sol-page-enter'),{once:true});
+  window.scrollTo(0,0);
+ }
+ if(id==='shop')renderShopGrid();else if(!alreadyActive&&['wishlist','home','allPieces'].includes(id))render();
  if(id==='orders')loadSolOrders();
  if(id==='studio')renderAdmin();
  ensureSolPreviewControls();
@@ -2439,7 +2442,13 @@ $('searchInput').addEventListener('input',renderSearch);
 document.addEventListener('click',e=>{if(!$('searchPanel').contains(e.target)&&!$('searchToggle').contains(e.target)){$('searchPanel').classList.remove('open');$('searchToggle').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('drawer').classList.contains('show')){closeBag();return}if($('searchPanel').classList.contains('open')){$('searchPanel').classList.remove('open');$('searchToggle').setAttribute('aria-expanded','false');$('searchToggle').focus()}}});
 $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderShopGrid()});
-document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.category){filter=a.dataset.category;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter))}go(a.dataset.page)}));
+document.querySelectorAll('.category[data-category]').forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();e.stopImmediatePropagation();
+ filter=a.dataset.category;
+ $('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter));
+ go('shop');
+},true));
+document.querySelectorAll('[data-page]:not(.category)').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.page)}));
 $('openBag').onclick=openBag;$('closeBag').onclick=closeBag;$('continueShopping').onclick=closeBag;$('overlay').onclick=closeBag;
 $('checkout').onclick=async()=>{
  const button=$('checkout');
