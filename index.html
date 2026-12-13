@@ -2964,6 +2964,8 @@ async function initSolCloud(){
 }
 
 
+// Restore the last route from the locally cached catalog before the async cloud request starts.
+restoreSolRoute();
 initSolCloud();
 
 // Show the signup invitation only on the first visit. After it is dismissed,
