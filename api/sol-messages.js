@@ -30,13 +30,15 @@ module.exports = async function handler(req, res) {
       'Content-Type': 'application/json'
     };
     if (req.method === 'POST') {
+      const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
       const message = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
+      if (!email || email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
       if (!message) return res.status(400).json({ error: 'Write a message first.' });
       if (message.length > 3000) return res.status(400).json({ error: 'Messages must be 3,000 characters or fewer.' });
       const response = await fetch(SUPABASE_URL + '/rest/v1/sol_customer_messages', {
         method: 'POST',
         headers: { ...headers, Prefer: 'return=minimal' },
-        body: JSON.stringify({ customer_id: user.id, customer_email: user.email || null, message })
+        body: JSON.stringify({ customer_id: user.id, customer_email: email, message })
       });
       if (!response.ok) {
         console.error('SOL message insert failed:', response.status, await response.text());
