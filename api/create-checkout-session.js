@@ -128,6 +128,7 @@ module.exports = async function handler(req, res) {
       const finalUnitAmount = Math.round(price * 100 * (qualifiesForDiscount ? 0.90 : 1));
       form.set(base + '[price_data][unit_amount]', String(finalUnitAmount));
       form.set(base + '[price_data][product_data][name]', String(product.name).slice(0, 120));
+      form.set(base + '[price_data][product_data][metadata][sol_product_id]', String(product.id));
       const details = [item.size !== 'One size' ? 'Size: ' + item.size : '', item.color ? 'Color: ' + item.color : ''].filter(Boolean).join(' · ');
       if (details) form.set(base + '[price_data][product_data][description]', details);
     });
