@@ -1,5 +1,5 @@
 // SOL: create a Stripe Embedded Checkout Session using only server-verified published products.
-const SITE_URL = process.env.SOL_SITE_URL || 'https://shopsol.vercel.app';
+const SITE_URL = process.env.SOL_SITE_URL || 'https://solclothes.com';
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 const STRIPE_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
@@ -73,7 +73,8 @@ module.exports = async function handler(req, res) {
       return res.status(503).json({ error: 'Checkout payment configuration is inconsistent.' });
     }
     // Never allow production live credentials to create real charges from preview deployments.
-    if (liveMode && requestHost !== 'shopsol.vercel.app') {
+    const officialStoreHosts = new Set(['solclothes.com', 'www.solclothes.com', 'shopsol.vercel.app']);
+    if (liveMode && !officialStoreHosts.has(requestHost)) {
       return res.status(403).json({ error: 'Live checkout is only available on the official SOL store.' });
     }
     const rawItems = Array.isArray(req.body && req.body.items) ? req.body.items : [];
