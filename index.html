@@ -2915,11 +2915,22 @@ function solStartOrderAlerts(){
  },15000);
 }
 
+function restoreSolRoute(){
+ const hash=location.hash||'';
+ if(hash.startsWith('#product=')){
+  let productId='';
+  try{productId=decodeURIComponent(hash.slice(9))}catch(error){productId=hash.slice(9)}
+  if(productId&&products.some(p=>String(p.id)===String(productId))){showProduct(productId,{fromHistory:true});return}
+ }
+ const routes={'#shop':'shop','#wishlist':'wishlist','#orders':'orders','#allPieces':'allPieces','#collections':'home','#home':'home'};
+ go(routes[hash]||'home',{fromHistory:true});
+}
+
 async function initSolCloud(){
  const localBefore=readStore('sol-products',[],Array.isArray).filter(p=>p&&!p.sample);
  const savedDrafts=readStore('sol-local-products',[],Array.isArray).filter(p=>p&&!p.sample);
  const localMap=new Map([...savedDrafts,...localBefore].map(p=>[String(p.id),p]));
- if(!solDb){products=[...localMap.values()];render();updateSolAdminUI();return}
+ if(!solDb){products=[...localMap.values()];render();updateSolAdminUI();restoreSolRoute();return}
  try{
   const admin=await solCheckAdmin();
   let query=solDb.from('sol_products').select('data');
@@ -2941,12 +2952,12 @@ async function initSolCloud(){
    products=[...cloudProducts,...[...localMap.values()].filter(p=>!cloudIds.has(String(p.id)))];
   }
   localStorage.setItem('sol-products',JSON.stringify(products));
-  updateSolAdminUI();render();if(admin){renderAdmin();solLoadCustomerMessages();solStartOrderAlerts();}else{solStopOrderAlerts();}
+  updateSolAdminUI();render();restoreSolRoute();if(admin){renderAdmin();solLoadCustomerMessages();solStartOrderAlerts();}else{solStopOrderAlerts();}
  }catch(error){
   console.error('SOL cloud load failed:',error);
   products=[...localMap.values()];
   localStorage.setItem('sol-local-products',JSON.stringify(products));
-  updateSolAdminUI();render();
+  updateSolAdminUI();render();restoreSolRoute();
   toast('Shared catalog error — local designs were kept');
  }
 }
