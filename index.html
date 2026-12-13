@@ -2280,7 +2280,7 @@ $('copyrightHotspot').addEventListener('click',()=>{
  if(studioTapCount>=5){studioTapCount=0;openStudioGate();return}
  studioTapTimer=setTimeout(()=>{studioTapCount=0},1800);
 });
-function solProductUrlKey(id){const product=products.find(p=>String(p.id)===String(id));if(!product)return String(id);const name=String(product.name||'product').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'product';const suffix=String(product.id).toLowerCase().replace(/[^a-z0-9]/g,'').slice(-8);return name+'-'+suffix}
+function solProductUrlKey(id){const product=products.find(p=>String(p.id)===String(id));if(!product)return String(id);const name=String(product.name||'product').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'product';const suffix=String(product.id).toLowerCase().replace(/[^a-z0-9]/g,'').slice(-8);return name+'-'+suffix}
 function solResolveProductId(key){let value=String(key||'');try{value=decodeURIComponent(value)}catch(error){}const product=products.find(p=>String(p.id)===value)||products.find(p=>solProductUrlKey(p.id)===value);return product?String(product.id):''}
 function go(id,options={}){
  if(id==='studio'&&!options.adminVerified&&!solIsAdmin){openStudioGate();return}
