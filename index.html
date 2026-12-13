@@ -154,9 +154,6 @@ body{font-family:var(--sans);letter-spacing:.015em}
 .search-result small{display:block;color:#92929a;margin-top:5px;font-size:9px}
 .search-empty{color:#92929a;font-size:10px;padding:16px 0}
 .product-image{position:relative}
-.wishlist-heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border:1px solid #7778;border-radius:50%;background:#09090bcc;color:#eee;display:grid;place-items:center;font-size:19px;line-height:1;z-index:2;transition:.2s}
-.wishlist-heart:hover,.wishlist-heart.saved{background:#e9e9eb;color:#09090b;border-color:#e9e9eb}
-.wishlist-heart.saved{font-size:18px}
 .editorial-intro{padding:58px 5vw 26px;border-bottom:1px solid #24242a;background:radial-gradient(ellipse at 85% 0%,#24242a 0%,#09090b 58%)}
 .editorial-intro .eyebrow{margin-bottom:15px}
 .editorial-intro h1{font:italic 400 clamp(48px,8vw,104px)/.88 'Bodoni Moda',serif;letter-spacing:-.065em;margin:0;max-width:900px}
@@ -166,7 +163,7 @@ body{font-family:var(--sans);letter-spacing:.015em}
 .empty-state{padding:65px 15px;text-align:center;border:1px solid #29292f;color:#9999a2}
 .empty-state h2{font:italic 400 36px 'Bodoni Moda',serif;color:#eee;margin:0 0 10px}
 
-@media(max-width:560px){.header-tools{gap:12px}.search-toggle{font-size:7px;letter-spacing:.08em}.editorial-intro{padding:45px 4vw 20px}.editorial-intro h1{font-size:54px}.search-panel{right:-60px}.wishlist-heart{width:32px;height:32px}}
+@media(max-width:560px){.header-tools{gap:12px}.search-toggle{font-size:7px;letter-spacing:.08em}.editorial-intro{padding:45px 4vw 20px}.editorial-intro h1{font-size:54px}.search-panel{right:-60px}}
 .detail-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.detail-gallery img{width:100%;height:115px;object-fit:cover;background:#17171b;border:1px solid #333;cursor:pointer}.detail-gallery img:hover{border-color:#ddd}@media(max-width:850px){.detail-gallery img{height:90px}}.detail-photo{position:relative;overflow:hidden}.detail-photo .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border:1px solid #fff;border-radius:50%;background:#fff;color:#08080a;font-size:23px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 14px #0003;transition:background .2s,color .2s,transform .2s}.detail-photo .gallery-arrow:hover{background:#dedede;color:#000;transform:translateY(-50%) scale(1.06)}.detail-photo .gallery-prev{left:14px}.detail-photo .gallery-next{right:14px}.gallery-position{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:7px;padding:8px 11px;border-radius:30px;background:#fff;box-shadow:0 2px 14px #0002}.gallery-position button{width:6px;height:6px;border:0;border-radius:50%;padding:0;background:#aaa;cursor:pointer}.gallery-position button.active{background:#08080a;transform:scale(1.25)}.detail-gallery img.active{border-color:#fff;outline:1px solid #fff}@media(max-width:850px){.detail-gallery img{height:90px}.detail-photo .gallery-arrow{width:38px;height:38px}}
 /* SOL — restrained editorial finish and interaction details */
 .editorial-intro{
@@ -201,8 +198,6 @@ body{font-family:var(--sans);letter-spacing:.015em}
 }
 .product:hover .product-image:after{transform:translateX(120%)}
 .product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
-.wishlist-heart{backdrop-filter:blur(8px);transition:background .2s,color .2s,transform .2s}
-.wishlist-heart:hover{transform:scale(1.08)}
 .button,.quick,.filter-list button{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
 .button:active,.quick:active{transform:scale(.985)}
 .search-panel{transform:translateY(7px);opacity:0;transition:opacity .18s ease,transform .18s ease}
@@ -321,7 +316,7 @@ button,a,select{ -webkit-tap-highlight-color:transparent }
 .category{min-width:0}
 .category span{max-width:calc(100% - 36px)}
 .quick{min-height:44px}
-.wishlist-heart{min-width:40px;min-height:40px}
+
 #openBag,.search-toggle,.close{min-height:42px}
 #openBag{padding:7px 0}
 .drawer{overscroll-behavior:contain}
@@ -428,8 +423,6 @@ header{background:rgba(255,255,255,.94)!important;color:#111!important;border-co
 .search-result:hover,.search-result:focus-visible{background:#f5f5f5!important}
 .search-result small,.search-empty{color:#777!important}
 .search-result img{background:#f4f4f4!important}
-.wishlist-heart{background:#fff!important;color:#111!important;border-color:#ccc!important}
-.wishlist-heart:hover,.wishlist-heart.saved{background:#111!important;color:#fff!important;border-color:#111!important}
 .editorial-intro{background:#fff!important;border-color:#e5e5e5!important}
 .editorial-intro h1,.empty-state{color:#111!important}
 .editorial-intro p{color:#777!important}
@@ -2241,8 +2234,8 @@ let importedPhotoSets=[];
 function isSaved(id){return wishlist.includes(String(id))}
 function saveWishlist(){localStorage.setItem('sol-wishlist',JSON.stringify(wishlist));$('wishCount').textContent=wishlist.length}
 function toggleWishlist(id){id=String(id);wishlist=isSaved(id)?wishlist.filter(x=>x!==id):[...wishlist,id];saveWishlist();render();toast(isSaved(id)?'Added to wishlist':'Removed from wishlist')}
-function bindProductCards(root){root.querySelectorAll('.product').forEach(el=>{el.onclick=e=>{const heart=e.target.closest('[data-heart]');if(heart){e.stopPropagation();toggleWishlist(heart.dataset.heart);return}if(e.target.closest('button'))e.preventDefault();showProduct(el.dataset.id)};el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();showProduct(el.dataset.id)}}})}
-function card(p){return '<article class="product" data-id="'+safe(p.id)+'" role="button" tabindex="0" aria-label="View '+safe(p.name)+'"><div class="product-image"><img src="'+safe(solImageUrl(p.image))+'"'+solImageFallbackAttr(p)+' alt="'+safe(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><button class="wishlist-heart '+(isSaved(p.id)?'saved':'')+'" data-heart="'+safe(p.id)+'" aria-label="'+(isSaved(p.id)?'Remove from wishlist':'Add to wishlist')+'">'+(isSaved(p.id)?'♥':'♡')+'</button>'+(p.sample?'<span class="tag">Preview piece</span>':'')+'<button class="quick" type="button" data-quick="'+safe(p.id)+'" aria-label="Quick view '+safe(p.name)+'">Quick view ↗︎</button></div><div class="product-meta"><div>'+safe(p.name)+'<small>'+safe(p.category)+' · '+safe(p.color||'SOL')+'</small></div><span class="price">'+money(p.price)+'</span></div></article>'}
+function bindProductCards(root){root.querySelectorAll('.product').forEach(el=>{el.onclick=e=>{if(e.target.closest('button'))e.preventDefault();showProduct(el.dataset.id)};el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();showProduct(el.dataset.id)}}})}
+function card(p){return '<article class="product" data-id="'+safe(p.id)+'" role="button" tabindex="0" aria-label="View '+safe(p.name)+'"><div class="product-image"><img src="'+safe(solImageUrl(p.image))+'"'+solImageFallbackAttr(p)+' alt="'+safe(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">+(p.sample?'<span class="tag">Preview piece</span>':'')+'<button class="quick" type="button" data-quick="'+safe(p.id)+'" aria-label="Quick view '+safe(p.name)+'">Quick view ↗︎</button></div><div class="product-meta"><div>'+safe(p.name)+'<small>'+safe(p.category)+' · '+safe(p.color||'SOL')+'</small></div><span class="price">'+money(p.price)+'</span></div></article>'}
 function renderShopGrid(){const live=products.filter(p=>p.hidden!==true);let list=live.filter(p=>filter==='All'||p.category===filter),sort=$('sort')?.value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);const allProducts=$('allProducts');if(allProducts)allProducts.innerHTML=list.map(card).join('')||'<p class="muted">No products in this category yet.</p>';if(allProducts)bindProductCards(allProducts)}
 function render(){let live=products.filter(p=>p.hidden!==true);const featured=$('featured');if(featured)featured.innerHTML=live.slice(0,4).map(card).join('')||'<p class="muted">No products yet.</p>';const allPieces=$('allPiecesProducts');if(allPieces)allPieces.innerHTML=live.map(card).join('')||'<p class="muted">No products yet.</p>';let list=live.filter(p=>filter==='All'||p.category===filter),sort=$('sort')?.value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);const allProducts=$('allProducts');if(allProducts)allProducts.innerHTML=list.map(card).join('')||'<p class="muted">No products in this category yet.</p>';const saved=wishlist.map(id=>live.find(p=>String(p.id)===String(id))).filter(Boolean);const wishlistProducts=$('wishlistProducts');if(wishlistProducts)wishlistProducts.innerHTML=saved.map(card).join('')||'<div class="empty-state" style="grid-column:1/-1"><h2>Nothing saved yet.</h2><p>Keep the pieces that catch your eye close.</p><button class="button dark" onclick="go(\'shop\')">Explore the collection</button></div>';if($('wishlistCountLabel'))$('wishlistCountLabel').textContent=saved.length+' SAVED '+(saved.length===1?'PIECE':'PIECES');if($('wishCount'))$('wishCount').textContent=wishlist.length;[featured,allPieces,allProducts,wishlistProducts].filter(Boolean).forEach(bindProductCards);if($('bagCount'))$('bagCount').textContent=cart.length;renderCart()}
 let studioTapCount=0,studioTapTimer=null;
