@@ -2061,6 +2061,35 @@ html[data-sol-theme="light"] .nav a:hover,html[data-sol-theme="light"] .nav butt
  #solDropIntro .sol-drop-message{font-size:11px!important}
 }
 </style>
+
+<style id="sol-minimal-gallery-arrows">
+/* Minimal image switching controls: small black chevrons, no circular button. */
+#detail .detail-photo .gallery-arrow,
+body.sol-mobile-preview #detail .detail-photo .gallery-arrow{
+  appearance:none!important;-webkit-appearance:none!important;
+  width:24px!important;height:32px!important;min-width:24px!important;min-height:32px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#080808!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+  display:grid!important;place-items:center!important;
+}
+#detail .detail-photo .gallery-arrow:hover,
+body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
+  background:transparent!important;color:#080808!important;
+  box-shadow:none!important;opacity:.65;
+}
+#detail .detail-photo .gallery-arrow::before,
+#detail .detail-photo .gallery-arrow::after{content:none!important;display:none!important}
+#detail .detail-photo .gallery-arrow .gallery-chevron{
+  display:block!important;width:11px!important;height:11px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  border:0!important;transform:none!important;
+}
+#detail .detail-photo .gallery-next .gallery-chevron{transform:rotate(180deg)!important}
+#detail .detail-photo .gallery-prev{left:14px!important}
+#detail .detail-photo .gallery-next{right:14px!important}
+</style>
 </head>
 <body>
 <div id="solDropIntro" role="dialog" aria-modal="true" aria-labelledby="solDropTitle">
