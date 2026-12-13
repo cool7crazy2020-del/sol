@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>INFINITE KRILLION</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#121725;--line:#273149;--muted:#9aa6bd;--cyan:#75f4df;--pink:#ff76bd;--gold:#ffd66e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b55 0%,#101725 34%,var(--bg) 72%);color:#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(1100px,100%);margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:12px;letter-spacing:.28em;color:var(--cyan);font-weight:900}.tag{font-size:11px;color:var(--muted);letter-spacing:.12em}
+h1{font-size:clamp(38px,8vw,76px);line-height:.95;letter-spacing:-.07em;margin:36px 0 10px;font-weight:950}.grad{background:linear-gradient(90deg,var(--cyan),#9eb8ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 0 26px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.panel{background:linear-gradient(145deg,#171f30ed,#0f1522ed);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 50px #0003}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.stat strong{display:block;font-size:clamp(20px,4vw,30px);margin-top:7px;letter-spacing:-.04em}
+.play{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.core{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.core:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#75f4df12;filter:blur(24px)}.krill{width:180px;height:180px;border-radius:50%;border:1px solid #75f4df80;background:radial-gradient(circle at 35% 30%,#d7fff5,#75f4df 18%,#218d94 47%,#13253a 72%);box-shadow:0 0 35px #75f4df40,inset -15px -18px 35px #06121d;cursor:pointer;position:relative;transition:transform .09s;user-select:none}.krill:active{transform:scale(.93)}.krill span{font-size:78px;filter:drop-shadow(0 4px 4px #123);display:block;line-height:180px}.tap{margin-top:20px;font-weight:800;letter-spacing:.12em;font-size:12px}.hint{font-size:11px;color:var(--muted);margin-top:6px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-title h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.upgrades{display:grid;gap:9px}.upgrade{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#ffffff05;color:inherit;border:1px solid var(--line);border-radius:13px;padding:12px;cursor:pointer}.upgrade:hover:not(:disabled){border-color:var(--cyan);background:#75f4df0c}.upgrade:disabled{opacity:.42;cursor:not-allowed}.uicon{width:38px;height:38px;border-radius:11px;background:#75f4df15;display:grid;place-items:center;font-size:20px;flex:none}.uinfo{flex:1;min-width:0}.uinfo b{display:block;font-size:13px}.uinfo small{color:var(--muted);font-size:11px}.cost{font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.action{border:1px solid var(--line);background:#ffffff08;color:#f5f7ff;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}.action.primary{background:var(--cyan);color:#071319;border:0}.action:disabled{opacity:.35;cursor:not-allowed}.progress{height:7px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:12px 0 5px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .2s}.muted{color:var(--muted);font-size:11px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#e8fff9;color:#061b1b;padding:11px 16px;border-radius:99px;font-size:12px;font-weight:900;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){main{padding:20px 14px 42px}.stats{gap:7px}.panel{padding:14px}.play{grid-template-columns:1fr}.core{min-height:285px}.krill{width:150px;height:150px}.krill span{font-size:65px;line-height:150px}.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="logo">KRIllION LABS / 001</div><div class="tag">NO END. JUST NUMBERS.</div></div>
+<h1>INFINITE<br><span class="grad">KRILLION.</span></h1>
+<p class="sub">Start with one. Build an economy that refuses to end.</p>
+<section class="stats">
+<div class="panel stat"><small>Krillions</small><strong id="money">0</strong></div>
+<div class="panel stat"><small>Per second</small><strong id="rate">0</strong></div>
+<div class="panel stat"><small>Total earned</small><strong id="total">0</strong></div>
+</section>
+<section class="play">
+<div class="panel core"><button class="krill" id="tap" aria-label="Collect krillions"><span>🦐</span></button><div class="tap">TAP THE SHRIMP</div><div class="hint">Every tap makes krillions. Keep going.</div></div>
+<div class="panel"><div class="section-title"><h2>Build your empire</h2><span>UPGRADES</span></div><div class="upgrades" id="upgrades"></div></div>
+</section>
+<section class="bottom">
+<div class="panel"><div class="section-title"><h2>Singularity</h2><span id="prestige-label">LOCKED</span></div><p class="muted">Reset your run and gain permanent multipliers. The requirement keeps scaling, forever.</p><div class="progress"><i id="prestige-bar"></i></div><div class="muted" id="prestige-progress">Earn 1.00M total krillions to unlock.</div><button class="action primary" id="prestige" style="width:100%;margin-top:13px" disabled>ASCEND</button></div>
+<div class="panel"><div class="section-title"><h2>Lifetime stats</h2><span>SESSION</span></div><p class="muted">Clicks <b id="clicks">0</b></p><p class="muted">Ascensions <b id="ascensions">0</b></p><p class="muted">Multiplier <b id="mult">x1</b></p><button class="action" id="save" style="width:100%;margin-top:8px">SAVE NOW</button></div>
+</section>
+<p class="muted" style="text-align:center;margin-top:24px">Progress saves automatically on this device · There is no final level.</p>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n<1000)return n.toFixed(n<10?1:0);const units=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc","Ud","Dd","Td","Qad","Qid","Sxd","Spd","Ocd","Nod","Vg","Uvg","Dvg","Tvg","Qavg","Qivg","Sxvg","Spvg","Ocvg","Novg","Tg"];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2)+units[i]};
+const defs=[
+ {name:"Tiny Shrimp Crew",desc:"+1 krillion / sec",icon:"🦐",base:15,growth:1.16,power:1},
+ {name:"Krill Farm",desc:"+8 krillions / sec",icon:"🌱",base:100,growth:1.17,power:8},
+ {name:"Ocean Lab",desc:"+55 krillions / sec",icon:"🧪",base:850,growth:1.18,power:55},
+ {name:"Deep-Sea Reactor",desc:"+420 krillions / sec",icon:"⚛️",base:7200,growth:1.19,power:420},
+ {name:"Quantum Aquarium",desc:"+3,500 krillions / sec",icon:"🪼",base:65000,growth:1.2,power:3500},
+ {name:"Galaxy Harvester",desc:"+30K krillions / sec",icon:"🪐",base:600000,growth:1.21,power:30000}
+];
+let s={money:0,total:0,clicks:0,asc:0,mult:1,owned:Array(6).fill(0),last:Date.now()};
+try{const saved=JSON.parse(localStorage.getItem("infiniteKrillionSave"));if(saved&&Array.isArray(saved.owned)&&saved.owned.length===6)s={...s,...saved}}catch(e){}
+function rate(){return defs.reduce((a,d,i)=>a+d.power*s.owned[i],0)*s.mult}
+function cost(i){return defs[i].base*Math.pow(defs[i].growth,s.owned[i])}
+function earn(n){s.money+=n;s.total+=n}
+function render(){
+ $("money").textContent=fmt(s.money);$("rate").textContent=fmt(rate());$("total").textContent=fmt(s.total);
+ $("clicks").textContent=fmt(s.clicks);$("ascensions").textContent=s.asc;$("mult").textContent="x"+fmt(s.mult);
+ $("upgrades").innerHTML=defs.map((d,i)=>{let c=cost(i);return '<button class="upgrade" data-i="'+i+'" '+(s.money<c?'disabled':'')+'><span class="uicon">'+d.icon+'</span><span class="uinfo"><b>'+d.name+' <span style="color:#9aa6bd">×'+s.owned[i]+'</span></b><small>'+d.desc+'</small></span><span class="cost">'+fmt(c)+' K</span></button>'}).join("");
+ const goal=1e6*Math.pow(10,s.asc);const p=Math.min(100,s.total/goal*100);$("prestige-bar").style.width=p+"%";$("prestige-progress").textContent=fmt(s.total)+" / "+fmt(goal)+" lifetime krillions";$("prestige-label").textContent=s.total>=goal?"READY":"LOCKED";$("prestige").disabled=s.total<goal;
+}
+$("tap").addEventListener("click",()=>{earn(s.mult);s.clicks++;render()});
+$("upgrades").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;let i=+b.dataset.i,c=cost(i);if(s.money>=c){s.money-=c;s.owned[i]++;render()}});
+$("prestige").addEventListener("click",()=>{let goal=1e6*Math.pow(10,s.asc);if(s.total<goal)return;s.asc++;s.mult*=1.5;s.money=0;s.owned=Array(6).fill(0);toast("ASCENDED · PERMANENT MULTIPLIER x"+fmt(s.mult));render();save()});
+function save(){s.last=Date.now();localStorage.setItem("infiniteKrillionSave",JSON.stringify(s));toast("PROGRESS SAVED")}
+$("save").addEventListener("click",save);
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("show"),1600)}
+let elapsed=Math.max(0,Math.min(8*3600,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>1)earn(rate()*elapsed);
+let last=Date.now();setInterval(()=>{let now=Date.now(),dt=Math.min(5,(now-last)/1000);last=now;if(dt>0)earn(rate()*dt);render()},250);
+setInterval(()=>localStorage.setItem("infiniteKrillionSave",JSON.stringify(s)),5000);
+window.addEventListener("beforeunload",()=>localStorage.setItem("infiniteKrillionSave",JSON.stringify(s)));
+render();
+</script></body></html>
