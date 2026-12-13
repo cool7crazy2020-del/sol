@@ -2297,6 +2297,7 @@ $('copyrightHotspot').addEventListener('click',()=>{
 function go(id,options={}){
  if(id==='studio'&&!options.adminVerified&&!solIsAdmin){openStudioGate();return}
  if(!options.fromHistory){const state={solPage:id};if(options.productId)state.solProductId=options.productId;history.pushState(state,'',options.productId?'#product='+encodeURIComponent(options.productId):'#'+id)}
+ try{sessionStorage.setItem('sol-current-route',JSON.stringify({page:id,productId:options.productId||null}))}catch(error){}
  const target=$(id);
  if(!target){console.error('SOL page not found:',id);return}
  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active','sol-page-enter')});
@@ -2916,14 +2917,14 @@ function solStartOrderAlerts(){
 }
 
 function restoreSolRoute(){
- const hash=location.hash||'';
- if(hash.startsWith('#product=')){
-  let productId='';
-  try{productId=decodeURIComponent(hash.slice(9))}catch(error){productId=hash.slice(9)}
-  if(productId&&products.some(p=>String(p.id)===String(productId))){showProduct(productId,{fromHistory:true});return}
- }
+ let hash=location.hash||'',saved=null,productId='';
+ try{saved=JSON.parse(sessionStorage.getItem('sol-current-route')||'null')}catch(error){}
+ if(hash.startsWith('#product=')){try{productId=decodeURIComponent(hash.slice(9))}catch(error){productId=hash.slice(9)}}
+ else if(saved&&saved.page==='detail'&&saved.productId)productId=String(saved.productId);
+ if(productId&&products.some(p=>String(p.id)===productId)){showProduct(productId,{fromHistory:true});return}
  const routes={'#shop':'shop','#wishlist':'wishlist','#orders':'orders','#allPieces':'allPieces','#collections':'home','#home':'home'};
- go(routes[hash]||'home',{fromHistory:true});
+ const page=routes[hash]||(saved&&saved.page&&$(saved.page)?saved.page:'home');
+ go(page==='detail'?'home':page,{fromHistory:true});
 }
 
 async function initSolCloud(){
