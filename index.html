@@ -2280,9 +2280,11 @@ $('copyrightHotspot').addEventListener('click',()=>{
  if(studioTapCount>=5){studioTapCount=0;openStudioGate();return}
  studioTapTimer=setTimeout(()=>{studioTapCount=0},1800);
 });
+function solProductUrlKey(id){const product=products.find(p=>String(p.id)===String(id));if(!product)return String(id);const name=String(product.name||'product').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'product';const suffix=String(product.id).toLowerCase().replace(/[^a-z0-9]/g,'').slice(-8);return name+'-'+suffix}
+function solResolveProductId(key){let value=String(key||'');try{value=decodeURIComponent(value)}catch(error){}const product=products.find(p=>String(p.id)===value)||products.find(p=>solProductUrlKey(p.id)===value);return product?String(product.id):''}
 function go(id,options={}){
  if(id==='studio'&&!options.adminVerified&&!solIsAdmin){openStudioGate();return}
- if(!options.fromHistory){const state={solPage:id};if(options.productId)state.solProductId=options.productId;history.pushState(state,'',options.productId?'#product='+encodeURIComponent(options.productId):'#'+id)}
+ if(!options.fromHistory){const state={solPage:id};if(options.productId)state.solProductId=options.productId;history.pushState(state,'',options.productId?'#product='+encodeURIComponent(solProductUrlKey(options.productId)):'#'+id)}
  try{sessionStorage.setItem('sol-current-route',JSON.stringify({page:id,productId:options.productId||null}))}catch(error){}
  const target=$(id);
  if(!target){console.error('SOL page not found:',id);return}
@@ -2299,7 +2301,7 @@ function go(id,options={}){
  ensureSolPreviewControls();
 }
 let solCurrentProductId=null;
-window.addEventListener('popstate',event=>{const state=event.state||{};const hash=location.hash||'';const productFromHash=hash.startsWith('#product=')?decodeURIComponent(hash.slice(9)):null;const productId=state.solProductId||productFromHash;if((state.solPage==='detail'||productId)&&productId){showProduct(productId,{fromHistory:true});return}let page=state.solPage;if(!page||page==='detail'){page=hash==='#shop'?'shop':hash==='#wishlist'?'wishlist':hash==='#orders'?'orders':hash==='#allPieces'?'allPieces':'home'}go(page,{fromHistory:true})});
+window.addEventListener('popstate',event=>{const state=event.state||{};const hash=location.hash||'';const productFromHash=hash.startsWith('#product=')?solResolveProductId(hash.slice(9)):null;const productId=state.solProductId||productFromHash;if((state.solPage==='detail'||productId)&&productId){showProduct(productId,{fromHistory:true});return}let page=state.solPage;if(!page||page==='detail'){page=hash==='#shop'?'shop':hash==='#wishlist'?'wishlist':hash==='#orders'?'orders':hash==='#allPieces'?'allPieces':'home'}go(page,{fromHistory:true})});
 
 async function loadSolReviews(productId){
  const root=document.getElementById('solReviews');if(!root||String(root.dataset.productId)!==String(productId))return;
@@ -2949,7 +2951,7 @@ function solStartOrderAlerts(){
 function restoreSolRoute(){
  let hash=location.hash||'',saved=null,productId='';
  try{saved=JSON.parse(sessionStorage.getItem('sol-current-route')||'null')}catch(error){}
- if(hash.startsWith('#product=')){try{productId=decodeURIComponent(hash.slice(9))}catch(error){productId=hash.slice(9)}}
+ if(hash.startsWith('#product='))productId=solResolveProductId(hash.slice(9));
  else if(saved&&saved.page==='detail'&&saved.productId)productId=String(saved.productId);
  if(productId&&products.some(p=>String(p.id)===productId)){showProduct(productId,{fromHistory:true});return}
  const routes={'#shop':'shop','#wishlist':'wishlist','#orders':'orders','#allPieces':'allPieces','#collections':'home','#home':'home'};
