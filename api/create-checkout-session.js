@@ -3,7 +3,6 @@ const SITE_URL = process.env.SOL_SITE_URL || 'https://solclothes.com';
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 const STRIPE_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
-const STRIPE_PUBLISHABLE_KEY = (process.env.STRIPE_PUBLISHABLE_KEY || '').trim();
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 // Public SOL checkout opens at midnight Eastern on launch day (EST = UTC-5).
@@ -16,7 +15,6 @@ module.exports = async function handler(req, res) {
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY: SUPABASE_KEY,
     STRIPE_SECRET_KEY: STRIPE_KEY,
-    STRIPE_PUBLISHABLE_KEY,
     SUPABASE_SERVICE_ROLE_KEY
   };
   const missing = Object.entries(required).filter(([, value]) => !value || !String(value).trim()).map(([name]) => name);
@@ -67,11 +65,6 @@ module.exports = async function handler(req, res) {
     }
     const requestHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
     const liveMode = STRIPE_KEY.startsWith('sk_live_');
-    const publishableLiveMode = STRIPE_PUBLISHABLE_KEY.startsWith('pk_live_');
-    if (liveMode !== publishableLiveMode) {
-      console.error('SOL Stripe key mode mismatch diagnostics:', JSON.stringify({ secretPresent: Boolean(STRIPE_KEY), publishablePresent: Boolean(STRIPE_PUBLISHABLE_KEY), secretPrefix: STRIPE_KEY.slice(0, 7), publishablePrefix: STRIPE_PUBLISHABLE_KEY.slice(0, 7), secretLength: STRIPE_KEY.length, publishableLength: STRIPE_PUBLISHABLE_KEY.length, secretLive: liveMode, publishableLive: publishableLiveMode }));
-      return res.status(503).json({ error: 'Checkout payment configuration is inconsistent.' });
-    }
     // Never allow production live credentials to create real charges from preview deployments.
     const officialStoreHosts = new Set(['solclothes.com', 'www.solclothes.com', 'shopsol.vercel.app']);
     if (liveMode && !officialStoreHosts.has(requestHost)) {
