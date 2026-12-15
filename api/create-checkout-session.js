@@ -1,4 +1,4 @@
-// SOL: create a Stripe Embedded Checkout Session using only server-verified published products.
+// SOL: create a Stripe-hosted Checkout Session using only server-verified published products.
 const SITE_URL = process.env.SOL_SITE_URL || 'https://solclothes.com';
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
@@ -94,9 +94,9 @@ module.exports = async function handler(req, res) {
     form.set('mode', 'payment');
     form.set('branding_settings[background_color]', '#F4F1EA');
     form.set('branding_settings[button_color]', '#171717');
-    form.set('branding_settings[border_style]', 'rounded');
+    form.set('branding_settings[border_style]', 'rectangular');
     form.set('branding_settings[font_family]', 'inter');
-    form.set('branding_settings[display_name]', 'SOL');
+    form.set('branding_settings[display_name]', 'sol');
     const returnHost = /^(?:[a-z0-9-]+\.)*vercel\.app$/.test(requestHost) || requestHost === 'shopsol.vercel.app'
       ? requestHost
       : new URL(SITE_URL).host;
