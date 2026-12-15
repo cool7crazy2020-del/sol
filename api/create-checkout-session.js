@@ -99,7 +99,6 @@ module.exports = async function handler(req, res) {
     const qualifiesForDiscount = items.length >= 2;
     const form = new URLSearchParams();
     form.set('mode', 'payment');
-    form.set('ui_mode', 'embedded_page');
     form.set('branding_settings[background_color]', '#F4F1EA');
     form.set('branding_settings[button_color]', '#171717');
     form.set('branding_settings[border_style]', 'rounded');
@@ -108,7 +107,9 @@ module.exports = async function handler(req, res) {
     const returnHost = /^(?:[a-z0-9-]+\.)*vercel\.app$/.test(requestHost) || requestHost === 'shopsol.vercel.app'
       ? requestHost
       : new URL(SITE_URL).host;
-    form.set('return_url', 'https://' + returnHost + '/?payment=success&session_id={CHECKOUT_SESSION_ID}');
+    const returnBase = 'https://' + returnHost;
+    form.set('success_url', returnBase + '/?payment=success&session_id={CHECKOUT_SESSION_ID}');
+    form.set('cancel_url', returnBase + '/?payment=cancelled');
     form.set('billing_address_collection', 'required');
     form.set('shipping_address_collection[allowed_countries][0]', 'US');
     form.set('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
@@ -144,7 +145,8 @@ module.exports = async function handler(req, res) {
       console.error('SOL_STRIPE_API_ERROR_DETAILS', JSON.stringify({ type: stripeError.type || null, code: stripeError.code || null, param: stripeError.param || null, message: stripeError.message || null, requestId: stripeResponse.headers.get('request-id') || null }));
       return res.status(502).json({ error: 'Stripe could not start checkout. Please try again.' });
     }
-    return res.status(200).json({ clientSecret: session.client_secret, publishableKey: STRIPE_PUBLISHABLE_KEY });
+    if (!session.url) throw new Error('Stripe did not return a hosted checkout URL.');
+    return res.status(200).json({ url: session.url });
   } catch (error) {
     console.error('SOL checkout setup error:', error.message);
     return res.status(500).json({ error: 'Unable to prepare checkout right now.' });
