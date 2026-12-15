@@ -92,7 +92,7 @@ module.exports = async function handler(req, res) {
     const qualifiesForDiscount = items.length >= 2;
     const form = new URLSearchParams();
     form.set('mode', 'payment');
-    form.set('branding_settings[background_color]', '#F4F1EA');
+    form.set('branding_settings[background_color]', '#FFFFFF');
     form.set('branding_settings[button_color]', '#171717');
     form.set('branding_settings[border_style]', 'rectangular');
     form.set('branding_settings[font_family]', 'inter');
