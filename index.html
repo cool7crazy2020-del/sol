@@ -3643,7 +3643,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.cont
 const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const r=page.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.round(w*h/4200)},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.65,p:Math.random()*6.28,vx:(Math.random()-.5)*15,vy:8+Math.random()*24}));}
 function spawn(){const edge=Math.floor(Math.random()*4),angle=(Math.random()*1.35+.35)*(Math.random()<.5?-1:1);let x=edge===0?Math.random()*w:edge===1?-20:edge===2?Math.random()*w:w+20;let y=edge===0?-20:edge===1?Math.random()*h:edge===2?h+20:Math.random()*h;const speed=90+Math.random()*260;meteors.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,len:35+Math.random()*145,life:0,max:.7+Math.random()*1.6,curve:(Math.random()-.5)*55,alpha:.35+Math.random()*.65,width:.5+Math.random()*1.5});}
-window.solPlayDropImpact=()=>{if(reduced)return;const start={x:w*.84,y:-h*.18},end={x:w*.49,y:h*.72};impact={start,end,life:0,duration:1.75,hit:false,shock:0};embers=[];};
+window.solPlayDropImpact=()=>{if(reduced)return;const start={x:w*.84,y:-h*.18},end={x:w*.49,y:h*.94};impact={start,end,life:0,duration:2.05,hit:false,shock:0};embers=[];};
 function draw(t){if(!page.classList.contains('active')){raf=0;return;}const dt=Math.min(.04,(t-last)/1000||.016);last=t;ctx.clearRect(0,0,w,h);
 for(const s of stars){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y>h+3){s.y=-3;s.x=Math.random()*w;}if(s.x<-3)s.x=w+3;if(s.x>w+3)s.x=-3;const tw=.65+.35*Math.sin(t*.001+s.p);ctx.globalAlpha=s.a*tw;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
 if(!reduced&&Math.random()<dt*7.5)spawn();if(!reduced&&Math.random()<dt*3.2)spawn();if(!reduced&&Math.random()<dt*.8){spawn();spawn();}
@@ -3693,15 +3693,15 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
 </style>
 <style id="sol-drop-cinematic-sequence-v2">
 #newDrop .sol-static-drop{opacity:0;visibility:hidden;pointer-events:none}
-#newDrop.cinematic-running .sol-static-drop{animation:solDropFinalReveal .75s ease 4.0s forwards}
+#newDrop.cinematic-running .sol-static-drop{animation:solDropFinalReveal .75s ease 4.55s forwards}
 #newDrop.cinematic-running{background:transparent!important}
-#newDrop.cinematic-running:after{content:"";position:absolute;inset:0;z-index:3;background:#030304;opacity:0;pointer-events:none;animation:solDropBlackout .85s ease 2.75s forwards}
-#newDrop .sol-meteor-canvas{z-index:2!important}
-#newDrop .sol-static-drop{z-index:4!important}
+#newDrop.cinematic-running:after{content:"";position:absolute;inset:0;z-index:3;background:#030304;opacity:0;pointer-events:none;animation:solDropBlackout .85s ease 3.35s forwards}
+#newDrop .sol-meteor-canvas{z-index:4!important;pointer-events:none!important}
+#newDrop .sol-static-drop{z-index:5!important}
 #newDrop .sol-static-drop h1{font-size:clamp(48px,10vw,126px)!important;letter-spacing:.2em!important;text-indent:.2em!important;text-transform:uppercase!important}
 #newDrop .sol-static-drop p{font-size:clamp(13px,2vw,20px)!important;letter-spacing:.42em!important;text-indent:.42em!important}
-#newDrop.cinematic-running .sol-static-drop h1{animation:solDropTitleSettle .9s cubic-bezier(.2,.8,.2,1) 4.0s both}
-#newDrop.cinematic-running .sol-static-drop p{animation:solDropDateSettle .8s ease 4.9s both}
+#newDrop.cinematic-running .sol-static-drop h1{animation:solDropTitleSettle .9s cubic-bezier(.2,.8,.2,1) 4.55s both}
+#newDrop.cinematic-running .sol-static-drop p{animation:solDropDateSettle .8s ease 5.45s both}
 @keyframes solDropBlackout{0%{opacity:0}22%{opacity:.94}100%{opacity:1}}
 @keyframes solDropFinalReveal{0%{opacity:0;visibility:hidden}1%{visibility:visible}100%{opacity:1;visibility:visible}}
 @keyframes solDropTitleSettle{0%{opacity:0;transform:translateY(18px);filter:blur(9px)}100%{opacity:1;transform:translateY(0);filter:none}}
