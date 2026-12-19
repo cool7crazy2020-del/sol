@@ -2089,25 +2089,25 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 .sol-drop-close,.sol-drop-replay{position:absolute;z-index:8;background:transparent;color:#fff;border:1px solid #ffffff55;padding:10px 14px;font-size:9px;letter-spacing:.2em}
 .sol-drop-close{top:22px;right:24px;font-size:24px;line-height:1;border:0}
 .sol-drop-replay{bottom:24px;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none}
-.sol-drop-starts,.sol-drop-logo,.sol-drop-title,.sol-drop-date{position:absolute;opacity:0;text-align:center;white-space:nowrap}
-.sol-drop-starts{font:800 clamp(70px,19vw,260px)/.8 'DM Sans',sans-serif;letter-spacing:-.1em;transform:scale(.12);color:#fff}
+.sol-drop-stars,.sol-drop-logo,.sol-drop-title,.sol-drop-date{position:absolute;opacity:0;text-align:center;white-space:nowrap}
+.sol-drop-stars{inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,42px);font:400 clamp(70px,16vw,210px)/1 'DM Sans',sans-serif;transform:scale(.12);color:#fff}.sol-drop-stars span:nth-child(even){font-size:.68em}.sol-drop-stars span:nth-child(3n){transform:translateY(-.22em)}
 .sol-drop-logo{font:italic 400 clamp(100px,24vw,300px)/.8 'Bodoni Moda',serif;letter-spacing:-.1em}
 .sol-drop-title{font:800 clamp(56px,14vw,190px)/.85 'DM Sans',sans-serif;letter-spacing:-.09em}
 .sol-drop-date{font:500 clamp(22px,5vw,54px)/1 'DM Sans',sans-serif;letter-spacing:.24em}
-.sol-new-drop.playing .sol-drop-starts{animation:solDropStarts 2.25s cubic-bezier(.72,0,.9,.35) forwards}
+.sol-new-drop.playing .sol-drop-stars{animation:solDropStars 2.25s cubic-bezier(.72,0,.9,.35) forwards}
 .sol-new-drop.playing .sol-drop-logo{animation:solDropLogo 1.35s ease 2.35s forwards}
 .sol-new-drop.playing .sol-drop-title{animation:solDropTitle 2.25s ease 3.9s forwards}
 .sol-new-drop.playing .sol-drop-date{animation:solDropDate 2.2s ease 6.45s forwards}
 .sol-new-drop.playing .sol-drop-scene:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:solDropFlashes 2.1s steps(1,end) 4.05s forwards}
 .sol-new-drop.playing .sol-drop-replay{animation:solDropReplay .5s ease 8.8s forwards}
-@keyframes solDropStarts{0%{opacity:0;transform:scale(.12)}12%{opacity:1}78%{opacity:1;transform:scale(5.8)}100%{opacity:0;transform:scale(8);}}
+@keyframes solDropStars{0%{opacity:0;transform:scale(.12)}12%{opacity:1}78%{opacity:1;transform:scale(5.8)}100%{opacity:0;transform:scale(8);}}
 @keyframes solDropLogo{0%{opacity:0;transform:scale(.8);filter:blur(14px)}35%{opacity:1;filter:blur(0)}78%{opacity:1}100%{opacity:0;transform:scale(1.08)}}
 @keyframes solDropTitle{0%{opacity:0;transform:scale(.78);filter:blur(10px)}12%{opacity:1;filter:blur(0)}24%{opacity:.35}30%{opacity:1}44%{opacity:.65}52%{opacity:1}88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
 @keyframes solDropFlashes{0%,12%,24%,38%,50%,63%,76%{opacity:.85}6%,18%,31%,44%,57%,69%,100%{opacity:0}}
 @keyframes solDropDate{0%{opacity:0}10%{opacity:1}100%{opacity:1}}
 @keyframes solDropReplay{to{opacity:1;pointer-events:auto}}
 @media(max-width:560px){.sol-drop-close{top:14px;right:16px}.sol-drop-date{letter-spacing:.15em}}
-@media(prefers-reduced-motion:reduce){.sol-new-drop.playing .sol-drop-starts,.sol-new-drop.playing .sol-drop-logo,.sol-new-drop.playing .sol-drop-title,.sol-new-drop.playing .sol-drop-date,.sol-new-drop.playing .sol-drop-scene:after,.sol-new-drop.playing .sol-drop-replay{animation-duration:.01ms;animation-delay:0ms;animation-iteration-count:1}.sol-new-drop.playing .sol-drop-date{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sol-new-drop.playing .sol-drop-stars,.sol-new-drop.playing .sol-drop-logo,.sol-new-drop.playing .sol-drop-title,.sol-new-drop.playing .sol-drop-date,.sol-new-drop.playing .sol-drop-scene:after,.sol-new-drop.playing .sol-drop-replay{animation-duration:.01ms;animation-delay:0ms;animation-iteration-count:1}.sol-new-drop.playing .sol-drop-date{opacity:1}}
 </style>
 </head>
 <body>
@@ -2205,7 +2205,7 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 <section id="newDrop" class="page sol-new-drop" aria-label="SOL new drop announcement">
  <button type="button" class="sol-drop-close" id="solDropClose" aria-label="Close new drop">×</button>
  <div class="sol-drop-scene" id="solDropScene" aria-live="polite">
-  <div class="sol-drop-starts">STARTS</div>
+  <div class="sol-drop-stars" aria-label="Stars"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
   <div class="sol-drop-logo">sol</div>
   <div class="sol-drop-title">STAR DROP</div>
   <div class="sol-drop-date"><span>JAN 1ST 2027</span></div>
