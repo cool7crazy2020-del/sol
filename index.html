@@ -3674,9 +3674,10 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
   let saved={x:0,y:0};
   try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){}
   const apply=()=>{
-   star.style.setProperty('left','calc(.10em + 28px + '+saved.x+'px)','important');
-   star.style.setProperty('top',saved.y+'px','important');
-   star.style.setProperty('margin-left','0px','important');
+   star.style.setProperty('left','calc(.10em + 28px)','important');
+   star.style.setProperty('top','0px','important');
+   star.style.setProperty('translate',saved.x+'px '+saved.y+'px','important');
+   hint.textContent='Position: '+saved.x+'px, '+saved.y+'px';
   };
   apply();
   const panel=document.createElement('div');
