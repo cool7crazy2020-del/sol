@@ -3666,7 +3666,7 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
  const KEY='sol-new-drop-star-position-v1';
  let ready=false;
  window.solEnableDropStarEditor=function(){
-  if(ready||!window.solIsAdmin)return;
+  if(ready||!solIsAdmin)return;
   const page=document.getElementById('newDrop');
   const star=page?.querySelector('.sol-drop-star-letter');
   if(!page||!star)return;
