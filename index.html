@@ -2446,7 +2446,12 @@ function go(id,options={}){
  if(!target){console.error('SOL page not found:',id);return}
  const alreadyActive=target.classList.contains('active');
  if(!alreadyActive){
-  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active','sol-page-enter')});
+  if(id==='newDrop'){
+   document.querySelectorAll('.page').forEach(p=>{if(p.id!=='home'&&p.id!=='newDrop')p.classList.remove('active','sol-page-enter')});
+   const homePage=$('home');if(homePage)homePage.classList.add('active');
+  }else{
+   document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active','sol-page-enter')});
+  }
   target.classList.add('active','sol-page-enter');
   target.addEventListener('animationend',()=>target.classList.remove('sol-page-enter'),{once:true});
   window.scrollTo(0,0);
