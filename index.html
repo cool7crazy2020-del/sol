@@ -3520,7 +3520,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
   if(t.closest('#solDropClose')){e.preventDefault();e.stopImmediatePropagation();close();return}
   if(t.closest('#solDropReplay')){e.preventDefault();e.stopImmediatePropagation();play();return}
   const trigger=t.closest('[data-page="newDrop"]');
-  if(trigger){e.preventDefault();e.stopImmediatePropagation();if(typeof go==='function')go('newDrop');else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const home=document.getElementById('home');if(home)home.classList.add('active');page.classList.add('active')}later(play,80)}
+  if(trigger){e.preventDefault();e.stopImmediatePropagation();if(typeof go==='function')go('newDrop');else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const home=document.getElementById('home');if(home)home.classList.add('active');page.classList.add('active')}play()}
  },true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('active'))close()});
 })();
@@ -3599,16 +3599,16 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 #newDrop .sol-drop-stars span:nth-child(26){--dx:35vw;--dy:47vh}
 #newDrop .sol-drop-stars span:nth-child(27){--dx:-46vw;--dy:-5vh}
 #newDrop .sol-drop-stars span:nth-child(28){--dx:45vw;--dy:7vh}
-#newDrop.playing .sol-drop-stars span{animation:solRecoveryStar 2.75s cubic-bezier(.15,.7,.2,1) forwards!important}
-#newDrop.playing .sol-drop-stars span:nth-child(3n){animation-delay:.06s!important}
-#newDrop.playing .sol-drop-stars span:nth-child(3n + 1){animation-delay:.12s!important}
+#newDrop.playing .sol-drop-stars span{animation:solRecoveryStar 2.5s cubic-bezier(.15,.7,.2,1) forwards!important;animation-delay:0s!important}
+#newDrop.playing .sol-drop-stars span:nth-child(3n){animation-delay:.025s!important}
+#newDrop.playing .sol-drop-stars span:nth-child(3n + 1){animation-delay:.05s!important}
 @keyframes solRecoveryStar{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(0)}12%{opacity:1}65%{opacity:1;transform:translate(calc(var(--dx)*.65),calc(var(--dy)*.65)) scale(3.8)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(7)}}
 #newDrop .sol-drop-logo{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(78vw,780px)!important;opacity:0!important;z-index:4!important;white-space:normal!important}
 #newDrop .sol-drop-logo img{display:block!important;width:100%!important;height:auto!important}
 #newDrop.playing .sol-drop-logo{animation:solRecoveryLogo 1.5s ease 2.8s forwards!important}
 @keyframes solRecoveryLogo{0%{opacity:0;filter:blur(5px)}30%{opacity:1;filter:none}80%{opacity:1}100%{opacity:0}}
 #newDrop .sol-drop-title{position:absolute!important;left:50%!important;top:43%!important;transform:translate(-50%,-50%)!important;width:100%!important;height:1.25em!important;min-height:0!important;opacity:1!important;z-index:5!important;white-space:nowrap!important;filter:none!important}
-#newDrop .sol-drop-title .sol-title-flash{position:absolute!important;inset:0!important;display:none!important;width:100%!important;opacity:0;text-align:center!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:italic 700 clamp(76px,16vw,200px)/1 'Bodoni Moda',Georgia,serif!important;letter-spacing:-.06em!important;text-shadow:none!important;filter:none!important;transform:none!important}
+#newDrop .sol-drop-title .sol-title-flash{position:absolute!important;inset:0!important;display:none!important;width:100%!important;opacity:0;text-align:center!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:500 clamp(76px,16vw,200px)/1 'DM Sans',sans-serif!important;letter-spacing:-.075em!important;text-shadow:none!important;filter:none!important;transform:none!important}
 #newDrop .sol-drop-title .sol-title-flash-a{display:block!important}
 #newDrop.playing .sol-drop-title .sol-title-flash-a{animation:solRecoveryTitle 2.2s ease 4.45s forwards!important}
 @keyframes solRecoveryTitle{0%{opacity:0;transform:scale(.92)}12%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
