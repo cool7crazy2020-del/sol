@@ -2154,6 +2154,39 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 @media(prefers-reduced-motion:reduce){.sol-new-drop.playing .sol-drop-stars span{animation-duration:.01ms!important;animation-delay:0ms!important}}
 
 </style>
+
+<style id="sol-drop-cinematic-polish">
+/* Star particles get streaks, layered depth and smoother acceleration */
+.sol-drop-stars span{font-size:clamp(20px,3.6vw,48px);text-shadow:0 0 10px #fff,0 0 28px #c7d8ff,0 0 64px #8caaff;will-change:transform,opacity,filter}
+.sol-drop-stars span:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:clamp(30px,7vw,90px);background:linear-gradient(to bottom,#fff,transparent);filter:blur(1px);transform:translate(-50%,-50%) rotate(42deg);opacity:.7}
+.sol-new-drop.playing .sol-drop-stars span{animation:solStarBurstCinematic 2.9s cubic-bezier(.12,.82,.16,1) forwards}
+.sol-new-drop.playing .sol-drop-stars span:nth-child(3n){animation-delay:.09s}
+.sol-new-drop.playing .sol-drop-stars span:nth-child(3n + 1){animation-delay:.18s}
+@keyframes solStarBurstCinematic{0%{opacity:0;filter:blur(9px);transform:translate(-50%,-50%) scale(.02) rotate(-35deg)}10%{opacity:1;filter:blur(0)}38%{opacity:1;transform:translate(calc(var(--dx)*.42),calc(var(--dy)*.42)) scale(1.15) rotate(calc(var(--spin)*.45))}72%{opacity:.95}100%{opacity:0;filter:blur(5px);transform:translate(var(--dx),var(--dy)) scale(2.3) rotate(var(--spin))}}
+.sol-drop-title{width:100%;height:1.2em;white-space:normal!important}
+.sol-drop-title .sol-title-flash{position:absolute;inset:0;display:block;opacity:0;white-space:nowrap}
+.sol-title-flash-a{font:900 clamp(58px,15vw,190px)/.9 Impact,'Arial Black',sans-serif;letter-spacing:-.09em}
+.sol-title-flash-b{font:italic 700 clamp(58px,14vw,176px)/.9 'Bodoni Moda',Georgia,serif;letter-spacing:-.06em}
+.sol-title-flash-c{font:900 clamp(54px,13vw,170px)/.9 'Arial Black',Impact,sans-serif;letter-spacing:.04em;transform:scaleX(.78)}
+.sol-title-flash-d{font:italic 800 clamp(56px,13vw,174px)/.9 Georgia,serif;letter-spacing:-.1em}
+.sol-new-drop.playing .sol-drop-title{animation:solTitleStage 2.8s ease 4.2s both}
+.sol-new-drop.playing .sol-title-flash-a{animation:solTitleFlashA .62s steps(2,end) 4.25s both}
+.sol-new-drop.playing .sol-title-flash-b{animation:solTitleFlashB .62s steps(2,end) 4.83s both}
+.sol-new-drop.playing .sol-title-flash-c{animation:solTitleFlashC .62s steps(2,end) 5.41s both}
+.sol-new-drop.playing .sol-title-flash-d{animation:solTitleFlashD .72s steps(2,end) 5.99s both}
+@keyframes solTitleStage{0%{opacity:1;transform:scale(.68);filter:blur(18px)}18%{opacity:1;transform:scale(1.08);filter:blur(0)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12);filter:blur(8px)}}
+@keyframes solTitleFlashA{0%,100%{opacity:0}18%,62%{opacity:1}}
+@keyframes solTitleFlashB{0%,100%{opacity:0}18%,62%{opacity:1}}
+@keyframes solTitleFlashC{0%,100%{opacity:0}18%,62%{opacity:1}}
+@keyframes solTitleFlashD{0%,100%{opacity:0}18%,72%{opacity:1}}
+.sol-drop-date{font:500 clamp(22px,5vw,54px)/1 'DM Sans',sans-serif;letter-spacing:.24em;min-height:1em}
+.sol-drop-date span{display:inline-block}
+.sol-date-cursor{display:inline-block;width:1px;height:1em;margin-left:5px;background:#fff;vertical-align:-.12em;animation:solDateBlink .7s steps(2,end) infinite}
+@keyframes solDateBlink{50%{opacity:0}}
+.sol-new-drop.playing .sol-drop-date{animation:solDropDate 2.6s ease 7.0s forwards}
+.sol-new-drop.playing .sol-drop-replay{animation:solDropReplay .5s ease 10s forwards}
+@media(prefers-reduced-motion:reduce){.sol-new-drop.playing .sol-drop-stars span,.sol-new-drop.playing .sol-title-flash-a,.sol-new-drop.playing .sol-title-flash-b,.sol-new-drop.playing .sol-title-flash-c,.sol-new-drop.playing .sol-title-flash-d{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
 </head>
 <body>
 <div id="solEnterTransition" aria-hidden="true"><img class="sol-enter-logo" src="assets/sol-logo-transparent.svg?v=3" alt=""></div>
@@ -2252,8 +2285,8 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
  <div class="sol-drop-scene" id="solDropScene" aria-live="polite">
   <div class="sol-drop-stars" aria-label="Stars"><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span></div>
   <div class="sol-drop-logo"><img src="assets/sol-logo-transparent.svg?v=3" alt="sol"></div>
-  <div class="sol-drop-title">STAR DROP</div>
-  <div class="sol-drop-date"><span>JAN 1ST 2027</span></div>
+  <div class="sol-drop-title" aria-label="STAR DROP"><span class="sol-title-flash sol-title-flash-a">STAR DROP</span><span class="sol-title-flash sol-title-flash-b">STAR DROP</span><span class="sol-title-flash sol-title-flash-c">STAR DROP</span><span class="sol-title-flash sol-title-flash-d">STAR DROP</span></div>
+  <div class="sol-drop-date" data-text="JAN 1ST 2027" aria-label="JAN 1ST 2027"><span></span><i class="sol-date-cursor"></i></div>
  </div>
  <button type="button" class="sol-drop-replay" id="solDropReplay">REPLAY</button>
 </section>
@@ -3411,7 +3444,15 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 (function(){
  const page=document.getElementById('newDrop'),scene=document.getElementById('solDropScene');
  if(!page||!scene)return;
- function play(){page.classList.remove('playing');void scene.offsetWidth;page.classList.add('playing')}
+ let typingTimer=null;
+ function typeDate(){
+  const date=page.querySelector('.sol-drop-date'),target=date&&date.dataset.text,span=date&&date.querySelector('span');
+  if(!date||!target||!span)return;
+  span.textContent='';
+  if(typingTimer)clearInterval(typingTimer);
+  let n=0;typingTimer=setInterval(function(){span.textContent+=target.charAt(n++);if(n>=target.length)clearInterval(typingTimer)},145);
+ }
+ function play(){page.classList.remove('playing');if(typingTimer)clearInterval(typingTimer);const date=page.querySelector('.sol-drop-date span');if(date)date.textContent='';void scene.offsetWidth;page.classList.add('playing');setTimeout(typeDate,7200)}
  document.addEventListener('click',function(e){
   const link=e.target.closest('[data-page="newDrop"]');
   if(link){setTimeout(play,40)}
