@@ -3645,21 +3645,20 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 
 }
 #newDrop .sol-static-drop h1 .sol-drop-star-letter{display:inline-block;position:relative;left:-1.05em;margin-right:-.22em;color:#fff;font-family:Arial,sans-serif;font-style:normal;font-size:.78em;line-height:1;vertical-align:.12em;letter-spacing:-.04em}
-#newDrop .sol-static-drop h1 .sol-drop-star-letter{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;translate:var(--sol-star-drag-x,0px) var(--sol-star-drag-y,0px)}
-#newDrop .sol-static-drop h1 .sol-drop-star-letter:active{cursor:grabbing}
+#newDrop .sol-static-drop h1 .sol-drop-star-letter{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:8;pointer-events:auto}
+#newDrop .sol-static-drop h1 .sol-drop-star-letter.sol-star-dragging{cursor:grabbing;animation:none!important;transform:translate3d(var(--sol-star-drag-x,0px),var(--sol-star-drag-y,0px),0)!important}
 #newDrop .sol-static-drop h1:after{content:"";position:absolute;left:12%;right:5%;bottom:-.12em;height:1px;background:linear-gradient(90deg,transparent,#fff 18%,#fff 78%,transparent);transform:rotate(-3deg);transform-origin:left center;opacity:.85}
 #newDrop .sol-static-drop p{margin:0;position:relative;top:-8vh}
 @media(max-width:560px){#newDrop .sol-static-drop{gap:16vh;padding:0 18px}}
 </style>
 <script id="sol-drop-star-drag">
 (()=>{const page=document.getElementById('newDrop');const star=page&&page.querySelector('.sol-drop-star-letter');if(!star||star.dataset.dragReady)return;star.dataset.dragReady='1';let active=false,startX=0,startY=0,baseX=0,baseY=0;
-function point(e){return {x:e.clientX,y:e.clientY}}
-star.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;active=true;const p=point(e);startX=p.x;startY=p.y;baseX=parseFloat(star.dataset.dragX||'0');baseY=parseFloat(star.dataset.dragY||'0');star.setPointerCapture(e.pointerId);e.preventDefault();});
-star.addEventListener('pointermove',e=>{if(!active)return;const p=point(e);const x=baseX+p.x-startX,y=baseY+p.y-startY;star.dataset.dragX=String(x);star.dataset.dragY=String(y);star.style.setProperty('--sol-star-drag-x',x+'px');star.style.setProperty('--sol-star-drag-y',y+'px');});
-function end(){active=false}
-star.addEventListener('pointerup',end);star.addEventListener('pointercancel',end);star.addEventListener('lostpointercapture',end);
-star.addEventListener('dblclick',()=>{star.dataset.dragX='0';star.dataset.dragY='0';star.style.setProperty('--sol-star-drag-x','0px');star.style.setProperty('--sol-star-drag-y','0px');});
-star.setAttribute('aria-label','Drag to reposition the star. Double-click to reset.');
+star.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;active=true;startX=e.clientX;startY=e.clientY;baseX=Number(star.dataset.dragX||0);baseY=Number(star.dataset.dragY||0);star.classList.add('sol-star-dragging');e.preventDefault();e.stopPropagation();});
+document.addEventListener('pointermove',e=>{if(!active)return;const x=baseX+e.clientX-startX,y=baseY+e.clientY-startY;star.dataset.dragX=x;star.dataset.dragY=y;star.style.setProperty('--sol-star-drag-x',x+'px');star.style.setProperty('--sol-star-drag-y',y+'px');e.preventDefault();},{passive:false});
+function finish(){if(!active)return;active=false;star.classList.remove('sol-star-dragging')}
+document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
+star.addEventListener('dblclick',()=>{star.dataset.dragX='0';star.dataset.dragY='0';star.style.setProperty('--sol-star-drag-x','0px');star.style.setProperty('--sol-star-drag-y','0px')});
+star.setAttribute('title','Drag to reposition the star · Double-click to reset');
 })();
 </script>
 <script id="sol-meteor-visualizer">
