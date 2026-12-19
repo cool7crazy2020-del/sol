@@ -3652,13 +3652,11 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 @media(max-width:560px){#newDrop .sol-static-drop{gap:16vh;padding:0 18px}}
 </style>
 <script id="sol-drop-star-drag">
-(()=>{const page=document.getElementById('newDrop');const star=page&&page.querySelector('.sol-drop-star-letter');if(!star||star.dataset.dragReady)return;star.dataset.dragReady='1';let active=false,startX=0,startY=0,baseX=0,baseY=0;
-star.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;active=true;startX=e.clientX;startY=e.clientY;baseX=Number(star.dataset.dragX||0);baseY=Number(star.dataset.dragY||0);star.classList.add('sol-star-dragging');e.preventDefault();e.stopPropagation();});
-document.addEventListener('pointermove',e=>{if(!active)return;const x=baseX+e.clientX-startX,y=baseY+e.clientY-startY;star.dataset.dragX=x;star.dataset.dragY=y;star.style.setProperty('--sol-star-drag-x',x+'px');star.style.setProperty('--sol-star-drag-y',y+'px');e.preventDefault();},{passive:false});
-function finish(){if(!active)return;active=false;star.classList.remove('sol-star-dragging')}
-document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
-star.addEventListener('dblclick',()=>{star.dataset.dragX='0';star.dataset.dragY='0';star.style.setProperty('--sol-star-drag-x','0px');star.style.setProperty('--sol-star-drag-y','0px')});
-star.setAttribute('title','Drag to reposition the star · Double-click to reset');
+(()=>{const page=document.getElementById('newDrop');if(!page||page.dataset.starDragReady)return;page.dataset.starDragReady='1';let star=null,active=false,startX=0,startY=0,dx=0,dy=0;
+page.addEventListener('pointerdown',e=>{const hit=e.target.closest&&e.target.closest('.sol-drop-star-letter');if(!hit||!page.classList.contains('active'))return;if(e.pointerType==='mouse'&&e.button!==0)return;star=hit;active=true;startX=e.clientX;startY=e.clientY;dx=Number(star.dataset.dragX||0);dy=Number(star.dataset.dragY||0);star.style.cursor='grabbing';e.preventDefault();e.stopPropagation();});
+document.addEventListener('pointermove',e=>{if(!active||!star)return;dx+=e.clientX-startX;dy+=e.clientY-startY;startX=e.clientX;startY=e.clientY;star.dataset.dragX=String(dx);star.dataset.dragY=String(dy);star.style.setProperty('left','calc(-1.05em + '+dx+'px)','important');star.style.setProperty('top',dy+'px','important');e.preventDefault();},{passive:false});
+function stop(){if(!active)return;active=false;if(star)star.style.cursor='grab';star=null}
+document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
 })();
 </script>
 <script id="sol-meteor-visualizer">
