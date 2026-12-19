@@ -3645,10 +3645,23 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 
 }
 #newDrop .sol-static-drop h1 .sol-drop-star-letter{display:inline-block;position:relative;left:-1.05em;margin-right:-.22em;color:#fff;font-family:Arial,sans-serif;font-style:normal;font-size:.78em;line-height:1;vertical-align:.12em;letter-spacing:-.04em}
+#newDrop .sol-static-drop h1 .sol-drop-star-letter{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;translate:var(--sol-star-drag-x,0px) var(--sol-star-drag-y,0px)}
+#newDrop .sol-static-drop h1 .sol-drop-star-letter:active{cursor:grabbing}
 #newDrop .sol-static-drop h1:after{content:"";position:absolute;left:12%;right:5%;bottom:-.12em;height:1px;background:linear-gradient(90deg,transparent,#fff 18%,#fff 78%,transparent);transform:rotate(-3deg);transform-origin:left center;opacity:.85}
 #newDrop .sol-static-drop p{margin:0;position:relative;top:-8vh}
 @media(max-width:560px){#newDrop .sol-static-drop{gap:16vh;padding:0 18px}}
 </style>
+<script id="sol-drop-star-drag">
+(()=>{const page=document.getElementById('newDrop');const star=page&&page.querySelector('.sol-drop-star-letter');if(!star||star.dataset.dragReady)return;star.dataset.dragReady='1';let active=false,startX=0,startY=0,baseX=0,baseY=0;
+function point(e){return {x:e.clientX,y:e.clientY}}
+star.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;active=true;const p=point(e);startX=p.x;startY=p.y;baseX=parseFloat(star.dataset.dragX||'0');baseY=parseFloat(star.dataset.dragY||'0');star.setPointerCapture(e.pointerId);e.preventDefault();});
+star.addEventListener('pointermove',e=>{if(!active)return;const p=point(e);const x=baseX+p.x-startX,y=baseY+p.y-startY;star.dataset.dragX=String(x);star.dataset.dragY=String(y);star.style.setProperty('--sol-star-drag-x',x+'px');star.style.setProperty('--sol-star-drag-y',y+'px');});
+function end(){active=false}
+star.addEventListener('pointerup',end);star.addEventListener('pointercancel',end);star.addEventListener('lostpointercapture',end);
+star.addEventListener('dblclick',()=>{star.dataset.dragX='0';star.dataset.dragY='0';star.style.setProperty('--sol-star-drag-x','0px');star.style.setProperty('--sol-star-drag-y','0px');});
+star.setAttribute('aria-label','Drag to reposition the star. Double-click to reset.');
+})();
+</script>
 <script id="sol-meteor-visualizer">
 (()=>{const page=document.getElementById('newDrop');if(!page||page.dataset.meteorReady)return;page.dataset.meteorReady='1';const canvas=page.querySelector('.sol-meteor-canvas');const ctx=canvas.getContext('2d');if(!ctx)return;let w=0,h=0,dpr=1,raf=0,last=0,meteors=[],stars=[];const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const r=page.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.round(w*h/4200)},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.65,p:Math.random()*6.28,vx:(Math.random()-.5)*15,vy:8+Math.random()*24}));}
