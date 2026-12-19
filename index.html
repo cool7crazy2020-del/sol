@@ -3114,7 +3114,7 @@ async function initSolCloud(){
  if(!solDb){products=[...localMap.values()];render();updateSolAdminUI();return}
  try{
   const admin=await solCheckAdmin();
-  if(admin)window.solEnableDropStarEditor?.();
+  if(admin){try{window.solEnableDropStarEditor?.()}catch(editorError){console.error('SOL star editor failed:',editorError)}}
   let query=solDb.from('sol_products').select('data');
   if(!admin)query=query.eq('is_published',true);
   const {data,error}=await query.order('updated_at',{ascending:false});
@@ -3673,6 +3673,7 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
   ready=true;
   let saved={x:0,y:0};
   try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){}
+  const hint=document.createElement('span');hint.textContent='Drag star or use arrows';hint.style.cssText='padding:0 5px;opacity:.8';
   const apply=()=>{
    star.style.setProperty('left','calc(.10em + 28px)','important');
    star.style.setProperty('top','0px','important');
@@ -3689,7 +3690,6 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
   const reset=document.createElement('button');
   reset.type='button';reset.textContent='RESET';
   reset.style.cssText='border:1px solid #777;background:transparent;color:#fff;padding:9px 11px;font:inherit;cursor:pointer';
-  const hint=document.createElement('span');hint.textContent='Drag star or use arrows';hint.style.cssText='padding:0 5px;opacity:.8';
   const nudge=(dx,dy)=>{saved.x+=dx;saved.y+=dy;apply();try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}};
   const arrows=document.createElement('div');
   arrows.style.cssText='display:flex;gap:3px';
