@@ -3492,7 +3492,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
   if(!date||!target||!span)return;
   span.textContent='';date.style.opacity='1';
   let n=0;
-  const tick=setInterval(function(){span.textContent=target.slice(0,++n);if(n>=target.length)clearInterval(tick)},180);
+  const tick=setInterval(function(){span.textContent=target.slice(0,++n);if(n>=target.length)clearInterval(tick)},145);
   timers.push(tick);
  }
  function play(){
@@ -3512,7 +3512,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
    later(()=>{flashes.forEach(x=>x.style.opacity='0');el.style.opacity='1'},4050+i*500);
    later(()=>{el.style.opacity='0'},4300+i*500);
   });
-  later(typeDate,6450);
+  later(typeDate,7200);
   later(()=>{if(replay){replay.style.opacity='1';replay.style.pointerEvents='auto'}},9300);
  }
  document.addEventListener('click',function(e){
@@ -3538,5 +3538,20 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
  letter-spacing:-.055em!important;
  text-transform:uppercase!important;
 }
+</style>
+
+<style id="sol-drop-crisp-original">
+/* Restore the original clean Bodoni title; no blur or glow on the lettering. */
+.sol-drop-title .sol-title-flash,
+.sol-drop-title .sol-title-flash-a,
+.sol-drop-title .sol-title-flash-b,
+.sol-drop-title .sol-title-flash-c,
+.sol-drop-title .sol-title-flash-d{
+ font:italic 700 clamp(58px,14vw,176px)/.98 'Bodoni Moda',Georgia,serif!important;
+ font-style:italic!important;font-weight:700!important;letter-spacing:-.06em!important;
+ filter:none!important;text-shadow:none!important;-webkit-font-smoothing:antialiased;
+ text-rendering:geometricPrecision;
+}
+.sol-new-drop.playing .sol-drop-title{filter:none!important;text-shadow:none!important}
 </style>
 </body></html>
