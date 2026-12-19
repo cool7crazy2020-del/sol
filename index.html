@@ -3488,18 +3488,34 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 (function(){
  const page=document.getElementById('newDrop');
  if(!page)return;
+ let sequence=null,playing=false;
+ function build(){
+  if(sequence)return sequence;
+  sequence=document.createElement('div');
+  sequence.id='solDropSequence';
+  sequence.innerHTML='<div class="sol-impact-meteor" aria-hidden="true"><i></i></div><div class="sol-impact-burst" aria-hidden="true"></div><div class="sol-impact-title">STAR DROP</div><div class="sol-impact-date">JAN 1ST 2027</div>';
+  page.appendChild(sequence);
+  return sequence;
+ }
+ function play(){
+  const scene=build();
+  if(playing)return;
+  playing=true;
+  scene.classList.remove('launch');
+  void scene.offsetWidth;
+  scene.classList.add('launch');
+  window.setTimeout(()=>{playing=false},5200);
+ }
  function closeDrop(){
   page.classList.remove('active','sol-page-enter');
-  const home=document.getElementById('home');
   if(typeof go==='function')go('home');
-  if(home)home.classList.add('active');
   page.classList.remove('active','sol-page-enter');
  }
  document.addEventListener('click',e=>{
   const t=e.target;if(!(t instanceof Element))return;
   if(t.closest('#solDropClose')){e.preventDefault();e.stopImmediatePropagation();closeDrop();return}
   const trigger=t.closest('[data-page="newDrop"]');
-  if(trigger){e.preventDefault();e.stopImmediatePropagation();if(typeof go==='function')go('newDrop');else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active')}}
+  if(trigger){e.preventDefault();e.stopImmediatePropagation();if(typeof go==='function')go('newDrop');else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active')}play();}
  },true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('active'))closeDrop()});
 })();
@@ -3663,4 +3679,26 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
 
 
 
+<style id="sol-drop-meteor-impact">
+#newDrop #solDropSequence{position:absolute;inset:0;z-index:30;overflow:hidden;pointer-events:none;background:transparent}
+#newDrop #solDropSequence .sol-impact-meteor{position:absolute;left:50%;top:-24vh;width:clamp(110px,16vw,220px);height:clamp(16px,2vw,26px);opacity:0;transform:translateX(-50%) rotate(48deg);filter:drop-shadow(0 0 10px #fff)}
+#newDrop #solDropSequence .sol-impact-meteor:before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:100%;background:linear-gradient(90deg,transparent 0%,#aeb9c8 35%,#fff 78%,#fff 100%);box-shadow:0 0 18px #fff,0 0 42px #c9d8ff}
+#newDrop #solDropSequence .sol-impact-meteor:after{content:"";position:absolute;right:72%;top:50%;width:clamp(180px,34vw,480px);height:100%;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#9aa9c4aa 70%,#fff);filter:blur(7px)}
+#newDrop #solDropSequence .sol-impact-meteor i{position:absolute;right:65%;top:50%;width:clamp(220px,40vw,560px);height:2px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 12px #fff}
+#newDrop #solDropSequence .sol-impact-burst{position:absolute;left:50%;top:73%;width:12px;height:12px;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.1);background:#fff;box-shadow:0 0 35px 18px #fff,0 0 100px 48px #dce8ff}
+#newDrop #solDropSequence .sol-impact-title,#newDrop #solDropSequence .sol-impact-date{position:absolute;left:50%;width:100%;text-align:center;color:#fff;opacity:0;text-shadow:0 0 22px #ffffff55}
+#newDrop #solDropSequence .sol-impact-title{top:43%;transform:translate(-50%,-50%) scale(.86);font:600 clamp(54px,13vw,172px)/1 'DM Sans',Arial,sans-serif;letter-spacing:-.07em}
+#newDrop #solDropSequence .sol-impact-date{top:59%;transform:translate(-50%,-50%);font:500 clamp(16px,3vw,34px)/1.2 'DM Sans',Arial,sans-serif;letter-spacing:.24em}
+#newDrop #solDropSequence.launch{background:transparent;animation:solImpactBlack 1s ease 1.55s forwards}
+#newDrop #solDropSequence.launch .sol-impact-meteor{animation:solMeteorFall 1.65s cubic-bezier(.18,.7,.22,1) forwards}
+#newDrop #solDropSequence.launch .sol-impact-burst{animation:solMeteorBurst .8s cubic-bezier(.1,.7,.2,1) 1.48s forwards}
+#newDrop #solDropSequence.launch .sol-impact-title{animation:solImpactTitle .9s cubic-bezier(.16,.8,.2,1) 2.45s forwards}
+#newDrop #solDropSequence.launch .sol-impact-date{animation:solImpactDate .8s ease 3.45s forwards}
+@keyframes solMeteorFall{0%{top:-24vh;opacity:0;transform:translateX(-50%) rotate(48deg) scale(.7)}10%{opacity:1}78%{opacity:1}100%{top:73%;opacity:0;transform:translateX(-50%) rotate(48deg) scale(1.2)}}
+@keyframes solMeteorBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}18%{opacity:1}55%{opacity:.9;transform:translate(-50%,-50%) scale(24)}100%{opacity:0;transform:translate(-50%,-50%) scale(48)}}
+@keyframes solImpactBlack{0%{background:transparent}35%{background:#fff}100%{background:#030304}}
+@keyframes solImpactTitle{0%{opacity:0;filter:blur(12px);transform:translate(-50%,-50%) scale(.86)}65%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.04)}100%{opacity:1;filter:none;transform:translate(-50%,-50%) scale(1)}}
+@keyframes solImpactDate{0%{opacity:0;transform:translate(-50%,-35%);filter:blur(7px)}100%{opacity:1;transform:translate(-50%,-50%);filter:none}}
+@media(prefers-reduced-motion:reduce){#newDrop #solDropSequence.launch *{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
 </body></html>
