@@ -3689,16 +3689,22 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
   const updateVisibility=()=>{panel.style.display=page.classList.contains('active')?'flex':'none'};
   new MutationObserver(updateVisibility).observe(page,{attributes:true,attributeFilter:['class']});updateVisibility();
   let moving=false,origin=null;
-  move.onclick=()=>{moving=!moving;move.textContent=moving?'DONE':'MOVE STAR';star.style.setProperty('pointer-events',moving?'auto':'none','important');star.style.cursor=moving?'grab':'default';star.style.touchAction=moving?'none':'';hint.textContent=moving?'Drag star, then DONE':'Drag the star';};
+  move.onclick=()=>{moving=!moving;move.textContent=moving?'DONE':'MOVE STAR';star.style.setProperty('pointer-events',moving?'auto':'none','important');star.style.cursor=moving?'grab':'default';star.style.touchAction=moving?'none':'';hint.textContent=moving?'Drag directly on the star':'Drag the star';};
   reset.onclick=()=>{saved={x:0,y:0};localStorage.removeItem(KEY);apply();};
-  star.addEventListener('pointerdown',e=>{
-   if(!moving)return;e.preventDefault();origin={x:e.clientX,y:e.clientY,baseX:saved.x,baseY:saved.y};star.setPointerCapture(e.pointerId);star.style.cursor='grabbing';
-  });
-  star.addEventListener('pointermove',e=>{
-   if(!moving||!origin)return;saved.x=Math.round(origin.baseX+e.clientX-origin.x);saved.y=Math.round(origin.baseY+e.clientY-origin.y);apply();
-  });
+  document.addEventListener('pointerdown',e=>{
+   if(!moving||!page.classList.contains('active'))return;
+   const r=star.getBoundingClientRect();
+   const pad=22;
+   if(e.clientX<r.left-pad||e.clientX>r.right+pad||e.clientY<r.top-pad||e.clientY>r.bottom+pad)return;
+   e.preventDefault();origin={x:e.clientX,y:e.clientY,baseX:saved.x,baseY:saved.y};star.style.cursor='grabbing';
+  },true);
+  document.addEventListener('pointermove',e=>{
+   if(!moving||!origin)return;
+   saved.x=Math.round(origin.baseX+e.clientX-origin.x);saved.y=Math.round(origin.baseY+e.clientY-origin.y);apply();
+  },true);
   const finish=()=>{if(!origin)return;origin=null;star.style.cursor='grab';try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
-  star.addEventListener('pointerup',finish);star.addEventListener('pointercancel',finish);
+  document.addEventListener('pointerup',finish,true);
+  document.addEventListener('pointercancel',finish,true);
  };
 })();
 </script>
