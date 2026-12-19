@@ -2108,6 +2108,51 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 @keyframes solDropReplay{to{opacity:1;pointer-events:auto}}
 @media(max-width:560px){.sol-drop-close{top:14px;right:16px}.sol-drop-date{letter-spacing:.15em}}
 @media(prefers-reduced-motion:reduce){.sol-new-drop.playing .sol-drop-stars,.sol-new-drop.playing .sol-drop-logo,.sol-new-drop.playing .sol-drop-title,.sol-new-drop.playing .sol-drop-date,.sol-new-drop.playing .sol-drop-scene:after,.sol-new-drop.playing .sol-drop-replay{animation-duration:.01ms;animation-delay:0ms;animation-iteration-count:1}.sol-new-drop.playing .sol-drop-date{opacity:1}}
+
+/* Cinematic star-field upgrade */
+.sol-drop-stars{display:block;inset:0;overflow:hidden;transform:none!important}
+.sol-drop-stars span{position:absolute;left:50%;top:50%;display:block;opacity:0;color:#fff;line-height:1;text-shadow:0 0 18px #fff,0 0 42px #b8cfff;font-size:clamp(18px,3vw,42px);will-change:transform,opacity}
+.sol-drop-stars span:nth-child(1){--dx:-52vw;--dy:-42vh;--spin:210deg}
+.sol-drop-stars span:nth-child(2){--dx:47vw;--dy:-44vh;--spin:-170deg}
+.sol-drop-stars span:nth-child(3){--dx:-44vw;--dy:38vh;--spin:130deg}
+.sol-drop-stars span:nth-child(4){--dx:52vw;--dy:35vh;--spin:-220deg}
+.sol-drop-stars span:nth-child(5){--dx:-12vw;--dy:-52vh;--spin:160deg}
+.sol-drop-stars span:nth-child(6){--dx:16vw;--dy:52vh;--spin:-140deg}
+.sol-drop-stars span:nth-child(7){--dx:-58vw;--dy:4vh;--spin:260deg}
+.sol-drop-stars span:nth-child(8){--dx:59vw;--dy:-8vh;--spin:-260deg}
+.sol-drop-stars span:nth-child(9){--dx:-30vw;--dy:-30vh;--spin:180deg}
+.sol-drop-stars span:nth-child(10){--dx:34vw;--dy:29vh;--spin:-190deg}
+.sol-drop-stars span:nth-child(11){--dx:-4vw;--dy:44vh;--spin:230deg}
+.sol-drop-stars span:nth-child(12){--dx:8vw;--dy:-45vh;--spin:-230deg}
+.sol-drop-stars span:nth-child(13){--dx:-51vw;--dy:-22vh;--spin:190deg}
+.sol-drop-stars span:nth-child(14){--dx:50vw;--dy:20vh;--spin:-180deg}
+.sol-drop-stars span:nth-child(15){--dx:-25vw;--dy:48vh;--spin:250deg}
+.sol-drop-stars span:nth-child(16){--dx:27vw;--dy:-49vh;--spin:-250deg}
+.sol-drop-stars span:nth-child(17){--dx:-38vw;--dy:14vh;--spin:200deg}
+.sol-drop-stars span:nth-child(18){--dx:39vw;--dy:-17vh;--spin:-200deg}
+.sol-drop-stars span:nth-child(19){--dx:-17vw;--dy:-39vh;--spin:170deg}
+.sol-drop-stars span:nth-child(20){--dx:19vw;--dy:39vh;--spin:-170deg}
+.sol-drop-stars span:nth-child(21){--dx:-55vw;--dy:28vh;--spin:220deg}
+.sol-drop-stars span:nth-child(22){--dx:56vw;--dy:-30vh;--spin:-220deg}
+.sol-drop-stars span:nth-child(23){--dx:-8vw;--dy:22vh;--spin:180deg}
+.sol-drop-stars span:nth-child(24){--dx:10vw;--dy:-20vh;--spin:-180deg}
+.sol-drop-stars span:nth-child(25){--dx:-32vw;--dy:-48vh;--spin:240deg}
+.sol-drop-stars span:nth-child(26){--dx:35vw;--dy:47vh;--spin:-240deg}
+.sol-drop-stars span:nth-child(27){--dx:-46vw;--dy:-5vh;--spin:210deg}
+.sol-drop-stars span:nth-child(28){--dx:45vw;--dy:7vh;--spin:-210deg}
+.sol-new-drop.playing .sol-drop-stars span{animation:solStarBurst 2.65s cubic-bezier(.12,.72,.18,1) forwards}
+.sol-new-drop.playing .sol-drop-stars span:nth-child(3n){animation-delay:.08s}
+.sol-new-drop.playing .sol-drop-stars span:nth-child(3n + 1){animation-delay:.16s}
+@keyframes solStarBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(0)}12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8) rotate(var(--spin))}}
+.sol-drop-logo{width:min(78vw,780px);white-space:normal}
+.sol-drop-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 28px #ffffff55)}
+.sol-new-drop.playing .sol-drop-logo{animation:solDropLogo 1.55s ease 2.55s forwards}
+.sol-new-drop.playing .sol-drop-title{animation:solDropTitle 2.5s ease 4.2s forwards}
+.sol-new-drop.playing .sol-drop-date{animation:solDropDate 2.4s ease 6.95s forwards}
+.sol-new-drop.playing .sol-drop-scene:after{animation:solDropFlashes 2.35s steps(1,end) 4.25s forwards}
+.sol-new-drop.playing .sol-drop-replay{animation:solDropReplay .5s ease 9.45s forwards}
+@media(prefers-reduced-motion:reduce){.sol-new-drop.playing .sol-drop-stars span{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
 </style>
 </head>
 <body>
@@ -2205,8 +2250,8 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 <section id="newDrop" class="page sol-new-drop" aria-label="SOL new drop announcement">
  <button type="button" class="sol-drop-close" id="solDropClose" aria-label="Close new drop">×</button>
  <div class="sol-drop-scene" id="solDropScene" aria-live="polite">
-  <div class="sol-drop-stars" aria-label="Stars"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
-  <div class="sol-drop-logo">sol</div>
+  <div class="sol-drop-stars" aria-label="Stars"><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span><span>✧</span><span>✶</span><span>✦</span></div>
+  <div class="sol-drop-logo"><img src="assets/sol-logo-transparent.svg?v=3" alt="sol"></div>
   <div class="sol-drop-title">STAR DROP</div>
   <div class="sol-drop-date"><span>JAN 1ST 2027</span></div>
  </div>
