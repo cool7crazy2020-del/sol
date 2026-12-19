@@ -3485,36 +3485,14 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
  const page=document.getElementById('newDrop'),scene=document.getElementById('solDropScene');
  if(!page||!scene)return;
  let timers=[];
- function clearTimers(){timers.forEach(clearTimeout);timers=[]}
- function later(fn,ms){timers.push(setTimeout(fn,ms))}
  function typeDate(){
   const date=page.querySelector('.sol-drop-date'),target=date&&date.dataset.text,span=date&&date.querySelector('span');
   if(!date||!target||!span)return;
-  span.textContent='';date.style.opacity='1';
-  let n=0;
-  const tick=setInterval(function(){span.textContent=target.slice(0,++n);if(n>=target.length)clearInterval(tick)},145);
-  timers.push(tick);
+  span.textContent='';
+  if(typingTimer)clearInterval(typingTimer);
+  let n=0;typingTimer=setInterval(function(){span.textContent+=target.charAt(n++);if(n>=target.length)clearInterval(typingTimer)},145);
  }
- function play(){
-  clearTimers();
-  page.classList.remove('playing');
-  const date=page.querySelector('.sol-drop-date'),span=date&&date.querySelector('span');
-  if(span)span.textContent='';
-  if(date)date.style.opacity='0';
-  const flashes=[...page.querySelectorAll('.sol-title-flash')];
-  flashes.forEach(x=>{x.style.animation='none';x.style.opacity='0'});
-  const replay=page.querySelector('.sol-drop-replay');
-  if(replay)replay.style.opacity='0';
-  void scene.offsetWidth;
-  page.classList.add('playing');
-  // Four short font hits, each separated by a full blackout, timed to the white screen flashes.
-  flashes.forEach((el,i)=>{
-   later(()=>{flashes.forEach(x=>x.style.opacity='0');el.style.opacity='1'},4050+i*500);
-   later(()=>{el.style.opacity='0'},4300+i*500);
-  });
-  later(typeDate,7200);
-  later(()=>{if(replay){replay.style.opacity='1';replay.style.pointerEvents='auto'}},9300);
- }
+ function play(){page.classList.remove('playing');if(typingTimer)clearInterval(typingTimer);const date=page.querySelector('.sol-drop-date span');if(date)date.textContent='';void scene.offsetWidth;page.classList.add('playing');setTimeout(typeDate,7200)}
  document.addEventListener('click',function(e){
   const link=e.target.closest('[data-page="newDrop"]');
   if(link)later(play,40);
@@ -3524,34 +3502,5 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&page.classList.contains('active')){clearTimers();page.classList.remove('playing');if(typeof go==='function')go('home')}});
 })();
 </script>
-
-<style id="sol-drop-original-title-font">
-/* Keep the original single Bodoni title style for every synchronized flash. */
-.sol-drop-title .sol-title-flash,
-.sol-drop-title .sol-title-flash-a,
-.sol-drop-title .sol-title-flash-b,
-.sol-drop-title .sol-title-flash-c,
-.sol-drop-title .sol-title-flash-d{
- font:400 clamp(43px,9vw,108px)/.98 'Bodoni Moda',serif!important;
- font-style:normal!important;
- font-weight:400!important;
- letter-spacing:-.055em!important;
- text-transform:uppercase!important;
-}
-</style>
-
-<style id="sol-drop-crisp-original">
-/* Restore the original clean Bodoni title; no blur or glow on the lettering. */
-.sol-drop-title .sol-title-flash,
-.sol-drop-title .sol-title-flash-a,
-.sol-drop-title .sol-title-flash-b,
-.sol-drop-title .sol-title-flash-c,
-.sol-drop-title .sol-title-flash-d{
- font:italic 700 clamp(58px,14vw,176px)/.98 'Bodoni Moda',Georgia,serif!important;
- font-style:italic!important;font-weight:700!important;letter-spacing:-.06em!important;
- filter:none!important;text-shadow:none!important;-webkit-font-smoothing:antialiased;
- text-rendering:geometricPrecision;
-}
-.sol-new-drop.playing .sol-drop-title{filter:none!important;text-shadow:none!important}
-</style>
+  
 </body></html>
