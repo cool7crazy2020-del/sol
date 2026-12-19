@@ -3644,21 +3644,11 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 @media(prefers-reduced-motion:reduce){#newDrop .sol-static-drop h1,#newDrop .sol-static-drop h1 .sol-drop-star-letter,#newDrop .sol-static-drop p{animation:none!important}}
 
 }
-#newDrop .sol-static-drop h1 .sol-drop-star-letter{display:inline-block;position:relative;left:-1.05em;margin-right:-.22em;color:#fff;font-family:Arial,sans-serif;font-style:normal;font-size:.78em;line-height:1;vertical-align:.12em;letter-spacing:-.04em}
-#newDrop .sol-static-drop h1 .sol-drop-star-letter{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:8;pointer-events:auto}
-#newDrop .sol-static-drop h1 .sol-drop-star-letter.sol-star-dragging{cursor:grabbing;animation:none!important;transform:translate3d(var(--sol-star-drag-x,0px),var(--sol-star-drag-y,0px),0)!important}
+#newDrop .sol-static-drop h1 .sol-drop-star-letter{display:inline-block;position:relative;left:-.025em;margin-right:-.015em;color:#fff;font-family:Arial,sans-serif;font-style:normal;font-size:.9em;line-height:1;vertical-align:.02em;letter-spacing:-.04em;z-index:8;pointer-events:none;user-select:none;-webkit-user-select:none}
 #newDrop .sol-static-drop h1:after{content:"";position:absolute;left:12%;right:5%;bottom:-.12em;height:1px;background:linear-gradient(90deg,transparent,#fff 18%,#fff 78%,transparent);transform:rotate(-3deg);transform-origin:left center;opacity:.85}
 #newDrop .sol-static-drop p{margin:0;position:relative;top:-8vh}
 @media(max-width:560px){#newDrop .sol-static-drop{gap:16vh;padding:0 18px}}
 </style>
-<script id="sol-drop-star-drag">
-(()=>{const page=document.getElementById('newDrop');if(!page||page.dataset.starDragReady)return;page.dataset.starDragReady='1';let star=null,active=false,startX=0,startY=0,dx=0,dy=0;
-page.addEventListener('pointerdown',e=>{const hit=e.target.closest&&e.target.closest('.sol-drop-star-letter');if(!hit||!page.classList.contains('active'))return;if(e.pointerType==='mouse'&&e.button!==0)return;star=hit;active=true;startX=e.clientX;startY=e.clientY;dx=Number(star.dataset.dragX||0);dy=Number(star.dataset.dragY||0);e.preventDefault();e.stopPropagation();});
-document.addEventListener('pointermove',e=>{if(!active||!star)return;dx+=e.clientX-startX;dy+=e.clientY-startY;startX=e.clientX;startY=e.clientY;star.dataset.dragX=String(dx);star.dataset.dragY=String(dy);star.style.setProperty('left','calc(-1.05em + '+dx+'px)','important');star.style.setProperty('top',dy+'px','important');e.preventDefault();},{passive:false});
-function stop(){if(!active)return;active=false;star=null}
-document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
-})();
-</script>
 <script id="sol-meteor-visualizer">
 (()=>{const page=document.getElementById('newDrop');if(!page||page.dataset.meteorReady)return;page.dataset.meteorReady='1';const canvas=page.querySelector('.sol-meteor-canvas');const ctx=canvas.getContext('2d');if(!ctx)return;let w=0,h=0,dpr=1,raf=0,last=0,meteors=[],stars=[];const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const r=page.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.round(w*h/4200)},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,a:.2+Math.random()*.65,p:Math.random()*6.28,vx:(Math.random()-.5)*15,vy:8+Math.random()*24}));}
