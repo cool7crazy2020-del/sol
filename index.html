@@ -3495,21 +3495,33 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
  function typeDate(){
   const date=page.querySelector('.sol-drop-date'),span=date&&date.querySelector('span'),target=date&&date.dataset.text;
   if(!date||!span||!target)return;
-  span.textContent='';date.style.setProperty('opacity','1','important');
-  let n=0;typingTimer=setInterval(()=>{span.textContent=target.slice(0,++n);if(n>=target.length){clearInterval(typingTimer);typingTimer=null}},145);
+  span.textContent='';date.style.transition='opacity .9s ease';date.style.setProperty('opacity','1','important');
+  let n=0;typingTimer=setInterval(()=>{
+   span.textContent=target.slice(0,++n);
+   if(n>=target.length){
+    clearInterval(typingTimer);typingTimer=null;
+    later(()=>{date.style.setProperty('opacity','0','important');const cursor=date.querySelector('.sol-date-cursor');if(cursor)cursor.style.opacity='0'},2300);
+   }
+  },145);
  }
  function play(){
   clearAll();page.classList.remove('playing');scene.classList.remove('sol-scene-black');
   const span=page.querySelector('.sol-drop-date span');if(span)span.textContent='';
-  const date=page.querySelector('.sol-drop-date');if(date)date.style.setProperty('opacity','0','important');
+  const date=page.querySelector('.sol-drop-date');if(date){date.style.transition='opacity .9s ease';date.style.setProperty('opacity','0','important');const cursor=date.querySelector('.sol-date-cursor');if(cursor)cursor.style.opacity='1'}
   const replay=page.querySelector('.sol-drop-replay');if(replay){replay.style.setProperty('opacity','0','important');replay.style.pointerEvents='none'}
   void scene.offsetWidth;page.classList.add('playing');
   later(()=>scene.classList.add('sol-scene-black'),2800);
   later(typeDate,7350);
-  later(()=>{if(replay){replay.style.setProperty('opacity','1','important');replay.style.pointerEvents='auto'}},9000);
+  later(()=>{if(replay){replay.style.setProperty('opacity','1','important');replay.style.pointerEvents='auto'}},10000);
  }
  function close(){clearAll();page.classList.remove('playing');scene.classList.remove('sol-scene-black');if(typeof go==='function')go('home');else{page.classList.remove('active');const home=document.getElementById('home');if(home)home.classList.add('active')}}
- document.addEventListener('click',e=>{const t=e.target;if(!(t instanceof Element))return;if(t.closest('[data-page="newDrop"]')){later(play,60);return}if(t.closest('#solDropClose')){close();return}if(t.closest('#solDropReplay'))play()});
+ document.addEventListener('click',e=>{
+  const t=e.target;if(!(t instanceof Element))return;
+  if(t.closest('#solDropClose')){e.preventDefault();e.stopImmediatePropagation();close();return}
+  if(t.closest('#solDropReplay')){e.preventDefault();e.stopImmediatePropagation();play();return}
+  const trigger=t.closest('[data-page="newDrop"]');
+  if(trigger){e.preventDefault();e.stopImmediatePropagation();if(typeof go==='function')go('newDrop');else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const home=document.getElementById('home');if(home)home.classList.add('active');page.classList.add('active')}later(play,80)}
+ },true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('active'))close()});
 })();
 </script>
@@ -3552,7 +3564,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 
 <style id="sol-new-drop-recovery">
 /* Recovery: transparent overlay over the live homepage, then a black scene. */
-nnewDrop.sol-new-drop{position:fixed!important;inset:0!important;z-index:99990!important;background:transparent!important;color:#fff!important;overflow:hidden!important;isolation:isolate!important}
+ #newDrop.sol-new-drop{position:fixed!important;inset:0!important;z-index:99990!important;background:transparent!important;color:#fff!important;overflow:hidden!important;isolation:isolate!important}
 #newDrop.sol-new-drop.active{display:block!important;pointer-events:none!important}
 #newDrop .sol-drop-scene{position:absolute!important;inset:0!important;background:transparent!important;display:block!important;overflow:hidden!important;transition:background .35s ease!important}
 #newDrop .sol-drop-scene.sol-scene-black{background:#050506!important}
