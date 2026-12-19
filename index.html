@@ -3524,4 +3524,19 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&page.classList.contains('active')){clearTimers();page.classList.remove('playing');if(typeof go==='function')go('home')}});
 })();
 </script>
+
+<style id="sol-drop-original-title-font">
+/* Keep the original single Bodoni title style for every synchronized flash. */
+.sol-drop-title .sol-title-flash,
+.sol-drop-title .sol-title-flash-a,
+.sol-drop-title .sol-title-flash-b,
+.sol-drop-title .sol-title-flash-c,
+.sol-drop-title .sol-title-flash-d{
+ font:400 clamp(43px,9vw,108px)/.98 'Bodoni Moda',serif!important;
+ font-style:normal!important;
+ font-weight:400!important;
+ letter-spacing:-.055em!important;
+ text-transform:uppercase!important;
+}
+</style>
 </body></html>
