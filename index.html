@@ -3519,6 +3519,8 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
   if(replay){replay.style.opacity='0';replay.style.pointerEvents='none'}
   void scene.offsetWidth;
   page.classList.add('playing');
+  scene.classList.remove('sol-scene-black');
+  later(()=>scene.classList.add('sol-scene-black'),2650);
   flashes.forEach((el,i)=>{
    later(()=>{flashes.forEach(x=>x.style.opacity='0');el.style.opacity='1'},4050+i*500);
    later(()=>{el.style.opacity='0'},4300+i*500);
@@ -3534,6 +3536,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
   if(target.closest('#solDropClose')){
    clearTimers();
    page.classList.remove('playing');
+   scene.classList.remove('sol-scene-black');
    if(typeof go==='function')go('home');
    else{page.classList.remove('active');const home=document.getElementById('home');if(home)home.classList.add('active')}
    return;
@@ -3544,6 +3547,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
   if(e.key==='Escape'&&page.classList.contains('active')){
    clearTimers();
    page.classList.remove('playing');
+   scene.classList.remove('sol-scene-black');
    if(typeof go==='function')go('home');
    else{page.classList.remove('active');const home=document.getElementById('home');if(home)home.classList.add('active')}
   }
@@ -3551,4 +3555,39 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 })();
 </script>
   
+
+<style id="sol-drop-homepage-to-black-final">
+/* Start over the real homepage; only turn the scene black after the star fill. */
+#newDrop.sol-new-drop{background:transparent!important;color:#fff!important}
+#newDrop .sol-drop-scene{background:transparent!important;transition:background .45s ease}
+#newDrop .sol-drop-scene.sol-scene-black{background:#050506!important}
+#newDrop .sol-drop-stars{z-index:2!important;pointer-events:none!important}
+#newDrop .sol-drop-stars span{
+ position:absolute!important;display:block!important;left:50%!important;top:50%!important;
+ opacity:0!important;color:#fff!important;font-size:clamp(34px,7vw,100px)!important;
+ text-shadow:0 0 8px #fff!important;filter:none!important;will-change:transform,opacity;
+}
+#newDrop.playing .sol-drop-stars span{animation:solStarsFillHome 2.65s cubic-bezier(.16,.72,.2,1) forwards!important}
+@keyframes solStarsFillHome{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(0deg)}
+ 14%{opacity:1}
+ 78%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(3.8) rotate(var(--spin))}
+ 100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(5.5) rotate(var(--spin))}
+}
+#newDrop .sol-drop-logo,#newDrop .sol-drop-title,#newDrop .sol-drop-date{z-index:4!important}
+#newDrop .sol-drop-title{
+ top:43%!important;left:50%!important;width:100%!important;height:auto!important;
+ min-height:1.1em!important;transform:translate(-50%,-50%)!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+#newDrop .sol-drop-title .sol-title-flash{
+ position:absolute!important;inset:0!important;width:100%!important;
+ display:block!important;text-align:center!important;white-space:nowrap!important;
+ font:700 clamp(76px,17vw,210px)/1 'Bodoni Moda',Georgia,serif!important;
+ font-style:italic!important;letter-spacing:-.065em!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:none!important;filter:none!important;text-shadow:0 2px 22px #0008!important;
+}
+#newDrop .sol-drop-close{z-index:20!important;pointer-events:auto!important;color:#fff!important}
+</style>
 </body></html>
