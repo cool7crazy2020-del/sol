@@ -3510,7 +3510,7 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
   const date=page.querySelector('.sol-drop-date');if(date){date.style.transition='opacity .9s ease';date.style.setProperty('opacity','0','important');const cursor=date.querySelector('.sol-date-cursor');if(cursor)cursor.style.opacity='1'}
   const replay=page.querySelector('.sol-drop-replay');if(replay){replay.style.setProperty('opacity','0','important');replay.style.pointerEvents='none'}
   void scene.offsetWidth;page.classList.add('playing');
-  later(()=>scene.classList.add('sol-scene-black'),2800);
+  later(()=>scene.classList.add('sol-scene-black'),2250);
   later(typeDate,7350);
   later(()=>{if(replay){replay.style.setProperty('opacity','1','important');replay.style.pointerEvents='auto'}},10000);
  }
@@ -3615,5 +3615,32 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 #newDrop .sol-drop-date{position:absolute!important;left:50%!important;top:65%!important;transform:translate(-50%,-50%)!important;width:100%!important;opacity:0;z-index:6!important;text-align:center!important;color:#fff!important;font:500 clamp(22px,5vw,50px)/1.3 'DM Sans',sans-serif!important;letter-spacing:.16em!important}
 #newDrop .sol-drop-date span{white-space:pre!important}
 #newDrop .sol-drop-replay{position:absolute!important;z-index:10!important;bottom:24px!important;left:50%!important;transform:translateX(-50%)!important;opacity:0!important;color:#fff!important;background:transparent!important;border:1px solid #ffffff66!important;pointer-events:none!important}
+
+<style id="sol-new-drop-visibility-fix">
+/* Make the star field visible immediately and allow the logo animation to control opacity. */
+#newDrop .sol-drop-stars{opacity:1!important;visibility:visible!important}
+#newDrop .sol-drop-stars span{opacity:0;visibility:visible!important;color:#fff!important;text-shadow:0 0 18px #fff,0 0 42px #dfe8ff!important}
+#newDrop.playing .sol-drop-stars span{animation:solDropStarsActuallyShow 2.45s cubic-bezier(.16,.72,.2,1) both!important}
+#newDrop.playing .sol-drop-stars span:nth-child(3n){animation-delay:.035s!important}
+#newDrop.playing .sol-drop-stars span:nth-child(3n + 1){animation-delay:.07s!important}
+@keyframes solDropStarsActuallyShow{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(0deg)}
+  12%{opacity:1}
+  72%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(4.8) rotate(35deg)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(7.2) rotate(55deg)}
+}
+#newDrop .sol-drop-logo{opacity:0!important;visibility:visible!important}
+#newDrop.playing .sol-drop-logo{animation:solDropLogoActuallyShow 1.9s ease 2.25s both!important}
+@keyframes solDropLogoActuallyShow{
+  0%{opacity:0;filter:blur(7px)}
+  24%{opacity:1;filter:blur(0)}
+  76%{opacity:1;filter:blur(0)}
+  100%{opacity:0;filter:blur(3px)}
+}
+#newDrop .sol-drop-title .sol-title-flash-a{
+  font:600 clamp(66px,14vw,180px)/.98 'DM Sans',sans-serif!important;
+  font-style:normal!important;letter-spacing:-.065em!important;
+}
+</style>
 </style>
 </body></html>
