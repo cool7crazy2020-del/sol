@@ -2324,7 +2324,7 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
  <canvas class="sol-meteor-canvas" aria-hidden="true"></canvas>
  <button type="button" class="sol-drop-close" id="solDropClose" aria-label="Close new drop">×</button>
  <div class="sol-static-drop">
-  <h1>ST<span class="sol-drop-star-letter" aria-label="A">★</span>R DROP</h1>
+  <h1 data-glitch="ST★R DROP">ST<span class="sol-drop-star-letter" aria-label="A">★</span>R DROP</h1>
   <p>JAN 1ST 2027</p>
  </div>
 </section>
@@ -3635,6 +3635,13 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 @media(max-width:560px){#newDrop .sol-static-drop{min-height:100svh;padding:58px 18px 42px}#newDrop .sol-static-drop-logo{width:min(58vw,260px);max-height:20vh}#newDrop .sol-static-drop h1{font-size:clamp(42px,12vw,72px)}#newDrop .sol-static-drop p{font-size:12px;letter-spacing:.22em}}
 #newDrop .sol-static-drop{justify-content:center;gap:18vh;padding:0 20px}
 #newDrop .sol-static-drop h1{margin:0;position:relative;top:-8vh}
+#newDrop .sol-static-drop h1{isolation:isolate}
+#newDrop .sol-static-drop h1:before,#newDrop .sol-static-drop h1:after{content:attr(data-glitch);position:absolute;inset:0;pointer-events:none;opacity:0;white-space:nowrap}
+#newDrop .sol-static-drop h1:before{color:#fff;clip-path:inset(12% 0 58% 0);animation:solDropGlitchA 8.5s infinite steps(1,end)}
+#newDrop .sol-static-drop h1:after{color:#aaa;clip-path:inset(58% 0 12% 0);animation:solDropGlitchB 8.5s infinite steps(1,end)}
+@keyframes solDropGlitchA{0%,71%,73%,76%,100%{opacity:0;transform:none}71.3%{opacity:.9;transform:translate(-5px,1px) skewX(-7deg)}72%{opacity:.8;transform:translate(4px,-1px) skewX(5deg)}72.6%{opacity:0;transform:translate(-2px,0)}75%{opacity:.75;transform:translate(3px,1px)}75.5%{opacity:0}}
+@keyframes solDropGlitchB{0%,71.5%,73.5%,76.5%,100%{opacity:0;transform:none}71.8%{opacity:.7;transform:translate(5px,-1px)}72.4%{opacity:0}74.8%{opacity:.8;transform:translate(-4px,1px) skewX(5deg)}75.4%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#newDrop .sol-static-drop h1:before,#newDrop .sol-static-drop h1:after{animation:none!important}}
 #newDrop .sol-static-drop h1 .sol-drop-star-letter{display:inline-block;color:#fff;font-family:Arial,sans-serif;font-style:normal;font-size:.78em;line-height:1;vertical-align:.12em;letter-spacing:-.04em}
 #newDrop .sol-static-drop h1:after{content:"";position:absolute;left:12%;right:5%;bottom:-.12em;height:1px;background:linear-gradient(90deg,transparent,#fff 18%,#fff 78%,transparent);transform:rotate(-3deg);transform-origin:left center;opacity:.85}
 #newDrop .sol-static-drop p{margin:0;position:relative;top:-8vh}
