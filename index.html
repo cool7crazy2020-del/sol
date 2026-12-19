@@ -3689,7 +3689,7 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
   const updateVisibility=()=>{panel.style.display=page.classList.contains('active')?'flex':'none'};
   new MutationObserver(updateVisibility).observe(page,{attributes:true,attributeFilter:['class']});updateVisibility();
   let moving=false,origin=null;
-  move.onclick=()=>{moving=!moving;move.textContent=moving?'DONE':'MOVE STAR';star.style.pointerEvents=moving?'auto':'none';star.style.cursor=moving?'grab':'default';star.style.touchAction=moving?'none':'';hint.textContent=moving?'Drag star, then DONE':'Drag the star';};
+  move.onclick=()=>{moving=!moving;move.textContent=moving?'DONE':'MOVE STAR';star.style.setProperty('pointer-events',moving?'auto':'none','important');star.style.cursor=moving?'grab':'default';star.style.touchAction=moving?'none':'';hint.textContent=moving?'Drag star, then DONE':'Drag the star';};
   reset.onclick=()=>{saved={x:0,y:0};localStorage.removeItem(KEY);apply();};
   star.addEventListener('pointerdown',e=>{
    if(!moving)return;e.preventDefault();origin={x:e.clientX,y:e.clientY,baseX:saved.x,baseY:saved.y};star.setPointerCapture(e.pointerId);star.style.cursor='grabbing';
