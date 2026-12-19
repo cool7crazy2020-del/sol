@@ -3672,51 +3672,47 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
   if(!page||!star)return;
   ready=true;
   let saved={x:0,y:0};
-  try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
-  const apply=()=>{star.style.left='calc(.10em + 28px + '+saved.x+'px)';star.style.top=saved.y+'px'};
+  try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){}
+  const apply=()=>{
+   star.style.setProperty('left','calc(.10em + 28px + '+saved.x+'px)','important');
+   star.style.setProperty('top',saved.y+'px','important');
+   star.style.setProperty('margin-left','0px','important');
+  };
   apply();
   const panel=document.createElement('div');
   panel.id='solDropStarEditor';
-  panel.style.cssText='position:fixed;left:18px;bottom:18px;z-index:2147483647;display:none;gap:7px;align-items:center;padding:9px;background:#111;border:1px solid #ffffff55;color:#fff;font:11px/1.2 Arial,sans-serif;letter-spacing:.04em;box-shadow:0 5px 24px #0008';
+  panel.style.cssText='position:fixed;left:18px;bottom:18px;z-index:2147483647;display:none;gap:7px;align-items:center;padding:9px;background:#111;border:1px solid #ffffff55;color:#fff;font:11px/1.2 Arial,sans-serif;box-shadow:0 5px 24px #0008';
   const move=document.createElement('button');
   move.type='button';move.textContent='MOVE STAR';
   move.style.cssText='border:1px solid #777;background:#fff;color:#111;padding:9px 11px;font:inherit;cursor:pointer';
   const reset=document.createElement('button');
   reset.type='button';reset.textContent='RESET';
   reset.style.cssText='border:1px solid #777;background:transparent;color:#fff;padding:9px 11px;font:inherit;cursor:pointer';
-  const hint=document.createElement('span');hint.textContent='Drag the star';hint.style.cssText='padding:0 5px;opacity:.75';
-  panel.append(move,reset,hint);document.body.append(panel);
+  const hint=document.createElement('span');hint.textContent='Drag star or use arrows';hint.style.cssText='padding:0 5px;opacity:.8';
+  const nudge=(dx,dy)=>{saved.x+=dx;saved.y+=dy;apply();try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}};
+  const arrows=document.createElement('div');
+  arrows.style.cssText='display:flex;gap:3px';
+  [['←',-2,0],['→',2,0],['↑',0,-2],['↓',0,2]].forEach(([label,dx,dy])=>{
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.style.cssText='width:27px;height:27px;border:1px solid #777;background:#222;color:#fff;font:14px Arial;cursor:pointer';
+   b.onclick=()=>nudge(dx,dy);arrows.append(b);
+  });
+  panel.append(move,arrows,reset,hint);document.body.append(panel);
   const updateVisibility=()=>{panel.style.display=page.classList.contains('active')?'flex':'none'};
   new MutationObserver(updateVisibility).observe(page,{attributes:true,attributeFilter:['class']});updateVisibility();
   let moving=false,origin=null;
-  move.onclick=()=>{
-   moving=!moving;move.textContent=moving?'DONE':'MOVE STAR';
-   star.style.setProperty('pointer-events',moving?'auto':'none','important');
-   star.style.cursor=moving?'grab':'default';
-   star.style.touchAction=moving?'none':'';
-   hint.textContent=moving?'Hold and drag the star':'Drag the star';
-  };
+  move.onclick=()=>{moving=!moving;move.textContent=moving?'DONE':'MOVE STAR';star.style.setProperty('pointer-events',moving?'auto':'none','important');star.style.cursor=moving?'grab':'default';star.style.touchAction=moving?'none':'';hint.textContent=moving?'Hold the star and drag':'Drag star or use arrows';};
   reset.onclick=()=>{saved={x:0,y:0};localStorage.removeItem(KEY);apply();};
   const begin=e=>{
    if(!moving||!page.classList.contains('active'))return;
-   e.preventDefault();
-   origin={x:e.clientX,y:e.clientY,baseX:saved.x,baseY:saved.y};
-   star.style.cursor='grabbing';
-   try{star.setPointerCapture(e.pointerId)}catch(_){}
+   e.preventDefault();origin={x:e.clientX,y:e.clientY,baseX:saved.x,baseY:saved.y};star.style.cursor='grabbing';
   };
   const drag=e=>{
    if(!moving||!origin)return;
-   e.preventDefault();
-   saved.x=Math.round(origin.baseX+e.clientX-origin.x);
-   saved.y=Math.round(origin.baseY+e.clientY-origin.y);
-   apply();
+   e.preventDefault();saved.x=Math.round(origin.baseX+e.clientX-origin.x);saved.y=Math.round(origin.baseY+e.clientY-origin.y);apply();
   };
-  const finish=()=>{
-   if(!origin)return;
-   origin=null;star.style.cursor='grab';
-   try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}
-  };
-  star.addEventListener('pointerdown',begin);
+  const finish=()=>{if(!origin)return;origin=null;star.style.cursor='grab';try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}};
+  star.addEventListener('pointerdown',begin,{capture:true});
   document.addEventListener('pointermove',drag,true);
   document.addEventListener('pointerup',finish,true);
   document.addEventListener('pointercancel',finish,true);
