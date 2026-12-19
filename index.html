@@ -2323,7 +2323,6 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
 <section id="newDrop" class="page sol-new-drop" aria-label="SOL Star Drop announcement">
  <button type="button" class="sol-drop-close" id="solDropClose" aria-label="Close new drop">×</button>
  <div class="sol-static-drop">
-  <img class="sol-static-drop-logo" src="assets/sol-logo-transparent.svg?v=3" alt="sol">
   <h1>STAR DROP</h1>
   <p>JAN 1ST 2027</p>
  </div>
@@ -3632,5 +3631,9 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 #newDrop .sol-static-drop p{margin:0;color:#fff;font:500 clamp(13px,2vw,18px)/1.4 'DM Sans',sans-serif;letter-spacing:.28em;flex:0 0 auto}
 #newDrop .sol-drop-close{position:fixed!important;top:18px!important;right:22px!important;z-index:100000!important;pointer-events:auto!important;color:#fff!important;font-size:30px!important;line-height:1!important;border:0!important;background:transparent!important;cursor:pointer!important}
 @media(max-width:560px){#newDrop .sol-static-drop{min-height:100svh;padding:58px 18px 42px}#newDrop .sol-static-drop-logo{width:min(58vw,260px);max-height:20vh}#newDrop .sol-static-drop h1{font-size:clamp(42px,12vw,72px)}#newDrop .sol-static-drop p{font-size:12px;letter-spacing:.22em}}
+#newDrop .sol-static-drop{justify-content:center;gap:18vh;padding:0 20px}
+#newDrop .sol-static-drop h1{margin:0;position:relative;top:-8vh}
+#newDrop .sol-static-drop p{margin:0;position:relative;top:-8vh}
+@media(max-width:560px){#newDrop .sol-static-drop{gap:16vh;padding:0 18px}}
 </style>
 </body></html>
