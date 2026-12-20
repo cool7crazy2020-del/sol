@@ -3108,39 +3108,45 @@ function restoreSolRoute(){
 }
 
 async function initSolCloud(){
- const localBefore=readStore('sol-products',[],Array.isArray).filter(p=>p&&!p.sample);
+ // Fail closed while the shared catalog loads: never briefly show cached products
+ // that may have been made private from another browser or account.
+ products=[];
+ render();
  const savedDrafts=readStore('sol-local-products',[],Array.isArray).filter(p=>p&&!p.sample);
- const localMap=new Map([...savedDrafts,...localBefore].map(p=>[String(p.id),p]));
- if(!solDb){products=[...localMap.values()];render();updateSolAdminUI();return}
+ if(!solDb){products=[];render();updateSolAdminUI();return}
+ let admin=false;
  try{
-  const admin=await solCheckAdmin();
-
-  let query=solDb.from('sol_products').select('data');
-  if(!admin)query=query.eq('is_published',true);
-  const {data,error}=await query.order('updated_at',{ascending:false});
+  admin=await solCheckAdmin();
+  const {data,error}=await solDb.from('sol_products').select('data,is_published').order('updated_at',{ascending:false});
   if(error)throw error;
-  const cloudProducts=(data||[]).map(row=>row.data).filter(p=>p&&!p.sample);
+  const rows=data||[];
   if(admin){
-   // Promote locally saved products into the shared catalog after admin sign-in.
-   for(const draft of localMap.values())await solSaveProduct({...draft});
-   localStorage.removeItem('sol-local-products');
-   const {data:allData,error:allError}=await solDb.from('sol_products').select('data').order('updated_at',{ascending:false});
-   if(allError)throw allError;
-   products=(allData||[]).map(row=>row.data).filter(p=>p&&!p.sample);
+   // Only promote explicit unsynced local drafts. Never re-upload an old cached
+   // storefront copy, which could undo a private change made on another device.
+   for(const draft of savedDrafts)await solSaveProduct({...draft});
+   if(savedDrafts.length){
+    localStorage.removeItem('sol-local-products');
+    const {data:allData,error:allError}=await solDb.from('sol_products').select('data,is_published').order('updated_at',{ascending:false});
+    if(allError)throw allError;
+    products=(allData||[]).map(row=>row.data).filter(p=>p&&!p.sample);
+   }else{
+    products=rows.map(row=>row.data).filter(p=>p&&!p.sample);
+   }
   }else{
-   // Keep this browser's drafts without confusing them with publicly published products.
-   localStorage.setItem('sol-local-products',JSON.stringify([...localMap.values()]));
-   const cloudIds=new Set(cloudProducts.map(p=>String(p.id)));
-   products=[...cloudProducts,...[...localMap.values()].filter(p=>!cloudIds.has(String(p.id)))];
+   // Visitors receive only rows published in the shared database.
+   // Never merge localStorage into the public catalog.
+   products=rows.filter(row=>row.is_published===true).map(row=>row.data).filter(p=>p&&!p.sample&&p.hidden!==true);
   }
   localStorage.setItem('sol-products',JSON.stringify(products));
   updateSolAdminUI();render();if(admin){renderAdmin();solLoadCustomerMessages();solStartOrderAlerts();}else{solStopOrderAlerts();}
  }catch(error){
   console.error('SOL cloud load failed:',error);
-  products=[...localMap.values()];
-  localStorage.setItem('sol-local-products',JSON.stringify(products));
+  // If the shared catalog cannot be verified, visitors see no products rather
+  // than potentially exposing a stale private product from this browser.
+  products=admin?savedDrafts:[];
+  if(admin)localStorage.setItem('sol-local-products',JSON.stringify(products));
   updateSolAdminUI();render();
-  toast('Shared catalog error — local designs were kept');
+  toast(admin?'Shared catalog error — local drafts were kept':'Store catalog temporarily unavailable');
  }
 }
 
