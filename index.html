@@ -2404,8 +2404,20 @@ function finishPendingTapImport(){
  showTapImportChoice(data);
  return true;
 }
-function showTapImportChoice(data){
+async function showTapImportChoice(data){
  const existing=document.getElementById('solTapImportChoice');if(existing)existing.remove();
+ // Refresh the shared catalog before building the destination list. The Tapstitch
+ // handoff can arrive before the initial Studio catalog request has completed.
+ if(solDb&&solIsAdmin){
+  try{
+   const {data:rows,error}=await solDb.from('sol_products').select('data,is_published').order('updated_at',{ascending:false});
+   if(error)throw error;
+   products=(rows||[]).map(row=>row.data).filter(p=>p&&!p.sample);
+   localStorage.setItem('sol-products',JSON.stringify(products));
+  }catch(error){
+   console.error('Could not refresh products for Tapstitch import:',error);
+  }
+ }
  const options=products.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');
  const modal=document.createElement('div');modal.id='solTapImportChoice';
  modal.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:20px';
