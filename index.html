@@ -2523,7 +2523,13 @@ function renderCart(){
 }
 function removeCart(i){cart.splice(i,1);localStorage.setItem('sol-cart',JSON.stringify(cart));renderCart()}
 function openBag(){const drawer=$('drawer');$('overlay').classList.add('show');drawer.classList.add('show','sol-bag-enter');drawer.addEventListener('animationend',()=>drawer.classList.remove('sol-bag-enter'),{once:true});document.body.classList.add('bag-open');drawer.setAttribute('aria-hidden','false');$('openBag').setAttribute('aria-expanded','true');$('closeBag').focus()}function closeBag(){const items=$('cartItems');if(items){items.querySelectorAll('[data-cart-size-menu],[data-cart-color-menu]').forEach(menu=>menu.hidden=true);items.querySelectorAll('[data-cart-size-trigger],[data-cart-color-trigger]').forEach(trigger=>trigger.setAttribute('aria-expanded','false'))}const drawer=$('drawer');if(!drawer.classList.contains('show'))return;$('overlay').classList.remove('show');drawer.classList.remove('show');document.body.classList.remove('bag-open');drawer.setAttribute('aria-hidden','true');$('openBag').setAttribute('aria-expanded','false');$('openBag').focus()}
-function renderAdmin(){$('adminList').innerHTML=products.map(p=>'<div class="admin-item"><img src="'+safe(p.image)+'"><span><b>'+safe(p.name)+'</b><br><small>'+money(p.price)+' · '+(p.hidden?'PRIVATE DRAFT':'PUBLIC')+(p.sample?' · sample':'')+'</small></span><button onclick="editProduct(\\''+safe(p.id)+'\\')">Edit</button><button onclick="toggleProduct(\\''+safe(p.id)+'\\')">'+(p.hidden?'Make public':'Make private')+'</button><button onclick="deleteProduct(\\''+safe(p.id)+'\\')">Delete</button></div>').join('');renderSolScheduleManager()}
+function renderAdmin(){
+ $('adminList').innerHTML=products.map(p=>'<div class="admin-item"><img src="'+safe(p.image)+'"><span><b>'+safe(p.name)+'</b><br><small>'+money(p.price)+' · '+(p.hidden?'PRIVATE DRAFT':'PUBLIC')+(p.sample?' · sample':'')+'</small></span><button type="button" data-sol-edit="'+safe(p.id)+'">Edit</button><button type="button" data-sol-toggle="'+safe(p.id)+'">'+(p.hidden?'Make public':'Make private')+'</button><button type="button" data-sol-delete="'+safe(p.id)+'">Delete</button></div>').join('');
+ $('adminList').querySelectorAll('[data-sol-edit]').forEach(button=>button.onclick=()=>editProduct(button.dataset.solEdit));
+ $('adminList').querySelectorAll('[data-sol-toggle]').forEach(button=>button.onclick=()=>toggleProduct(button.dataset.solToggle));
+ $('adminList').querySelectorAll('[data-sol-delete]').forEach(button=>button.onclick=()=>deleteProduct(button.dataset.solDelete));
+ renderSolScheduleManager();
+}
 function renderSolScheduleManager(){
  const candidates=$('solScheduleCandidates'),scheduled=$('solScheduledList'),date=$('solScheduleDate');
  if(!candidates||!scheduled||!date)return;
