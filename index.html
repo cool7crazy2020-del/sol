@@ -3878,9 +3878,15 @@ html[data-sol-theme="dark"] #detail .sol-fit-main-sizes button:not(.selected){
 
 
 <style id="sol-active-category-text-black">
-/* Selected shop filter: white fill with black label. */
-#shop .filters .filter-list button.active,
-#shop .filters .filter-list button.active:hover{
+/* Selected shop filter: invert the selected pill for each theme. */
+html[data-sol-theme="light"] #shop .filters .filter-list button.active,
+html[data-sol-theme="light"] #shop .filters .filter-list button.active:hover{
+  background:#111!important;
+  color:#fff!important;
+  border-color:#111!important;
+}
+html[data-sol-theme="dark"] #shop .filters .filter-list button.active,
+html[data-sol-theme="dark"] #shop .filters .filter-list button.active:hover{
   background:#fff!important;
   color:#090909!important;
   border-color:#fff!important;
