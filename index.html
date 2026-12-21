@@ -3783,4 +3783,28 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
 }
 </style>
 
+
+<style id="sol-product-gallery-parent-scroll-fix">
+/* The gallery wrapper itself was still sticky, even after the image was fixed.
+   Keep the entire gallery column in normal page flow on desktop and mobile. */
+#detail .detail>div:first-child{
+  position:static!important;
+  top:auto!important;
+  align-self:stretch!important;
+  transform:none!important;
+  height:auto!important;
+  min-height:0!important;
+}
+#detail .detail-photo{
+  position:relative!important;
+  top:auto!important;
+  align-self:start!important;
+  transform:none!important;
+}
+@media(min-width:1100px){
+  #detail .detail{align-items:start!important}
+  #detail .detail>div:first-child{position:static!important}
+}
+</style>
+
 </body></html>
