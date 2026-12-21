@@ -3751,4 +3751,36 @@ const observer=new MutationObserver(()=>{if(page.classList.contains('active')&&!
 
 
 
+
+<style id="sol-product-gallery-stability-fix">
+/* Keep the product gallery in normal document flow; sticky positioning was
+   causing the image to jump while the rest of the product page scrolled. */
+#detail .detail-photo{
+  position:relative!important;
+  top:auto!important;
+  align-self:start!important;
+  height:auto!important;
+  aspect-ratio:4/5!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+#detail .detail-photo #detailMainImage{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  transform:none!important;
+}
+#detail .sol-reviews{
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-width:0!important;
+}
+@media(max-width:850px){
+  #detail .detail-photo{position:relative!important;top:auto!important}
+}
+</style>
+
 </body></html>
