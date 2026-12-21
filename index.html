@@ -3905,4 +3905,26 @@ html[data-sol-theme="dark"] #newDrop .sol-static-drop p{
   color:#fff!important;
 }
 </style>
+
+<style id="sol-dark-popup-text-light-mode">
+/* Keep text readable on the dark popup surfaces even when the storefront is in light mode. */
+html[data-sol-theme="light"] #solAccountModal [role="dialog"],
+html[data-sol-theme="light"] #solFeedbackModal [role="dialog"],
+html[data-sol-theme="light"] #solDropIntro .sol-drop-inner,
+html[data-sol-theme="light"] #solTapImportChoice > div,
+html[data-sol-theme="light"] .sol-reviews-page[role="dialog"]{
+  color:#f4f2ed!important;
+}
+html[data-sol-theme="light"] #solAccountModal [role="dialog"] :is(h1,h2,h3,p,span,label,strong,small,button),
+html[data-sol-theme="light"] #solFeedbackModal [role="dialog"] :is(h1,h2,h3,p,span,label,strong,small,button),
+html[data-sol-theme="light"] #solDropIntro .sol-drop-inner :is(h1,h2,h3,p,span,label,strong,small,button),
+html[data-sol-theme="light"] #solTapImportChoice > div :is(h1,h2,h3,p,span,label,strong,small,button){
+  color:#f4f2ed!important;
+}
+html[data-sol-theme="light"] #solAccountModal [role="dialog"] :is(input,textarea,select),
+html[data-sol-theme="light"] #solFeedbackModal [role="dialog"] :is(input,textarea,select),
+html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select){
+  color:#111!important;
+}
+</style>
 </body></html>
