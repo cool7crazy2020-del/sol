@@ -4262,4 +4262,45 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 }
 @media(prefers-reduced-motion:reduce){#newDrop.sol-new-drop:before{animation:none!important;opacity:0!important}}
 </style>
+<style id="sol-studios-pattern-float-logos">
+#newDrop .sol-studios-pattern-logo{
+ position:absolute;width:clamp(34px,4.2vw,62px);height:auto;max-height:46px;object-fit:contain;
+ opacity:.72;filter:drop-shadow(0 5px 8px rgba(25,27,29,.18));
+ transform-origin:center;animation:solPatternLogoDrift var(--duration,16s) ease-in-out infinite alternate;
+ animation-delay:var(--delay,0s);
+}
+@keyframes solPatternLogoDrift{
+ 0%{transform:translate3d(0,0,0) rotate(var(--angle,-12deg))}
+ 50%{transform:translate3d(var(--dx,10px),-12px,0) rotate(calc(var(--angle,-12deg) + 7deg))}
+ 100%{transform:translate3d(calc(var(--dx,10px)*-1),8px,0) rotate(calc(var(--angle,-12deg) - 7deg))}
+}
+@media(max-width:560px){#newDrop .sol-studios-pattern-logo{width:clamp(27px,7vw,42px);opacity:.62}}
+@media(prefers-reduced-motion:reduce){#newDrop .sol-studios-pattern-logo{animation:none!important}}
+</style>
+<script id="sol-studios-pattern-float-logos">
+(()=>{
+ const root=document.getElementById('newDrop');
+ const layer=root&&root.querySelector('.sol-chrome-float-layer');
+ if(!layer||layer.querySelector('.sol-studios-pattern-logo')) return;
+ const src='STUDIOS%20Logo%20with%20SOL%20Pattern.png';
+ const items=[
+  ['7%','28%','-18deg','17s','-3s','12px'],
+  ['29%','22%','14deg','20s','-9s','-10px'],
+  ['69%','24%','-9deg','18s','-5s','11px'],
+  ['88%','48%','21deg','22s','-12s','-12px'],
+  ['73%','82%','-16deg','19s','-7s','10px'],
+  ['27%','76%','12deg','21s','-15s','-11px'],
+  ['48%','38%','-24deg','23s','-4s','9px']
+ ];
+ items.forEach(([left,top,angle,duration,delay,dx])=>{
+  const img=document.createElement('img');
+  img.className='sol-studios-pattern-logo';
+  img.src=src;img.alt='';img.setAttribute('aria-hidden','true');
+  img.draggable=false;img.style.left=left;img.style.top=top;
+  img.style.setProperty('--angle',angle);img.style.setProperty('--duration',duration);
+  img.style.setProperty('--delay',delay);img.style.setProperty('--dx',dx);
+  layer.appendChild(img);
+ });
+})();
+</script>
 </body></html>
