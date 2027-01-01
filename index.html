@@ -3732,6 +3732,13 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 #newDrop .sol-static-drop p{margin:0;position:relative;top:-8vh}
 @media(max-width:560px){#newDrop .sol-static-drop{gap:clamp(22px,5vh,44px);padding:0 18px}}
 
+/* Keep the uploaded SOL Studios artwork first, with the drop title and date below it. */
+#newDrop .sol-static-drop{justify-content:flex-start;gap:clamp(30px,6vh,62px);padding:clamp(52px,7vh,82px) 20px 40px}
+#newDrop .sol-static-drop-logo{width:min(78vw,680px);max-height:30vh;flex:0 0 auto}
+#newDrop .sol-static-drop h1{margin:0;position:relative;top:0}
+#newDrop .sol-static-drop p{margin:0;position:relative;top:0}
+@media(max-width:560px){#newDrop .sol-static-drop{gap:clamp(24px,5vh,42px);padding:58px 18px 42px}#newDrop .sol-static-drop-logo{width:min(84vw,480px);max-height:28vh}}
+ 
 /* Product detail recommendations and paired-fit offer */
 .sol-fit-combo,.sol-more-like{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;margin-top:34px;padding:32px 0 0;border-top:1px solid #303037;color:#f1f0ee}
 .sol-fit-heading h2{font:italic 400 clamp(30px,4vw,46px)/1.05 'Bodoni Moda',serif;margin:8px 0;color:inherit}
