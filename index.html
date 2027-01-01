@@ -4251,7 +4251,8 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 
 <style id="sol-studios-subtle-chrome-sweep">
 /* A restrained moving reflection across the existing scene and chrome accents. */
-#newDrop.sol-new-drop{position:relative!important;isolation:isolate!important}
+/* Keep the drop as a full-screen overlay; the reflection must not change its positioning. */
+#newDrop.sol-new-drop{position:fixed!important;inset:0!important;isolation:isolate!important}
 #newDrop.sol-new-drop .sol-chrome-float-layer{z-index:1!important}
 #newDrop.sol-new-drop:before{
  content:""!important;position:absolute!important;inset:-30% -45%!important;
