@@ -2332,7 +2332,7 @@ body.sol-mobile-preview #detail .detail-photo .gallery-arrow:hover{
  <canvas class="sol-meteor-canvas" aria-hidden="true"></canvas>
  <button type="button" class="sol-drop-close" id="solDropClose" aria-label="Close new drop">×</button>
  <div class="sol-static-drop">
-  <img class="sol-static-drop-logo" src="STUDIOS%20Logo%20with%20SOL%20Pattern.png" alt="SOL wordmark pattern"><h1>STUDIOS DROP</h1>
+  <img class="sol-static-drop-logo" src="STUDIOS%20Logo%20with%20SOL%20Pattern.png" alt="SOL STUDIOS wordmark"><h1>DROP</h1>
   <p>FEBRUARY 1ST 2027</p>
  </div>
 </section>
@@ -3738,6 +3738,13 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
 #newDrop .sol-static-drop h1{margin:0;position:relative;top:0}
 #newDrop .sol-static-drop p{margin:0;position:relative;top:0}
 @media(max-width:560px){#newDrop .sol-static-drop{gap:clamp(24px,5vh,42px);padding:58px 18px 42px}#newDrop .sol-static-drop-logo{width:min(84vw,480px);max-height:28vh}}
+ 
+/* Pair the uploaded STUDIOS wordmark with DROP as one title. */
+#newDrop .sol-static-drop{display:flex;flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;column-gap:clamp(12px,2.4vw,30px);row-gap:clamp(24px,5vh,44px);padding:52px 24px 40px}
+#newDrop .sol-static-drop-logo{width:min(58vw,600px);max-height:30vh;flex:0 1 auto}
+#newDrop .sol-static-drop h1{margin:0;position:static;top:auto;font-size:clamp(38px,7vw,82px);white-space:nowrap;flex:0 0 auto}
+#newDrop .sol-static-drop p{width:100%;margin:0;position:static;top:auto;text-align:center}
+@media(max-width:560px){#newDrop .sol-static-drop{column-gap:8px;row-gap:30px;padding:58px 14px 42px}#newDrop .sol-static-drop-logo{width:56vw;max-height:24vh}#newDrop .sol-static-drop h1{font-size:clamp(28px,8vw,42px)}#newDrop .sol-static-drop p{font-size:11px;letter-spacing:.2em}}
  
 /* Product detail recommendations and paired-fit offer */
 .sol-fit-combo,.sol-more-like{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;margin-top:34px;padding:32px 0 0;border-top:1px solid #303037;color:#f1f0ee}
