@@ -4013,4 +4013,18 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
   @keyframes solDropHaloDrift{from{transform:translate(-50%,-50%) scale(.96)!important}to{transform:translate(-50%,-50%) scale(1.04)!important}}
 }
 </style>
+
+<style id="sol-studios-drop-backdrop-final">
+/* Use the uploaded studio backdrop as the actual page background. */
+#newDrop.sol-new-drop{
+  background:#f7f6f2 url("Minimalist%20Futuristic%20White%20Studio%20Backdrop.png?v=2") center center / cover no-repeat!important;
+}
+#newDrop .sol-static-drop{background:transparent!important}
+#newDrop .sol-meteor-canvas{display:none!important}
+#newDrop .sol-drop-close{color:#111!important}
+@media(max-width:560px){
+  #newDrop.sol-new-drop{background-position:center center!important;background-size:cover!important}
+}
+</style>
+
 </body></html>
