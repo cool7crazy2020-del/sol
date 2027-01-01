@@ -4027,4 +4027,55 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 }
 </style>
 
+
+<style id="sol-studios-drop-motion-and-scale">
+/* Slow studio-light movement: no stars, particles, or space imagery. */
+#newDrop.sol-new-drop{position:fixed!important;isolation:isolate!important;overflow:hidden!important}
+#newDrop.sol-new-drop:before{
+  content:""!important;
+  position:absolute!important;
+  inset:-35%!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(112deg,transparent 34%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.48) 49%,rgba(255,255,255,.08) 55%,transparent 64%),
+    radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.12),transparent 62%);
+  transform:translateX(-28%) rotate(-8deg);
+  animation:solStudioLightSweep 11s ease-in-out infinite alternate;
+}
+#newDrop .sol-static-drop{
+  position:relative!important;
+  z-index:1!important;
+}
+#newDrop .sol-static-drop-logo{
+  width:min(82vw,1040px)!important;
+  max-width:1040px!important;
+  max-height:48vh!important;
+  object-fit:contain!important;
+  animation:solStudioLogoFloat 7s ease-in-out infinite;
+  filter:drop-shadow(0 14px 26px rgba(30,30,30,.11))!important;
+}
+#newDrop .sol-static-drop-date{
+  filter:drop-shadow(0 8px 18px rgba(30,30,30,.09))!important;
+}
+@keyframes solStudioLightSweep{
+  0%{transform:translateX(-28%) rotate(-8deg);opacity:.38}
+  50%{opacity:.85}
+  100%{transform:translateX(28%) rotate(-8deg);opacity:.48}
+}
+@keyframes solStudioLogoFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-7px) scale(1.012)}
+}
+@media(max-width:560px){
+  #newDrop .sol-static-drop-logo{
+    width:min(90vw,720px)!important;
+    max-height:46vh!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #newDrop.sol-new-drop:before,#newDrop .sol-static-drop-logo{animation:none!important}
+}
+</style>
+
 </body></html>
