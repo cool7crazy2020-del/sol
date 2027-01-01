@@ -4162,40 +4162,52 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 </style>
 
 <style id="sol-studios-floating-chrome-v2">
-/* Floating chrome objects layered over the existing backdrop, behind the wordmark. */
+/* Refined machined-metal accents: restrained reflections, bevels and real depth. */
 #newDrop .sol-chrome-float-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-#newDrop .sol-chrome-object{position:absolute;display:block;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 16px 18px rgba(20,22,24,.22))}
+#newDrop .sol-chrome-object{position:absolute;display:block;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(2px 14px 13px rgba(18,20,22,.2))}
 #newDrop .sol-chrome-object.ring{
- width:clamp(54px,8vw,142px);aspect-ratio:1;border-radius:50%;
- background:radial-gradient(ellipse at 31% 23%,#fff 0 4%,#e8eaeb 9%,#777d81 15%,#f9fafb 22%,#858b8f 29%,#fff 37%,#555b60 44%,#dfe2e4 51%,#fff 57%,#777d81 64%,#f7f8f8 72%,#62686c 79%,#fff 86%,#a5aaad 93%);
- -webkit-mask:radial-gradient(circle,transparent 0 42%,#000 44% 66%,transparent 69%);
- mask:radial-gradient(circle,transparent 0 42%,#000 44% 66%,transparent 69%);
+ width:clamp(58px,7.4vw,132px);aspect-ratio:1;border-radius:50%;
+ background:
+  radial-gradient(ellipse at 34% 17%,rgba(255,255,255,.98) 0 2%,rgba(255,255,255,.18) 8%,transparent 16%),
+  conic-gradient(from 218deg,#454b50 0deg,#cbd0d3 28deg,#fff 48deg,#858c91 78deg,#f8f9f9 112deg,#555d62 148deg,#e9edef 190deg,#fff 224deg,#747b80 260deg,#dce0e2 300deg,#454b50 360deg);
+ box-shadow:inset 2px 3px 5px rgba(255,255,255,.9),inset -5px -7px 10px rgba(26,30,34,.48),inset 0 0 0 1px rgba(255,255,255,.65);
+ -webkit-mask:radial-gradient(circle,transparent 0 39%,#000 42% 68%,transparent 71%);
+ mask:radial-gradient(circle,transparent 0 39%,#000 42% 68%,transparent 71%);
 }
 #newDrop .sol-chrome-object.orb{
- width:clamp(25px,4.2vw,76px);aspect-ratio:1;border-radius:50%;
- background:radial-gradient(ellipse at 28% 20%,#fff 0 5%,#f4f5f5 13%,#9ba0a3 24%,#fff 35%,#444b50 47%,#c5c9cb 58%,#fff 69%,#72787c 83%,#f7f8f8 100%);
+ width:clamp(22px,3.1vw,54px);aspect-ratio:1;border-radius:50%;
+ background:
+  radial-gradient(ellipse at 28% 18%,#fff 0 3%,rgba(255,255,255,.7) 7%,transparent 18%),
+  linear-gradient(118deg,#565d62 0%,#d9dddf 17%,#fff 25%,#7a8287 39%,#e9edef 52%,#4e555a 66%,#f9fafa 79%,#9ba2a6 91%,#454c51 100%);
+ box-shadow:inset -5px -7px 9px rgba(24,28,31,.45),inset 2px 2px 4px rgba(255,255,255,.95),0 2px 3px rgba(255,255,255,.45);
 }
 #newDrop .sol-chrome-object.capsule{
- width:clamp(90px,14vw,230px);height:clamp(23px,3.2vw,48px);border-radius:999px;
- background:linear-gradient(165deg,#fff 0%,#aeb4b8 13%,#f9fafb 23%,#5d6469 39%,#e9edef 52%,#fff 63%,#777e83 79%,#f6f7f7 91%,#555c61 100%);
- border:1px solid rgba(255,255,255,.9);
+ width:clamp(92px,12vw,196px);height:clamp(18px,2.4vw,35px);border-radius:999px;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.3) 12%,transparent 26%),
+  linear-gradient(105deg,#51585d 0%,#c5cbce 12%,#fff 21%,#858d92 33%,#f7f8f8 47%,#51595e 61%,#dfe3e5 75%,#fff 84%,#737b80 100%);
+ border:1px solid rgba(255,255,255,.88);
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -5px 7px rgba(25,29,33,.42),0 3px 5px rgba(255,255,255,.35);
 }
 #newDrop .sol-chrome-object.shard{
- width:clamp(74px,11vw,180px);height:clamp(28px,4vw,58px);
- clip-path:polygon(4% 48%,28% 8%,100% 0,78% 56%,92% 88%,22% 100%);
- background:linear-gradient(155deg,#fff 0%,#a5aaae 17%,#f8f9fa 29%,#454c51 44%,#dfe3e5 55%,#fff 66%,#858b90 83%,#f9fafa 100%);
+ width:clamp(76px,9.5vw,158px);height:clamp(25px,3vw,43px);
+ clip-path:polygon(2% 54%,18% 22%,73% 0,100% 16%,84% 62%,43% 100%,15% 82%);
+ background:
+  linear-gradient(164deg,rgba(255,255,255,.95),transparent 19%),
+  linear-gradient(112deg,#51585d 0%,#e0e4e6 18%,#fff 28%,#777f84 42%,#f4f6f7 55%,#454d52 69%,#dce0e2 83%,#fff 93%,#6a7277 100%);
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.8);
 }
-#newDrop .sol-chrome-object{animation:solChromeFloat var(--duration,13s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+#newDrop .sol-chrome-object{animation:solChromeFloat var(--duration,17s) cubic-bezier(.42,0,.58,1) infinite alternate;animation-delay:var(--delay,0s)}
 @keyframes solChromeFloat{
-  0%{translate:0 0;rotate:var(--rot,-12deg);scale:.94}
-  50%{translate:var(--drift,18px) -22px;scale:1.06}
-  100%{translate:calc(var(--drift,18px)*-1) 18px;rotate:calc(var(--rot,-12deg) + 24deg);scale:1}
+ 0%{translate:0 0;rotate:var(--rot,-12deg);scale:.97}
+ 50%{translate:var(--drift,14px) -13px;scale:1.015}
+ 100%{translate:calc(var(--drift,14px)*-1) 11px;rotate:calc(var(--rot,-12deg) + 12deg);scale:1}
 }
 #newDrop .sol-static-drop{z-index:2!important}
 @media(max-width:560px){
- #newDrop .sol-chrome-object{filter:drop-shadow(0 9px 12px rgba(20,22,24,.2))}
- #newDrop .sol-chrome-object.capsule{width:clamp(65px,19vw,125px)}
- #newDrop .sol-chrome-object.shard{width:clamp(55px,17vw,105px)}
+ #newDrop .sol-chrome-object{filter:drop-shadow(1px 9px 9px rgba(18,20,22,.18))}
+ #newDrop .sol-chrome-object.capsule{width:clamp(65px,17vw,112px)}
+ #newDrop .sol-chrome-object.shard{width:clamp(55px,15vw,96px)}
 }
 @media(prefers-reduced-motion:reduce){#newDrop .sol-chrome-object{animation:none!important}}
 </style>
@@ -4207,22 +4219,18 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
  layer.className='sol-chrome-float-layer';
  layer.setAttribute('aria-hidden','true');
  const pieces=[
-  ['ring', '5%', '13%', '-22deg', '15s', '-2s', '26px'],
-  ['capsule','24%','9%','28deg','17s','-8s','-20px'],
-  ['orb','46%','7%','0deg','12s','-4s','16px'],
-  ['shard','76%','12%','-31deg','16s','-6s','-22px'],
-  ['ring','89%','31%','18deg','19s','-10s','24px'],
-  ['capsule','82%','57%','-18deg','14s','-3s','-18px'],
-  ['orb','94%','83%','0deg','11s','-7s','22px'],
-  ['shard','65%','88%','24deg','18s','-12s','-24px'],
-  ['ring','37%','86%','-14deg','20s','-5s','20px'],
-  ['capsule','9%','75%','22deg','15s','-9s','-22px'],
-  ['orb','3%','46%','0deg','13s','-1s','18px'],
-  ['shard','18%','34%','-26deg','17s','-11s','-20px'],
-  ['orb','57%','25%','0deg','14s','-13s','18px'],
-  ['capsule','70%','39%','16deg','18s','-15s','-24px'],
-  ['shard','43%','64%','-12deg','16s','-2s','20px'],
-  ['ring','12%','92%','18deg','21s','-14s','-18px']
+  ['ring','4%','16%','-24deg','21s','-2s','17px'],
+  ['capsule','25%','10%','25deg','19s','-8s','-13px'],
+  ['orb','48%','8%','0deg','16s','-4s','12px'],
+  ['shard','79%','14%','-28deg','22s','-6s','-16px'],
+  ['ring','91%','34%','16deg','24s','-10s','15px'],
+  ['capsule','83%','68%','-16deg','18s','-3s','-14px'],
+  ['orb','95%','86%','0deg','15s','-7s','13px'],
+  ['shard','63%','91%','21deg','23s','-12s','-15px'],
+  ['ring','35%','88%','-13deg','25s','-5s','14px'],
+  ['capsule','8%','73%','20deg','20s','-9s','-14px'],
+  ['orb','3%','47%','0deg','17s','-1s','12px'],
+  ['shard','17%','35%','-23deg','21s','-11s','-13px']
  ];
  pieces.forEach(([type,left,top,rot,duration,delay,drift])=>{
   const el=document.createElement('i');
