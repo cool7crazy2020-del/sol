@@ -3594,8 +3594,8 @@ html[data-sol-theme="dark"] .sol-review-form select,html[data-sol-theme="dark"] 
  document.addEventListener('click',e=>{
   const t=e.target;if(!(t instanceof Element))return;
   if(t.closest('#solDropClose')){e.preventDefault();e.stopImmediatePropagation();closeDrop();return}
-  const trigger=t.closest('[data-page="newDrop"]');
-  if(trigger){e.preventDefault();e.stopImmediatePropagation();if(typeof go==='function')go('newDrop');else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active')}}
+  /* Let the site's main page router handle New Drop navigation.
+     This controller only owns the close button and Escape key. */
  },true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('active'))closeDrop()});
 })();
