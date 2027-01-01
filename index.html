@@ -2716,6 +2716,14 @@ document.querySelectorAll('.category[data-category]').forEach(a=>a.addEventListe
  go('shop');
 },true));
 document.querySelectorAll('[data-page]:not(.category)').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.page)}));
+/* Explicit New Drop route binding, installed after the main router exists. */
+document.querySelectorAll('[data-page="newDrop"]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  go('newDrop');
+ },true);
+});
 $('openBag').onclick=openBag;$('closeBag').onclick=closeBag;$('continueShopping').onclick=closeBag;$('overlay').onclick=closeBag;
 $('checkout').onclick=async()=>{
  const button=$('checkout');
