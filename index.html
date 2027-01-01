@@ -4165,14 +4165,14 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 /* Refined machined-metal accents: restrained reflections, bevels and real depth. */
 #newDrop .sol-chrome-float-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 #newDrop .sol-chrome-object{position:absolute;display:block;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(2px 14px 13px rgba(18,20,22,.2))}
-#newDrop .sol-chrome-object.ring{
- width:clamp(58px,7.4vw,132px);aspect-ratio:1;border-radius:50%;
+#newDrop .sol-chrome-object.star{
+ width:clamp(62px,8vw,138px);aspect-ratio:1;
  background:
-  radial-gradient(ellipse at 34% 17%,rgba(255,255,255,.98) 0 2%,rgba(255,255,255,.18) 8%,transparent 16%),
-  conic-gradient(from 218deg,#454b50 0deg,#cbd0d3 28deg,#fff 48deg,#858c91 78deg,#f8f9f9 112deg,#555d62 148deg,#e9edef 190deg,#fff 224deg,#747b80 260deg,#dce0e2 300deg,#454b50 360deg);
- box-shadow:inset 2px 3px 5px rgba(255,255,255,.9),inset -5px -7px 10px rgba(26,30,34,.48),inset 0 0 0 1px rgba(255,255,255,.65);
- -webkit-mask:radial-gradient(circle,transparent 0 39%,#000 42% 68%,transparent 71%);
- mask:radial-gradient(circle,transparent 0 39%,#000 42% 68%,transparent 71%);
+  radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.96) 0 5%,rgba(122,129,134,.72) 9%,transparent 16%),
+  conic-gradient(from 0deg,#596167 0deg,#f8f9fa 12deg,#aeb5b9 20deg,#fff 27deg,#596167 39deg,#dfe3e5 48deg,#fff 57deg,#687076 70deg,#596167 90deg,#f8f9fa 102deg,#aeb5b9 110deg,#fff 117deg,#596167 129deg,#dfe3e5 138deg,#fff 147deg,#687076 160deg,#596167 180deg,#f8f9fa 192deg,#aeb5b9 200deg,#fff 207deg,#596167 219deg,#dfe3e5 228deg,#fff 237deg,#687076 250deg,#596167 270deg,#f8f9fa 282deg,#aeb5b9 290deg,#fff 297deg,#596167 309deg,#dfe3e5 318deg,#fff 327deg,#687076 340deg,#596167 360deg);
+ clip-path:polygon(50% 0%,61% 32%,91% 9%,73% 39%,100% 50%,68% 61%,91% 91%,61% 73%,50% 100%,39% 68%,9% 91%,27% 61%,0% 50%,32% 39%,9% 9%,39% 27%);
+ border:1px solid rgba(255,255,255,.85);
+ box-shadow:inset 2px 3px 5px rgba(255,255,255,.9),inset -5px -7px 10px rgba(26,30,34,.48),0 3px 8px rgba(20,22,24,.16);
 }
 #newDrop .sol-chrome-object.orb{
  width:clamp(22px,3.1vw,54px);aspect-ratio:1;border-radius:50%;
@@ -4181,21 +4181,14 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
   linear-gradient(118deg,#565d62 0%,#d9dddf 17%,#fff 25%,#7a8287 39%,#e9edef 52%,#4e555a 66%,#f9fafa 79%,#9ba2a6 91%,#454c51 100%);
  box-shadow:inset -5px -7px 9px rgba(24,28,31,.45),inset 2px 2px 4px rgba(255,255,255,.95),0 2px 3px rgba(255,255,255,.45);
 }
-#newDrop .sol-chrome-object.capsule{
- width:clamp(92px,12vw,196px);height:clamp(18px,2.4vw,35px);border-radius:999px;
- background:
-  linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.3) 12%,transparent 26%),
-  linear-gradient(105deg,#51585d 0%,#c5cbce 12%,#fff 21%,#858d92 33%,#f7f8f8 47%,#51595e 61%,#dfe3e5 75%,#fff 84%,#737b80 100%);
- border:1px solid rgba(255,255,255,.88);
- box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -5px 7px rgba(25,29,33,.42),0 3px 5px rgba(255,255,255,.35);
-}
+#newDrop .sol-chrome-object.capsule{display:none!important}
 #newDrop .sol-chrome-object.shard{
- width:clamp(76px,9.5vw,158px);height:clamp(25px,3vw,43px);
- clip-path:polygon(2% 54%,18% 22%,73% 0,100% 16%,84% 62%,43% 100%,15% 82%);
+ width:clamp(88px,12vw,196px);height:clamp(30px,4vw,58px);
+ clip-path:polygon(0 47%,17% 36%,28% 0,39% 29%,62% 8%,57% 38%,100% 25%,78% 53%,94% 88%,57% 72%,39% 100%,34% 67%,7% 82%,20% 55%);
  background:
-  linear-gradient(164deg,rgba(255,255,255,.95),transparent 19%),
-  linear-gradient(112deg,#51585d 0%,#e0e4e6 18%,#fff 28%,#777f84 42%,#f4f6f7 55%,#454d52 69%,#dce0e2 83%,#fff 93%,#6a7277 100%);
- box-shadow:inset 0 2px 3px rgba(255,255,255,.8);
+  linear-gradient(164deg,rgba(255,255,255,.98),transparent 17%),
+  linear-gradient(112deg,#4d555a 0%,#e2e6e8 15%,#fff 24%,#737b80 39%,#f7f8f8 52%,#41494e 66%,#dce1e3 82%,#fff 92%,#697177 100%);
+ filter:drop-shadow(0 8px 10px rgba(20,22,24,.22));
 }
 #newDrop .sol-chrome-object{animation:solChromeFloat var(--duration,17s) cubic-bezier(.42,0,.58,1) infinite alternate;animation-delay:var(--delay,0s)}
 @keyframes solChromeFloat{
@@ -4219,16 +4212,16 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
  layer.className='sol-chrome-float-layer';
  layer.setAttribute('aria-hidden','true');
  const pieces=[
-  ['ring','4%','16%','-24deg','21s','-2s','17px'],
-  ['capsule','25%','10%','25deg','19s','-8s','-13px'],
+  ['star','4%','16%','-24deg','21s','-2s','17px'],
+  ['shard','25%','10%','25deg','19s','-8s','-13px'],
   ['orb','48%','8%','0deg','16s','-4s','12px'],
   ['shard','79%','14%','-28deg','22s','-6s','-16px'],
-  ['ring','91%','34%','16deg','24s','-10s','15px'],
-  ['capsule','83%','68%','-16deg','18s','-3s','-14px'],
+  ['star','91%','34%','16deg','24s','-10s','15px'],
+  ['shard','83%','68%','-16deg','18s','-3s','-14px'],
   ['orb','95%','86%','0deg','15s','-7s','13px'],
   ['shard','63%','91%','21deg','23s','-12s','-15px'],
-  ['ring','35%','88%','-13deg','25s','-5s','14px'],
-  ['capsule','8%','73%','20deg','20s','-9s','-14px'],
+  ['star','35%','88%','-13deg','25s','-5s','14px'],
+  ['shard','8%','73%','20deg','20s','-9s','-14px'],
   ['orb','3%','47%','0deg','17s','-1s','12px'],
   ['shard','17%','35%','-23deg','21s','-11s','-13px']
  ];
