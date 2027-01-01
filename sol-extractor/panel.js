@@ -4,7 +4,7 @@ function refreshSelection(){const checks=[...$("preview").querySelectorAll('inpu
 function renderMockups(images,title){
   $("preview").replaceChildren();$("summary").textContent="";$("send").disabled=true;
   const box=document.createElement("div"),heading=document.createElement("div");
-  heading.textContent=(title||"Tapstitch product")+" — choose mockups";box.append(heading);
+  heading.textContent=(title||"supplier product")+" — choose mockups";box.append(heading);
   const grid=document.createElement("div");grid.className="grid";
   images.forEach((entry,i)=>{const src=typeof entry==="string"?entry:entry.src;const name=typeof entry==="string"?"Mockup "+(i+1):entry.name||"Mockup "+(i+1);
     const tile=document.createElement("div");tile.className="tile";const img=document.createElement("img");img.src=src;img.alt=name;
@@ -14,8 +14,8 @@ function renderMockups(images,title){
 }
 $("extract").onclick=async()=>{
   $("status").textContent="Scanning the product page…";$("preview").replaceChildren();$("summary").textContent="";$("send").disabled=true;$("selectAll").disabled=true;$("selectNone").disabled=true;data=null;
-  try{const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});if(!tab?.url||!/tapstitch\.com/.test(tab.url))throw Error("Open a Tapstitch product page first.");
-    const r=await chrome.tabs.sendMessage(tab.id,{type:"SOL_EXTRACT_TAPSTITCH"});if(!r?.ok)throw Error(r?.error||"Could not read this product page.");data=r.data;
+  try{const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});if(!tab?.url||!/tapstitch\.com/.test(tab.url))throw Error("Open a supplier product page first.");
+    const r=await chrome.tabs.sendMessage(tab.id,{type:"SOL_EXTRACT_SUPPLIER"});if(!r?.ok)throw Error(r?.error||"Could not read this product page.");data=r.data;
     renderMockups(data.images,data.title);$("status").textContent=data.images.length?"Review the images below and uncheck anything you don't want.":"No large product images found. Use Download mockups to load the ZIP instead.";
   }catch(e){$("status").textContent=e.message;}
 };
@@ -28,15 +28,15 @@ $("send").onclick=async()=>{
   const url=new URL("https://shopsol.vercel.app/tapstitch-import.html");url.searchParams.set("sol-import",JSON.stringify(chosen));await chrome.tabs.create({url:url.href});$("status").textContent="SOL opened with "+selected.length+" selected mockup(s).";
 };
 $("downloadZip").onclick=async()=>{
-  try{const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});if(!tab?.url||!/tapstitch\.com/.test(tab.url))throw Error("Open the Tapstitch product page first.");
-    const r=await chrome.tabs.sendMessage(tab.id,{type:"SOL_CLICK_TAPSTITCH_DOWNLOAD"});if(!r?.ok)throw Error(r?.error||"Could not trigger download.");
-    $("status").textContent="Waiting for Tapstitch's ZIP… The mockups will appear here when it finishes.";
+  try{const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});if(!tab?.url||!/tapstitch\.com/.test(tab.url))throw Error("Open the supplier product page first.");
+    const r=await chrome.tabs.sendMessage(tab.id,{type:"SOL_CLICK_SUPPLIER_DOWNLOAD"});if(!r?.ok)throw Error(r?.error||"Could not trigger download.");
+    $("status").textContent="Waiting for supplier's ZIP… The mockups will appear here when it finishes.";
   }catch(e){$("status").textContent=e.message;}
 };
 chrome.runtime.onMessage.addListener(message=>{
-  if(message.type==="SOL_TAPSTITCH_ZIP_READY"){
-    data=data||{source:"",title:"Tapstitch mockups",item:"",sizes:[],colors:[],images:[],colorVariants:[]};
+  if(message.type==="SOL_SUPPLIER_ZIP_READY"){
+    data=data||{source:"",title:"supplier mockups",item:"",sizes:[],colors:[],images:[],colorVariants:[]};
     data.images=(message.images||[]).map(x=>x.src);renderMockups(message.images||[],data.title);
     $("status").textContent="ZIP processed. Uncheck any mockups you don't want, then import selected into SOL.";
-  }else if(message.type==="SOL_TAPSTITCH_ZIP_ERROR")$("status").textContent=message.error||"Could not process the mockup ZIP.";
+  }else if(message.type==="SOL_SUPPLIER_ZIP_ERROR")$("status").textContent=message.error||"Could not process the mockup ZIP.";
 });
