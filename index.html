@@ -4241,4 +4241,25 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 })();
 </script>
 
+<style id="sol-studios-subtle-chrome-sweep">
+/* A restrained moving reflection across the existing scene and chrome accents. */
+#newDrop.sol-new-drop{position:relative!important;isolation:isolate!important}
+#newDrop.sol-new-drop .sol-chrome-float-layer{z-index:1!important}
+#newDrop.sol-new-drop:before{
+ content:""!important;position:absolute!important;inset:-30% -45%!important;
+ z-index:2!important;pointer-events:none!important;
+ background:linear-gradient(112deg,transparent 39%,rgba(255,255,255,0) 44%,rgba(255,255,255,.09) 47%,rgba(255,255,255,.30) 49%,rgba(255,255,255,.10) 51%,transparent 56%);
+ transform:translateX(-48%) rotate(-7deg);
+ animation:solStudiosSubtleSweep 13s ease-in-out infinite;
+ mix-blend-mode:screen;
+}
+#newDrop .sol-static-drop{z-index:3!important}
+@keyframes solStudiosSubtleSweep{
+ 0%,12%{transform:translateX(-48%) rotate(-7deg);opacity:0}
+ 25%{opacity:.72}
+ 58%{transform:translateX(48%) rotate(-7deg);opacity:.5}
+ 78%,100%{transform:translateX(65%) rotate(-7deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){#newDrop.sol-new-drop:before{animation:none!important;opacity:0!important}}
+</style>
 </body></html>
