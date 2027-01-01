@@ -23,7 +23,7 @@
  const heading=document.getElementById('heading');
  const description=document.getElementById('description');
  try{
-  if(!raw)throw new Error('No product import data was found. Return to Supplier and run the SOL Extractor again.');
+  if(!raw)throw new Error('No product import data was found. Return to the product page and run the SOL Extractor again.');
   const data=JSON.parse(raw);
   if(!data||!Array.isArray(data.images)||!data.images.length)throw new Error('This import has no mockup images. Run the extractor again.');
   data.images=data.images.filter(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')));
