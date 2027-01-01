@@ -2411,7 +2411,7 @@ function isSaved(id){return wishlist.includes(String(id))}
 function saveWishlist(){localStorage.setItem('sol-wishlist',JSON.stringify(wishlist));$('wishCount').textContent=wishlist.length}
 function toggleWishlist(id){id=String(id);wishlist=isSaved(id)?wishlist.filter(x=>x!==id):[...wishlist,id];saveWishlist();render();toast(isSaved(id)?'Added to wishlist':'Removed from wishlist')}
 function bindProductCards(root){root.querySelectorAll('.product').forEach(el=>{el.onclick=e=>{const heart=e.target.closest('[data-heart]');if(heart){e.stopPropagation();toggleWishlist(heart.dataset.heart);return}if(e.target.closest('button'))e.preventDefault();showProduct(el.dataset.id)};el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();showProduct(el.dataset.id)}}})}
-function solCategoryLabel(category){return String(category||'').toLowerCase()==='outerwear'?'Hoodies & Zip-Ups':category}function card(p){return '<article class="product" data-id="'+safe(p.id)+'" role="button" tabindex="0" aria-label="View '+safe(p.name)+'"><div class="product-image"><img src="'+safe(solImageUrl(p.image))+'"'+solImageFallbackAttr(p)+' alt="'+safe(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(p.sample?'<span class="tag">Preview piece</span>':'')+'<button class="quick" type="button" data-quick="'+safe(p.id)+'" aria-label="Quick view '+safe(p.name)+'">Quick view ↗︎</button></div><div class="product-meta"><div>'+safe(p.name)+'<small>'+safe(solCategoryLabel(p.category))+' · '+safe(p.color||'SOL')+'</small></div><span class="price">'+money(p.price)+'</span></div></article>'}
+function solCategoryLabel(category){return String(category||'').toLowerCase()==='outerwear'?'Hoodies & Zip-Ups':category}function card(p){const extraImages=[...(Array.isArray(p.images)?p.images:[]),...Object.values(p.colorImages||{}).flat()];const secondImage=extraImages.find(src=>typeof src==='string'&&src&&src!==p.image);return '<article class="product" data-id="'+safe(p.id)+'" role="button" tabindex="0" aria-label="View '+safe(p.name)+'"><div class="product-image"><img class="sol-card-image-primary" src="'+safe(solImageUrl(p.image))+'"'+solImageFallbackAttr(p)+' alt="'+safe(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(secondImage?'<img class="sol-card-image-secondary" src="'+safe(solImageUrl(secondImage))+'" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+(p.sample?'<span class="tag">Preview piece</span>':'')+'<button class="quick" type="button" data-quick="'+safe(p.id)+'" aria-label="Quick view '+safe(p.name)+'">Quick view ↗︎</button></div><div class="product-meta"><div>'+safe(p.name)+'<small>'+safe(solCategoryLabel(p.category))+' · '+safe(p.color||'SOL')+'</small></div><span class="price">'+money(p.price)+'</span></div></article>'}
 function renderShopGrid(){const live=products.filter(p=>p.hidden!==true);let list=live.filter(p=>filter==='All'||p.category===filter),sort=$('sort')?.value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);const allProducts=$('allProducts');if(allProducts)allProducts.innerHTML=list.map(card).join('')||'<p class="muted">No products in this category yet.</p>';if(allProducts)bindProductCards(allProducts)}
 function render(){let live=products.filter(p=>p.hidden!==true);const featured=$('featured');if(featured)featured.innerHTML=live.slice(0,4).map(card).join('')||'<p class="muted">No products yet.</p>';const allPieces=$('allPiecesProducts');if(allPieces)allPieces.innerHTML=live.map(card).join('')||'<p class="muted">No products yet.</p>';let list=live.filter(p=>filter==='All'||p.category===filter),sort=$('sort')?.value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);const allProducts=$('allProducts');if(allProducts)allProducts.innerHTML=list.map(card).join('')||'<p class="muted">No products in this category yet.</p>';const saved=wishlist.map(id=>live.find(p=>String(p.id)===String(id))).filter(Boolean);const wishlistProducts=$('wishlistProducts');if(wishlistProducts)wishlistProducts.innerHTML=saved.map(card).join('')||'<div class="empty-state" style="grid-column:1/-1"><h2>Nothing saved yet.</h2><p>Keep the pieces that catch your eye close.</p><button class="button dark" onclick="go(\'shop\')">Explore the collection</button></div>';if($('wishlistCountLabel'))$('wishlistCountLabel').textContent=saved.length+' SAVED '+(saved.length===1?'PIECE':'PIECES');if($('wishCount'))$('wishCount').textContent=wishlist.length;[featured,allPieces,allProducts,wishlistProducts].filter(Boolean).forEach(bindProductCards);if($('bagCount'))$('bagCount').textContent=cart.length;renderCart()}
 let studioTapCount=0,studioTapTimer=null;
@@ -4327,6 +4327,24 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
     color-scheme:dark;
   }
   html[data-sol-theme="dark"] #sort option{color:#fff!important;background:#141414!important}
+}
+</style>
+
+<style id="sol-desktop-product-card-image-swap">
+@media (hover:hover) and (pointer:fine) and (min-width:851px){
+  .product-image{position:relative}
+  .product-image>.sol-card-image-primary,
+  .product-image>.sol-card-image-secondary{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:opacity .28s ease,transform .55s cubic-bezier(.16,1,.3,1)!important;
+  }
+  .product-image>.sol-card-image-primary{opacity:1}
+  .product-image>.sol-card-image-secondary{opacity:0;pointer-events:none}
+  .product:hover .product-image>.sol-card-image-primary{opacity:0!important}
+  .product:hover .product-image>.sol-card-image-secondary{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-image>.sol-card-image-primary,.product-image>.sol-card-image-secondary{transition:none!important}
 }
 </style>
 </body></html>
