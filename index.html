@@ -4160,4 +4160,82 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 }
 @media(prefers-reduced-motion:reduce){#newDrop.sol-new-drop:before{animation:none!important}}
 </style>
+
+<style id="sol-studios-floating-chrome-v2">
+/* Floating chrome objects layered over the existing backdrop, behind the wordmark. */
+#newDrop .sol-chrome-float-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+#newDrop .sol-chrome-object{position:absolute;display:block;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 16px 18px rgba(20,22,24,.22))}
+#newDrop .sol-chrome-object.ring{
+ width:clamp(54px,8vw,142px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(ellipse at 31% 23%,#fff 0 4%,#e8eaeb 9%,#777d81 15%,#f9fafb 22%,#858b8f 29%,#fff 37%,#555b60 44%,#dfe2e4 51%,#fff 57%,#777d81 64%,#f7f8f8 72%,#62686c 79%,#fff 86%,#a5aaad 93%);
+ -webkit-mask:radial-gradient(circle,transparent 0 42%,#000 44% 66%,transparent 69%);
+ mask:radial-gradient(circle,transparent 0 42%,#000 44% 66%,transparent 69%);
+}
+#newDrop .sol-chrome-object.orb{
+ width:clamp(25px,4.2vw,76px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(ellipse at 28% 20%,#fff 0 5%,#f4f5f5 13%,#9ba0a3 24%,#fff 35%,#444b50 47%,#c5c9cb 58%,#fff 69%,#72787c 83%,#f7f8f8 100%);
+}
+#newDrop .sol-chrome-object.capsule{
+ width:clamp(90px,14vw,230px);height:clamp(23px,3.2vw,48px);border-radius:999px;
+ background:linear-gradient(165deg,#fff 0%,#aeb4b8 13%,#f9fafb 23%,#5d6469 39%,#e9edef 52%,#fff 63%,#777e83 79%,#f6f7f7 91%,#555c61 100%);
+ border:1px solid rgba(255,255,255,.9);
+}
+#newDrop .sol-chrome-object.shard{
+ width:clamp(74px,11vw,180px);height:clamp(28px,4vw,58px);
+ clip-path:polygon(4% 48%,28% 8%,100% 0,78% 56%,92% 88%,22% 100%);
+ background:linear-gradient(155deg,#fff 0%,#a5aaae 17%,#f8f9fa 29%,#454c51 44%,#dfe3e5 55%,#fff 66%,#858b90 83%,#f9fafa 100%);
+}
+#newDrop .sol-chrome-object{animation:solChromeFloat var(--duration,13s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+@keyframes solChromeFloat{
+  0%{translate:0 0;rotate:var(--rot,-12deg);scale:.94}
+  50%{translate:var(--drift,18px) -22px;scale:1.06}
+  100%{translate:calc(var(--drift,18px)*-1) 18px;rotate:calc(var(--rot,-12deg) + 24deg);scale:1}
+}
+#newDrop .sol-static-drop{z-index:2!important}
+@media(max-width:560px){
+ #newDrop .sol-chrome-object{filter:drop-shadow(0 9px 12px rgba(20,22,24,.2))}
+ #newDrop .sol-chrome-object.capsule{width:clamp(65px,19vw,125px)}
+ #newDrop .sol-chrome-object.shard{width:clamp(55px,17vw,105px)}
+}
+@media(prefers-reduced-motion:reduce){#newDrop .sol-chrome-object{animation:none!important}}
+</style>
+<script id="sol-studios-floating-chrome-v2">
+(()=> {
+ const root=document.getElementById('newDrop');
+ if(!root || root.querySelector('.sol-chrome-float-layer')) return;
+ const layer=document.createElement('div');
+ layer.className='sol-chrome-float-layer';
+ layer.setAttribute('aria-hidden','true');
+ const pieces=[
+  ['ring', '5%', '13%', '-22deg', '15s', '-2s', '26px'],
+  ['capsule','24%','9%','28deg','17s','-8s','-20px'],
+  ['orb','46%','7%','0deg','12s','-4s','16px'],
+  ['shard','76%','12%','-31deg','16s','-6s','-22px'],
+  ['ring','89%','31%','18deg','19s','-10s','24px'],
+  ['capsule','82%','57%','-18deg','14s','-3s','-18px'],
+  ['orb','94%','83%','0deg','11s','-7s','22px'],
+  ['shard','65%','88%','24deg','18s','-12s','-24px'],
+  ['ring','37%','86%','-14deg','20s','-5s','20px'],
+  ['capsule','9%','75%','22deg','15s','-9s','-22px'],
+  ['orb','3%','46%','0deg','13s','-1s','18px'],
+  ['shard','18%','34%','-26deg','17s','-11s','-20px'],
+  ['orb','57%','25%','0deg','14s','-13s','18px'],
+  ['capsule','70%','39%','16deg','18s','-15s','-24px'],
+  ['shard','43%','64%','-12deg','16s','-2s','20px'],
+  ['ring','12%','92%','18deg','21s','-14s','-18px']
+ ];
+ pieces.forEach(([type,left,top,rot,duration,delay,drift])=>{
+  const el=document.createElement('i');
+  el.className='sol-chrome-object '+type;
+  el.style.left=left;el.style.top=top;
+  el.style.setProperty('--rot',rot);
+  el.style.setProperty('--duration',duration);
+  el.style.setProperty('--delay',delay);
+  el.style.setProperty('--drift',drift);
+  layer.appendChild(el);
+ });
+ root.appendChild(layer);
+})();
+</script>
+
 </body></html>
