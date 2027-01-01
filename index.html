@@ -4078,4 +4078,49 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
 }
 </style>
 
+
+<style id="sol-studios-drop-dimensional-effects">
+/* Stronger physical studio atmosphere: sculpted chrome forms, depth and texture. */
+#newDrop.sol-new-drop{
+  background-color:#eeede8!important;
+  background-image:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.18) 44%,transparent 68%),
+    radial-gradient(ellipse at 8% 82%,rgba(180,181,179,.62),transparent 34%),
+    radial-gradient(ellipse at 94% 16%,rgba(202,202,198,.72),transparent 37%),
+    linear-gradient(135deg,#d7d7d2 0%,#faf9f5 34%,#e1e0db 68%,#f5f4ef 100%)!important;
+}
+#newDrop.sol-new-drop:before{
+  content:""!important;position:absolute!important;inset:-18%!important;z-index:0!important;
+  pointer-events:none!important;opacity:1!important;
+  background:
+    radial-gradient(ellipse 38% 13% at 18% 22%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.42) 42%,transparent 75%),
+    radial-gradient(ellipse 34% 12% at 82% 76%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.35) 45%,transparent 76%),
+    conic-gradient(from 205deg at 50% 50%,transparent 0deg,rgba(255,255,255,.55) 38deg,transparent 72deg,rgba(135,137,138,.16) 130deg,transparent 190deg,rgba(255,255,255,.65) 250deg,transparent 300deg);
+  filter:blur(2px);
+  animation:solStudioAtmosphere 19s ease-in-out infinite alternate!important;
+}
+#newDrop.sol-new-drop:after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 50% 112%,transparent 0 32%,rgba(75,76,76,.10) 33%,transparent 34% 39%,rgba(255,255,255,.62) 40%,transparent 41%),
+    repeating-linear-gradient(116deg,transparent 0 118px,rgba(255,255,255,.24) 120px,transparent 124px 210px),
+    repeating-linear-gradient(0deg,rgba(45,45,45,.025) 0 1px,transparent 1px 5px);
+  opacity:.95;
+  mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.9) 60%,transparent 100%);
+}
+#newDrop .sol-static-drop{z-index:2!important}
+#newDrop .sol-static-drop-logo{filter:drop-shadow(0 20px 30px rgba(25,25,25,.2))!important}
+#newDrop .sol-static-drop-date{filter:drop-shadow(0 10px 18px rgba(25,25,25,.13))!important}
+@keyframes solStudioAtmosphere{
+  0%{transform:translate3d(-2%,-1%,0) rotate(-3deg) scale(1);opacity:.72}
+  50%{opacity:1}
+  100%{transform:translate3d(2%,1%,0) rotate(3deg) scale(1.06);opacity:.82}
+}
+@media(max-width:560px){
+ #newDrop.sol-new-drop:before{inset:-8%!important}
+ #newDrop.sol-new-drop:after{opacity:.7}
+}
+@media(prefers-reduced-motion:reduce){#newDrop.sol-new-drop:before{animation:none!important}}
+</style>
 </body></html>
