@@ -3952,4 +3952,59 @@ html[data-sol-theme="light"] #solTapImportChoice > div :is(input,textarea,select
   color:#111!important;
 }
 </style>
+
+<style id="sol-studios-drop-atmospheric-background">
+/* Soft architectural paper, diffuse chrome light and a barely-visible technical grid. */
+#newDrop.sol-new-drop{
+  background-color:#f1f0eb!important;
+  background-image:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.72) 25%,rgba(255,255,255,0) 62%),
+    radial-gradient(ellipse at 12% 12%,rgba(191,193,194,.38) 0%,rgba(191,193,194,0) 38%),
+    radial-gradient(ellipse at 88% 84%,rgba(190,190,185,.34) 0%,rgba(190,190,185,0) 42%),
+    linear-gradient(128deg,#e9e8e2 0%,#f8f7f3 46%,#e9e8e2 100%)!important;
+}
+#newDrop .sol-static-drop{
+  background:transparent!important;
+  overflow:hidden!important;
+}
+#newDrop .sol-static-drop:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:-20%!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background:
+    repeating-linear-gradient(0deg,rgba(35,35,35,.025) 0,rgba(35,35,35,.025) 1px,transparent 1px,transparent 72px),
+    repeating-linear-gradient(90deg,rgba(35,35,35,.02) 0,rgba(35,35,35,.02) 1px,transparent 1px,transparent 72px);
+  mask-image:radial-gradient(ellipse at center,#000 8%,transparent 76%);
+  opacity:.65;
+}
+#newDrop .sol-static-drop:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  width:min(72vw,900px)!important;
+  height:min(72vw,900px)!important;
+  left:50%!important;
+  top:48%!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  border:1px solid rgba(80,80,80,.08)!important;
+  border-radius:50%!important;
+  box-shadow:0 0 0 42px rgba(255,255,255,.10),0 0 0 110px rgba(80,80,80,.025),inset 0 0 90px rgba(255,255,255,.35)!important;
+}
+#newDrop .sol-static-drop-logo,
+#newDrop .sol-static-drop-date{
+  filter:drop-shadow(0 10px 22px rgba(30,30,30,.07));
+}
+@media(max-width:560px){
+  #newDrop .sol-static-drop:after{width:115vw!important;height:115vw!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #newDrop .sol-static-drop:after{animation:solDropHaloDrift 24s ease-in-out infinite alternate}
+  @keyframes solDropHaloDrift{from{transform:translate(-50%,-50%) scale(.96)!important}to{transform:translate(-50%,-50%) scale(1.04)!important}}
+}
+</style>
 </body></html>
