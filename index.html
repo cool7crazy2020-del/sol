@@ -2675,7 +2675,7 @@ function receiveTapImport(){
   if(!data||!Array.isArray(data.images)||!data.images.length)throw new Error('No mockup images were received');
   sessionStorage.setItem('sol-pending-tap-import',JSON.stringify(data));
  }catch(e){
-  alert('Tapstitch import could not be read: '+e.message);
+  alert('Product import could not be read: '+e.message);
   history.replaceState(null,'',location.pathname);
   return;
  }
@@ -3432,8 +3432,8 @@ initSolCloud();
     const allButton=el('button','button dark','COPY FULL ORDER');allButton.type='button';allButton.onclick=()=>copy('SOL ORDER\n'+order.id+'\n'+(order.customer_email||'')+'\n\nITEMS\n'+itemText+'\n\nSHIP TO\n'+shipping,allButton);
     const jsonButton=el('button','button dark','COPY ORDER DATA JSON');jsonButton.type='button';jsonButton.onclick=()=>copy(JSON.stringify({order_id:order.id,customer_email:order.customer_email,items,shipping_details:order.shipping_details},null,2),jsonButton);
     actions.append(itemButton,addressButton,allButton,jsonButton);card.append(actions);
-    const trackingPanel=el('div','sol-tracking-admin');trackingPanel.setAttribute('aria-label','Link Tapstitch order and update customer tracking');
-    const supplierLabel=el('label','wide','Tapstitch order number');const supplierInput=el('input');supplierInput.placeholder='Enter the Tapstitch order number';supplierInput.value=order.tapstitch_order_number||'';supplierInput.inputMode='numeric';supplierLabel.append(supplierInput);
+    const trackingPanel=el('div','sol-tracking-admin');trackingPanel.setAttribute('aria-label','Link supplier order and update customer tracking');
+    const supplierLabel=el('label','wide','Supplier order number');const supplierInput=el('input');supplierInput.placeholder='Enter the Supplier order number';supplierInput.value=order.tapstitch_order_number||'';supplierInput.inputMode='numeric';supplierLabel.append(supplierInput);
     const statusLabel=el('label','','Order status');const statusSelect=el('select');[['processing','Processing'],['in_production','In production'],['shipped','Shipped'],['delivered','Delivered']].forEach(([value,label])=>{const option=el('option','',label);option.value=value;statusSelect.append(option)});statusSelect.value=order.fulfillment_status||'processing';statusLabel.append(statusSelect);
     const carrierLabel=el('label','','Carrier');const carrierInput=el('input');carrierInput.placeholder='UPS, USPS, FedEx…';carrierInput.value=order.tracking_carrier||'';carrierLabel.append(carrierInput);
     const numberLabel=el('label','','Tracking number');const numberInput=el('input');numberInput.placeholder='Enter tracking number';numberInput.value=order.tracking_number||'';numberLabel.append(numberInput);
