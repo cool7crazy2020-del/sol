@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="robots" content="noindex,nofollow">
+<title>SOL · Studio Import</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#09090b;color:#f4f3f1;font:14px/1.5 Arial,sans-serif;display:grid;place-items:center;padding:22px}.card{width:min(100%,420px);border:1px solid #333;padding:30px;background:#111}.eyebrow{font-size:10px;letter-spacing:.22em;color:#aaa}h1{font-size:25px;line-height:1.15;margin:12px 0 8px}p{color:#aaa;margin:0}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="eyebrow">SOL / PRIVATE STUDIO</div>
+<h1 id="heading">Checking admin access…</h1>
+<p id="description">Opening the secure SOL Studio sign-in. Only approved SOL admin accounts can import products.</p>
+</main>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const raw=params.get('sol-import');
+ const heading=document.getElementById('heading');
+ const description=document.getElementById('description');
+ try{
+  if(!raw)throw new Error('No product import data was found. Return to supplier and run the SOL Extractor again.');
+  const data=JSON.parse(raw);
+  if(!data||!Array.isArray(data.images)||!data.images.length)throw new Error('This import has no mockup images. Run the extractor again.');
+  data.images=data.images.filter(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')));
+  if(!data.images.length)throw new Error('The mockup image links are invalid. Run the extractor again.');
+  // The storefront performs the real Supabase session + sol_admins membership check.
+  // This page contains no passcode and grants no Studio access itself.
+  const target=new URL('/',location.origin);
+  target.searchParams.set('sol-import',JSON.stringify(data));
+  location.replace(target.toString());
+ }catch(error){
+  heading.textContent='Import unavailable';
+  description.textContent=error.message||'Could not open this import. Please try again.';
+ }
+})();
+</script>
+</body>
+</html>
